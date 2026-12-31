@@ -57,7 +57,7 @@ export function updateFighter(fighter, dt) {
   fighter.x = Math.max(fighter.bounds.minX, Math.min(fighter.bounds.maxX, fighter.x + fighter.vx * dt));
   if (fighter.action === "Block") return;
   if (fighter.action === "idle") return;
-  const spec = ACTIONS[fighter.action];
+  const spec = fighter.characterDefinition?.attacks?.[fighter.action] ?? ACTIONS[fighter.action];
   if (!spec) { fighter.action = "idle"; return; }
   fighter.actionTime += dt;
   if (fighter.actionTime >= spec.duration) {
