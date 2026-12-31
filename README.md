@@ -29,6 +29,7 @@ These are temporary vector-rendered placeholders and are intended to be replaced
 - Health bars, round score, match winner and restart flow
 - Brief hit/block impact feedback with no external assets or dependencies
 - Validated, depth-sorted parallax stage image layers with full-width tile coverage and removable layers
+- Camera follow smoothing, ordered world bounds, small-world clamping, and input validation
 - Consecutive-hit combo tracking with a live count and accumulated damage callout
 
 ## Controls
@@ -44,8 +45,7 @@ Punch, Kick, Block and Special Attacks.
 - Sprite-sheet playback infrastructure and manifest-driven loading are implemented; production sprite files and clip metadata remain pending
 - Complete character-select polish and stage-specific artwork
 - Browser/device playtesting and balance tuning
-- Browser/device playtesting and balance tuning
-- Touch controls and audio
+- Audio integration and final touch-control usability review
 
 
 ## Sprite asset integration
