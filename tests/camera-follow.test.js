@@ -43,3 +43,15 @@ test("camera dead zone rejects invalid ratios and positions", () => {
   assert.throws(() => getCameraTarget([{ x: 10 }, { x: 20 }], { deadZoneRatio: 0.5 }), /valid camera/);
   assert.throws(() => getCameraTarget([{ x: 10 }, { x: 20 }], { currentCameraX: -1 }), /valid camera/);
 });
+
+test("camera dead-zone treats exact inner-edge positions as inside the hold region", () => {
+  const options = { currentCameraX: 200, viewportWidth: 960, worldWidth: 1600, deadZoneRatio: 0.2 };
+  assert.equal(getCameraTarget([{ x: 292 }, { x: 492 }], options), 200);
+  assert.equal(getCameraTarget([{ x: 868 }, { x: 1068 }], options), 200);
+});
+
+test("camera dead-zone clamps a crossed edge at the world boundary", () => {
+  const options = { currentCameraX: 0, viewportWidth: 960, worldWidth: 1600, deadZoneRatio: 0.2 };
+  assert.equal(getCameraTarget([{ x: -100 }, { x: 0 }], options), 0);
+  assert.equal(getCameraTarget([{ x: 1590 }, { x: 1600 }], { ...options, currentCameraX: 640 }), 640);
+});
