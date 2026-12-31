@@ -1,6 +1,6 @@
 # Ghoniemy Fight Reborn
 
-A lightweight browser-based 2D fighting game. The current build includes three temporary, selectable original vector fighter designs so the combat loop can be exercised before the user's canonical character artwork arrives.
+A lightweight browser-based 2D fighting game. The current build includes three temporary, selectable full-body vector fighter designs so the combat loop can be exercised before the user's canonical character artwork arrives.
 
 ## Run
 Use Node.js 20+ for tests and serve the repository root with a local static server:
