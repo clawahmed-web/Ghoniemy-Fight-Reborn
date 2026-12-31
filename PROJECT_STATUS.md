@@ -1,38 +1,42 @@
-# Project Status — Foundation 005
+# Project Status — Foundation 006
 
 ## Repository baseline
 - Repository: `clawahmed-web/Ghoniemy-Fight-Reborn`
 - Default branch: `main`
-- Current increment adds a testable match/round lifecycle controller and exposes it through the browser runtime.
-- No separate project plan or handoff file is present in the repository.
+- Latest increment adds a two-player keyboard controller that connects the existing combat and match systems.
+- No separate project plan or handoff file is present.
 
 ## Implemented foundation
 - Responsive HTML shell and Canvas renderer
 - Scene manager, asset registry, camera and keyboard input scaffold
-- Stage supports layered user-supplied images with parallax depth
-- Fixed-timestep game loop with bounded frame-gap handling
-- Logical 960×540 viewport with high-DPI cap, centered letterboxing and pointer-coordinate conversion
-- Dependency-free Node test configuration and tests for viewport and game loop
-- Testable fighter primitives: validated fighter creation, facing, Punch/Kick/Special Attacks timing, Block/release, hit resolution, damage, knockback, defeat and arena clamping
-- Match controller for two distinct fighters, configurable wins-to-take-match, round scoring, round reset and full match reset
-- Combat and match APIs exposed through `window.GhoniemyFoundation`
-- GitHub Actions test workflow configured for pushes and pull requests to main
+- Fixed-timestep game loop and logical 960×540 viewport with letterboxing
+- Stage layer support for user-provided location artwork
+- Fighter primitives for Punch, Kick, Block and Special Attacks, including hit resolution, damage, knockback and defeat
+- Match lifecycle controller with configurable wins-to-take-match, round scoring, round reset and full match reset
+- Two-player input/combat controller with configurable key maps, movement, edge-triggered attacks, held Block, hit resolution and round-result recording
+- Runtime exports for combat, match and player-controller APIs
+- GitHub Actions test workflow for pushes and pull requests to main
+
+## Default local keyboard mapping
+- Player 1: A/D move, S Block, F Punch, G Kick, H Special Attacks
+- Player 2: Left/Right arrows move, Down Arrow Block, J Punch, K Kick, L Special Attacks
+- Key maps and movement speed are configurable through the player-controller API.
 
 ## Verification boundary
-- Tests exist for viewport, game loop, combat and match lifecycle.
-- A successful local test run or GitHub Actions result has not yet been confirmed in this increment. Do not treat the suite as passed until an actual run reports success.
+- Tests cover viewport, game loop, combat, match lifecycle and player-controller behavior.
+- The latest player-controller changes require a completed GitHub Actions run before being marked as passing.
 - No browser playtest has been performed.
 
 ## Not yet implemented
-- Character selection UI and original character roster
+- Playable character rendering and original character roster/selection UI
 - Sprite/animation playback using the user's original character assets
-- Fully playable match scene and player control mapping
+- On-screen health bars, round HUD and match result presentation
 - AI opponents and Easy/Normal/Hard behavior
-- Health bar UI and match result presentation
 - Final stage artwork and stage-specific boundaries
+- Touch/mobile controls
 
 ## Canonical asset policy
 Wait for the user's original location and character images. Do not generate, substitute or overwrite character/location artwork. Do not invent legacy character or move names. Confirmed move names: Punch, Kick, Block, Special Attacks.
 
 ## Next increment
-Connect player input to fighter movement and combat, then add health/round presentation around the tested match state. Keep all character and stage art slots ready for the user's original assets.
+Build the match HUD and a playable presentation layer around the controller, while keeping the character and stage art slots ready for the user's original assets.
