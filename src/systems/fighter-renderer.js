@@ -11,7 +11,6 @@ function line(ctx,points,color,width){
 }
 function limb(ctx,points,color,width){line(ctx,points,color,width)}
 function drawHead(ctx,style){
-  // Neck, ears, face, hair and facial features.
   rounded(ctx,-8,-119,16,24,6,"#b87957");
   ctx.fillStyle="#c98d68";ctx.beginPath();ctx.ellipse(0,-145,23,29,0,0,Math.PI*2);ctx.fill();
   ctx.fillStyle="#8b5944";ctx.beginPath();ctx.ellipse(-22,-145,5,8,0,0,Math.PI*2);ctx.ellipse(22,-145,5,8,0,0,Math.PI*2);ctx.fill();
@@ -22,19 +21,18 @@ function drawHead(ctx,style){
 }
 function drawFighter(ctx,f,index,groundY,time){
  const style=getTemporaryFighter(f.characterId),x=f.x,face=f.facing||(index?-1:1);
- const action=f.action||"idle",t=f.actionTime||0,progress=action==="idle"?0:Math.min(1,t/(action==="Punch"?.24:action==="Kick"?.34:action==="Special Attacks"?.5:.3));
+ const action=f.hitstun>0?"Hit":f.action||"idle",t=f.actionTime||0;
+ const duration=action==="Punch"?.24:action==="Kick"?.34:action==="Special Attacks"?.5:.3;
+ const progress=action==="idle"||action==="Hit"?0:Math.min(1,t/duration);
  const swing=Math.sin(progress*Math.PI),breath=Math.sin(time*4+index)*2;
- const punch=action==="Punch",kick=action==="Kick",block=action==="Block",special=action==="Special Attacks";
- const lean=punch?swing*9:special?swing*5:0;
+ const punch=action==="Punch",kick=action==="Kick",block=action==="Block",special=action==="Special Attacks",hit=action==="Hit";
+ const lean=punch?swing*9:special?swing*5:hit?-11:0;
  ctx.save();ctx.translate(x,groundY+breath);ctx.scale(face,1);ctx.globalAlpha=f.defeated?.38:1;
- // Ground shadow and a readable full-body silhouette.
  ctx.fillStyle="#03071299";ctx.beginPath();ctx.ellipse(0,4,43,10,0,0,Math.PI*2);ctx.fill();
  ctx.save();ctx.translate(lean,0);
- // Rear leg and boot.
  const rearKick=kick?swing*27:0;
  limb(ctx,[[-12,-59],[-18,-34-rearKick],[-22,-12]],style.accent,17);
  limb(ctx,[[-22,-12],[-34,-7]],"#151b29",13);
- // Front leg with an articulated knee; kick extends through a full arc.
  if(kick){
    limb(ctx,[[12,-60],[25,-49-swing*8],[53+swing*31,-38-swing*35]],style.primary,18);
    limb(ctx,[[53+swing*31,-38-swing*35],[68+swing*31,-35-swing*35]],"#151b29",14);
@@ -42,32 +40,31 @@ function drawFighter(ctx,f,index,groundY,time){
    limb(ctx,[[12,-60],[17,-34],[22,-12]],style.primary,18);
    limb(ctx,[[22,-12],[37,-7]],"#151b29",14);
  }
- // Torso, layered vest, waist belt and shoulder pads.
  ctx.fillStyle=style.primary;ctx.beginPath();ctx.moveTo(-23,-119);ctx.quadraticCurveTo(0,-130,23,-119);ctx.lineTo(29,-67);ctx.quadraticCurveTo(0,-55,-29,-67);ctx.closePath();ctx.fill();
  rounded(ctx,-27,-121,54,13,6,style.accent);
  ctx.fillStyle=style.secondary;ctx.beginPath();ctx.moveTo(-8,-116);ctx.lineTo(0,-104);ctx.lineTo(8,-116);ctx.lineTo(6,-65);ctx.lineTo(-6,-65);ctx.closePath();ctx.fill();
  rounded(ctx,-25,-69,50,9,4,style.accent);
- // Rear arm with elbow articulation.
  const rearGuard=block?-15:0;
  limb(ctx,[[-22,-111],[-39,-91+rearGuard],[-31,-78+rearGuard]],style.primary,14);
  ctx.fillStyle=style.secondary;ctx.beginPath();ctx.arc(-31,-77+rearGuard,9,0,Math.PI*2);ctx.fill();
- // Front arm: punch fully extends, block raises both fists, special winds up.
  let elbow=[34,-91],fist=[42,-76];
  if(punch){elbow=[37+swing*20,-105];fist=[55+swing*48,-104]}
  else if(block){elbow=[34,-118];fist=[40,-137]}
  else if(special){elbow=[35,-91-swing*22];fist=[45,-75-swing*42]}
+ else if(hit){elbow=[40,-89];fist=[53,-72]}
  limb(ctx,[[22,-111],elbow,fist],style.primary,16);
  ctx.fillStyle=style.secondary;ctx.beginPath();ctx.arc(fist[0],fist[1],11,0,Math.PI*2);ctx.fill();
- // Shoulder badge and forearm wrap.
  ctx.fillStyle=style.secondary;ctx.beginPath();ctx.arc(22,-111,8,0,Math.PI*2);ctx.fill();
  if(block){ctx.strokeStyle="#f6d365";ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-103,53,-1.15,1.15);ctx.stroke()}
  if(special){
    ctx.shadowColor=style.primary;ctx.shadowBlur=25+10*swing;ctx.fillStyle=style.secondary;
    ctx.beginPath();ctx.arc(58,-101-swing*25,16+4*swing,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
  }
+ if(hit){
+   ctx.strokeStyle="#fff2a8";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(31,-155);ctx.lineTo(43,-169);ctx.moveTo(43,-155);ctx.lineTo(55,-167);ctx.stroke();
+ }
  drawHead(ctx,style);
  ctx.restore();
- // Character identity and live action label.
  ctx.textAlign="center";ctx.font="bold 14px system-ui,sans-serif";ctx.fillStyle="#fff";ctx.shadowColor="#000";ctx.shadowBlur=5;
  ctx.fillText(style.name,x,groundY-202);ctx.shadowBlur=0;
  ctx.font="10px system-ui,sans-serif";ctx.fillStyle=style.secondary;
