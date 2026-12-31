@@ -5,6 +5,7 @@ import{SceneManager}from"./core/scene-manager.js";
 import{AssetRegistry}from"./core/asset-registry.js";
 import{loadSpriteManifest}from"./systems/sprite-asset-loader.js";
 import{Camera2D}from"./systems/camera.js";
+import{getCameraTarget}from"./systems/camera-follow.js";
 import{Viewport}from"./systems/viewport.js";
 import{GameLoop}from"./core/game-loop.js";
 import{startAction,releaseBlock}from"./systems/combat.js";
@@ -46,7 +47,7 @@ function makeMatch(){
  updateHud();
 }
 function awaitlessCreate(a,b){
- const m=createMatch({maxHealth:100});
+ const m=createMatch({maxHealth:100,spawnPositions:[360,600],arenaBounds:{minX:40,maxX:1560}});
  applyCharacterDefinition(m.fighters[0],a.definition);
  applyCharacterDefinition(m.fighters[1],b.definition);
  return m;
@@ -77,12 +78,12 @@ const loop=new GameLoop({
    controls.previous.forEach(keys=>keys.clear());
   }
   enterWasDown=enter;
-  if(match){if(ai&&match.status==="active")updateAI({match,controller:ai,dt,startAction,releaseBlock});const combat=updatePlayerCombat({match,input,controller:controls,dt});for(const hit of combat.hits){const defender=match.fighters.find(f=>f.id===hit.defenderId);if(defender)addImpact(impactFeedback,{x:defender.x,y:GAME_CONFIG.stage.groundY-94,blocked:hit.blocked});if(!hit.blocked)recordComboHit(comboTracker,{attackerId:hit.attackerId,defenderId:hit.defenderId,damage:hit.damage,time:elapsed})}updateHud()}
+  if(match){if(ai&&match.status==="active")updateAI({match,controller:ai,dt,startAction,releaseBlock});const combat=updatePlayerCombat({match,input,controller:controls,dt});camera.follow(getCameraTarget(match.fighters),0,0.12);for(const hit of combat.hits){const defender=match.fighters.find(f=>f.id===hit.defenderId);if(defender)addImpact(impactFeedback,{x:defender.x,y:GAME_CONFIG.stage.groundY-94,blocked:hit.blocked});if(!hit.blocked)recordComboHit(comboTracker,{attackerId:hit.attackerId,defenderId:hit.defenderId,damage:hit.damage,time:elapsed})}updateHud()}
  },
  render:()=>{
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#0b101a";ctx.fillRect(0,0,canvas.width,canvas.height);viewport.apply(ctx);
   stage.draw(ctx,960,540,camera.x);
-  if(match)drawFighters(ctx,match.fighters,{groundY:GAME_CONFIG.stage.groundY,time:elapsed,assets});
+  if(match){ctx.save();camera.apply(ctx);drawFighters(ctx,match.fighters,{groundY:GAME_CONFIG.stage.groundY,time:elapsed,assets});ctx.restore()}
   drawImpactFeedback(ctx,impactFeedback);
   scenes.render(ctx,{width:960,height:540});
  }
