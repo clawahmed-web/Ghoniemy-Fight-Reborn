@@ -20,6 +20,8 @@
 - Health bars, round count, wins, round continuation and match restart
 - Short-lived hit and block impact bursts with six directional sparks, driven by confirmed combat-hit events
 - Fixed timestep, viewport scaling, stage layer support
+- Stage image layers now validate decoded image dimensions and numeric settings, reject duplicate IDs, remain depth-sorted, support removal, and tile continuously across the viewport with depth-scaled camera parallax
+- Added stage regression tests for layer validation, ordering/removal, and parallax tiling
 - Automated test coverage for core combat, player controls, HUD, fighter rendering and AI controller
 
 ## Controls
