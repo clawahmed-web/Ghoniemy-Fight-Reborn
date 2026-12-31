@@ -38,7 +38,7 @@ export function createCharacterDefinition(definition) {
     stats: Object.freeze({ ...definition.stats }),
     attacks: Object.freeze(attacks),
     animations: Object.freeze({ ...(definition.animations ?? {}) }),
-    art: Object.freeze({ ...(definition.art ?? {}) })
+    rules: Object.freeze({ ...(definition.rules ?? {}) }),\n    art: Object.freeze({ ...(definition.art ?? {}) })
   });
 }
 
@@ -50,6 +50,6 @@ export function applyCharacterDefinition(fighter, definition) {
   fighter.characterDefinition = character;
   fighter.maxHealth = character.stats.maxHealth;
   fighter.health = Math.min(fighter.health, fighter.maxHealth);
-  fighter.moveSpeed = character.stats.moveSpeed;
+  fighter.moveSpeed = character.stats.moveSpeed;\n  fighter.armorMultiplier = character.stats.armorMultiplier ?? 1;\n  fighter.lowHealthRoundWinThreshold = character.rules?.lowHealthRoundWinThreshold ?? null;
   return fighter;
 }
