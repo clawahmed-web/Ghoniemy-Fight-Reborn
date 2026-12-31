@@ -14,6 +14,7 @@ import{getMatchHudState}from"./systems/match-hud.js";
 import{drawFighters}from"./systems/fighter-renderer.js";
 import{TEMPORARY_ROSTER,getTemporaryFighter}from"./systems/temporary-roster.js";
 import{applyCharacterDefinition}from"./systems/character-definition.js";
+import{updateFighterSelectionPreview}from"./systems/character-select.js";
 import{createAIController,updateAI}from"./systems/ai-controller.js";
 import{createImpactFeedback,addImpact,updateImpactFeedback,drawImpactFeedback}from"./systems/impact-feedback.js";
 
@@ -24,6 +25,9 @@ const viewport=new Viewport({logicalWidth:960,logicalHeight:540});
 const controls=createPlayerController();
 let match,mode="local",ai,elapsed=0,enterWasDown=false;
 const impactFeedback=createImpactFeedback();
+updateFighterSelectionPreview();
+$("select-p1").addEventListener("change",updateFighterSelectionPreview);
+$("select-p2").addEventListener("change",updateFighterSelectionPreview);
 const hud={round:$("round-label"),status:$("match-status"),p1:$("p1-health"),p2:$("p2-health"),w1:$("p1-wins"),w2:$("p2-wins"),hint:$("continue-hint"),name1:$("p1-name"),name2:$("p2-name")};
 function selected(id){return getTemporaryFighter(id)}
 function makeMatch(){
