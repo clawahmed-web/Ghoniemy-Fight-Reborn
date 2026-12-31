@@ -18,6 +18,8 @@ test("updates both selected fighter names, roles and stat bars", () => {
   assert.equal(nodes.get("preview-p2-role").textContent, "Heavy fighter");
   assert.equal(nodes.get("preview-p1-health-value").textContent, "92");
   assert.equal(nodes.get("preview-p2-speed-value").textContent, "215");
+  assert.equal(nodes.get("preview-p1-attacks").textContent, "5 / 8 / 12");
+  assert.equal(nodes.get("preview-p2-attacks").textContent, "7 / 11 / 17");
   assert.equal(nodes.get("preview-p1-health").style.width, "76.66666666666667%");
   assert.equal(nodes.get("preview-p2-speed").style.width, "71.66666666666667%");
 });
