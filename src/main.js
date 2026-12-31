@@ -13,6 +13,7 @@ import{createPlayerController,updatePlayerCombat}from"./systems/player-controlle
 import{getMatchHudState}from"./systems/match-hud.js";
 import{drawFighters}from"./systems/fighter-renderer.js";
 import{TEMPORARY_ROSTER,getTemporaryFighter}from"./systems/temporary-roster.js";
+import{applyCharacterDefinition}from"./systems/character-definition.js";
 import{createAIController,updateAI}from"./systems/ai-controller.js";
 import{createImpactFeedback,addImpact,updateImpactFeedback,drawImpactFeedback}from"./systems/impact-feedback.js";
 
@@ -30,14 +31,14 @@ function makeMatch(){
  match=(awaitlessCreate(a,b));
  hud.name1.textContent=a.name;hud.name2.textContent=b.name;
  ai=$("mode-select").value==="ai"?createAIController({difficulty:$("difficulty").value}):null;
- controls.aiControlled=Boolean(ai);controls.moveSpeeds=[a.speed,b.speed];
+ controls.aiControlled=Boolean(ai);controls.moveSpeeds=[a.definition.stats.moveSpeed,b.definition.stats.moveSpeed];
  controls.controls[1]=ai?{left:"__ai_left",right:"__ai_right",block:"__ai_block",punch:"__ai_punch",kick:"__ai_kick",special:"__ai_special",jump:"__ai_jump",crouch:"__ai_crouch"}:{left:"arrowleft",right:"arrowright",block:"arrowdown",punch:"j",kick:"k",special:"l",jump:"arrowup",crouch:"m"};
  updateHud();
 }
 function awaitlessCreate(a,b){
  const m=createMatch({maxHealth:100});
- m.fighters[0].characterId=a.id;m.fighters[0].maxHealth=a.maxHealth;m.fighters[0].health=a.maxHealth;
- m.fighters[1].characterId=b.id;m.fighters[1].maxHealth=b.maxHealth;m.fighters[1].health=b.maxHealth;
+ applyCharacterDefinition(m.fighters[0],a.definition);
+ applyCharacterDefinition(m.fighters[1],b.definition);
  return m;
 }
 function updateHud(){
