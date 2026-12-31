@@ -15,27 +15,27 @@ Open http://localhost:8080 in a modern browser.
 ```sh
 npm test
 ```
-The test suite uses Node's built-in test runner and does not install packages.
+The suite uses Node's built-in test runner and does not install packages.
 
-## Current foundation
+## Implemented foundation
 - Responsive browser shell and Canvas renderer
 - Scene manager, asset registry, 2D camera and keyboard input scaffold
-- Fixed-timestep game loop with frame-gap clamping
-- Logical 960×540 viewport with centered letterboxing and pointer-coordinate conversion
+- Fixed-timestep game loop and logical 960×540 viewport with letterboxing
 - Stage layer support for user-provided location artwork
-- No heavy game framework or external runtime dependency
+- Fighter primitives for Punch, Kick, Block and Special Attacks, including hit resolution, damage, knockback and defeat
+- Match lifecycle controller with round scoring, configurable wins-to-take-match, round reset and full match reset
+- GitHub Actions workflow configured to run the test suite on pushes and pull requests to main
 
-## Planned game modes and combat
+The combat and match modules are logic foundations; the complete playable match scene, player controls, AI and presentation UI are still pending.
+
+## Planned game modes
 - One player versus AI: Easy, Normal, Hard
 - Local two-player mode
-- Health bars, knockback, character selection and rounds
-- Confirmed move names: Punch, Kick, Block, Special Attacks
-
-These are requirements, not claims that the combat systems are already implemented.
+- Health bars, character selection, rounds and match results
 
 ## Pending user assets
 - Original location/background images
-- Original character reference images
-- Exact full character roster and legacy move names from original source
+- Original character reference images and roster
+- Exact legacy move names from original source
 
 Original user-provided images are canonical. Do not fabricate replacement characters or locations. Keep original files unchanged.
