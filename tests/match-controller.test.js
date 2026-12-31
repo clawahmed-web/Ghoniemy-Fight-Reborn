@@ -114,8 +114,8 @@ test("advances victory and defeat animation clocks after a round ends", () => {
   assert.equal(match.fighters[0].actionTime, 0.1);
   assert.equal(match.fighters[1].actionTime, 0.1);
   assert.equal(updateRoundPresentation(match, 0.05), true);
-  assert.equal(match.fighters[0].actionTime, 0.15);
-  assert.equal(match.fighters[1].actionTime, 0.15);
+  assert.ok(Math.abs(match.fighters[0].actionTime - 0.15) < 1e-9);
+  assert.ok(Math.abs(match.fighters[1].actionTime - 0.15) < 1e-9);
   assert.equal(resetRound(match), true);
   assert.equal(updateRoundPresentation(match, 0.1), false);
   assert.equal(match.fighters[0].actionTime, 0);
