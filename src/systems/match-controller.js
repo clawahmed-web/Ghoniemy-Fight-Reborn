@@ -10,7 +10,10 @@ function resetFighter(fighter, x, maxHealth) {
   fighter.actionTime = 0;
   fighter.cooldown = 0;
   fighter.hitThisAction = false;
+  fighter.hitCountThisAction = 0;
+  fighter.hitstun = 0;
   fighter.blocking = false;
+  fighter.pose = "stand";
   fighter.defeated = false;
   fighter.victorious = false;
 }
