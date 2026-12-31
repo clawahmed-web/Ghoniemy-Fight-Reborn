@@ -1,0 +1,29 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { updateFighterSelectionPreview } from "../src/systems/character-select.js";
+
+test("updates both selected fighter names, roles and stat bars", () => {
+  const values = { "select-p1": "volt", "select-p2": "onyx" };
+  const nodes = new Map();
+  const documentRef = {
+    getElementById(id) {
+      if (id in values) return { value: values[id] };
+      if (!nodes.has(id)) nodes.set(id, { textContent: "", style: {} });
+      return nodes.get(id);
+    }
+  };
+  const selected = updateFighterSelectionPreview(documentRef);
+  assert.deepEqual(selected.map(fighter => fighter.id), ["volt", "onyx"]);
+  assert.equal(nodes.get("preview-p1-name").textContent, "VOLT");
+  assert.equal(nodes.get("preview-p2-role").textContent, "Heavy fighter");
+  assert.equal(nodes.get("preview-p1-health-value").textContent, "92");
+  assert.equal(nodes.get("preview-p2-speed-value").textContent, "215");
+  assert.equal(nodes.get("preview-p1-health").style.width, "76.66666666666667%");
+  assert.equal(nodes.get("preview-p2-speed").style.width, "71.66666666666667%");
+});
+
+test("uses roster defaults when select controls are missing", () => {
+  const documentRef = { getElementById: () => null };
+  const selected = updateFighterSelectionPreview(documentRef);
+  assert.deepEqual(selected.map(fighter => fighter.id), ["ember", "onyx"]);
+});
