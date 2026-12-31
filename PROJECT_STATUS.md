@@ -156,3 +156,11 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Added a CI syntax check for `src/main.js` before the unit suite.
 - GitHub Actions run `53056332500` on commit `e5bfdcf592e089b64c889a7d7f21ba0eb6bc1847`: entrypoint syntax check passed; `npm test` passed; workflow conclusion: success.
 - Visual browser QA remains unverified. Original Ghoniemy artwork remains limited to the five archived sheets; punch, kick, special/pistol, hit, victory, and defeat art are still pending.
+
+
+## Combo timestamp hardening (2027-01-01)
+- Added monotonic timestamp validation to the combo tracker per attacker. An older hit timestamp now throws a RangeError instead of being treated as a continuing combo.
+- Rejected events leave the existing combo count, damage, and last-hit time unchanged.
+- Added a regression test covering timestamp rollback rejection and preservation of the existing entry.
+- The change is committed to main; full CI verification is pending.
+- Browser playtesting remains unverified. The next priority is an end-to-end browser smoke test for both match modes, then integrating the remaining original Ghoniemy action sheets when approved artwork exists.
