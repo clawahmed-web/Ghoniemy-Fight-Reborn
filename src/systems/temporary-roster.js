@@ -1,8 +1,28 @@
-export const TEMPORARY_ROSTER = Object.freeze([
-  Object.freeze({ id: "ember", name: "EMBER", subtitle: "Balanced striker", primary: "#e86b4b", secondary: "#ffc078", accent: "#7c2d2a", hair: "#39251f", speed: 250, maxHealth: 100 }),
-  Object.freeze({ id: "volt", name: "VOLT", subtitle: "Quick movement", primary: "#4ca7df", secondary: "#b7e7ff", accent: "#214c83", hair: "#182332", speed: 285, maxHealth: 92 }),
-  Object.freeze({ id: "onyx", name: "ONYX", subtitle: "Heavy fighter", primary: "#8c78c9", secondary: "#e1d2ff", accent: "#40345f", hair: "#242033", speed: 215, maxHealth: 112 })
-]);
+import { createCharacterDefinition } from "./character-definition.js";
+
+const BASE_ATTACKS = Object.freeze({
+  Punch: Object.freeze({ duration: 0.24, activeStart: 0.07, activeEnd: 0.15, range: 74, damage: 6, knockback: 95, cooldown: 0.28, hitbox: Object.freeze({ width: 74, height: 48 }) }),
+  Kick: Object.freeze({ duration: 0.34, activeStart: 0.11, activeEnd: 0.22, range: 92, damage: 9, knockback: 145, cooldown: 0.4, hitbox: Object.freeze({ width: 92, height: 64 }) }),
+  "Special Attacks": Object.freeze({ duration: 0.5, activeStart: 0.16, activeEnd: 0.3, range: 132, damage: 14, knockback: 205, cooldown: 0.85, hitbox: Object.freeze({ width: 132, height: 90 }) })
+});
+
+const DEFINITIONS = [
+  { id: "ember", name: "EMBER", subtitle: "Balanced striker", primary: "#e86b4b", secondary: "#ffc078", accent: "#7c2d2a", hair: "#39251f", stats: { speed: 250, maxHealth: 100 } },
+  { id: "volt", name: "VOLT", subtitle: "Quick movement", primary: "#4ca7df", secondary: "#b7e7ff", accent: "#214c83", hair: "#182332", stats: { speed: 285, maxHealth: 92 } },
+  { id: "onyx", name: "ONYX", subtitle: "Heavy fighter", primary: "#8c78c9", secondary: "#e1d2ff", accent: "#40345f", hair: "#242033", stats: { speed: 215, maxHealth: 112 } }
+];
+
+export const TEMPORARY_ROSTER = Object.freeze(DEFINITIONS.map(item => {
+  const definition = createCharacterDefinition({
+    id: item.id, name: item.name, subtitle: item.subtitle,
+    stats: { moveSpeed: item.stats.speed, maxHealth: item.stats.maxHealth },
+    attacks: BASE_ATTACKS, animations: {}, art: {}
+  });
+  return Object.freeze({
+    ...item, speed: definition.stats.moveSpeed, maxHealth: definition.stats.maxHealth,
+    attacks: definition.attacks, definition
+  });
+}));
 
 export function getTemporaryFighter(id) {
   return TEMPORARY_ROSTER.find(fighter => fighter.id === id) ?? TEMPORARY_ROSTER[0];
