@@ -89,3 +89,24 @@ test("unblocked hits cause brief hitstun and knockback that decelerates", () => 
   assert.equal(defender.vx, 0);
   assert.equal(startAction(defender, "Punch"), true);
 });
+
+test("uses character-specific attack definitions for damage and timing", () => {
+  const attacker = createFighter({ id: "p1", x: 300 });
+  const defender = createFighter({ id: "p2", x: 350 });
+  attacker.characterDefinition = { attacks: { Punch: { duration: 0.4, activeStart: 0.1, activeEnd: 0.2, range: 80, damage: 11, knockback: 120, cooldown: 0.3 } } };
+  attacker.action = "Punch";
+  attacker.actionTime = 0.15;
+  const result = resolveHit(attacker, defender);
+  assert.equal(result.hit, true);
+  assert.equal(result.damage, 11);
+  assert.equal(defender.health, 89);
+});
+
+test("uses character-specific action duration during recovery", () => {
+  const fighter = createFighter({ id: "p1", x: 300 });
+  fighter.characterDefinition = { attacks: { Kick: { duration: 0.6, cooldown: 0.5 } } };
+  fighter.action = "Kick";
+  fighter.actionTime = 0.4;
+  updateFighter(fighter, 0.1);
+  assert.equal(fighter.action, "Kick");
+});
