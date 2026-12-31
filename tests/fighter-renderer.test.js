@@ -18,3 +18,24 @@ test("advances registered walk sprite clips using match elapsed time",()=>{const
 
 
 test("prioritizes registered defeat and victory clips over locomotion",()=>{const names=[],draws=[];const c=context();c.drawImage=(...args)=>draws.push(args);const assets={getSpriteSheet(key,name){names.push(name);return{image:{},definition:{frameWidth:32,frameHeight:48,frameCount:4,fps:10,loop:false,columns:4}}}};drawFighters(c,[{id:"ghoniemy",characterId:"ghoniemy",x:200,facing:1,action:"idle",defeated:true,actionTime:0.2}],{assets});drawFighters(c,[{id:"ghoniemy",characterId:"ghoniemy",x:300,facing:1,action:"idle",victorious:true,actionTime:0.3}],{assets});assert.deepEqual(names,["defeat","victory"]);assert.equal(draws.length,2)});
+
+
+test("routes every supported combat and terminal action to its sprite clip", () => {
+ const names = [], c = context();
+ c.drawImage = () => {};
+ const assets = { getSpriteSheet(key, name) {
+  names.push(name);
+  return { image: {}, definition: { frameWidth: 32, frameHeight: 48, frameCount: 6, fps: 12, loop: false, columns: 6 } };
+ }};
+ const fighters = [
+  { characterId: "ghoniemy", x: 100, action: "Punch", actionTime: 0.1 },
+  { characterId: "ghoniemy", x: 200, action: "Kick", actionTime: 0.1 },
+  { characterId: "ghoniemy", x: 300, action: "Special Attacks", actionTime: 0.2 },
+  { characterId: "ghoniemy", x: 400, action: "idle", hitstun: 0.1, actionTime: 0.05 },
+  { characterId: "ghoniemy", x: 500, action: "Block" },
+  { characterId: "ghoniemy", x: 600, action: "idle", victorious: true, actionTime: 0.2 },
+  { characterId: "ghoniemy", x: 700, action: "idle", defeated: true, actionTime: 0.2 }
+ ];
+ drawFighters(c, fighters, { assets, time: 1 });
+ assert.deepEqual(names, ["punch", "kick", "special", "hit", "block", "victory", "defeat"]);
+});
