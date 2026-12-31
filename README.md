@@ -28,6 +28,7 @@ These are temporary vector-rendered placeholders and are intended to be replaced
 - First to two round wins
 - Health bars, round score, match winner and restart flow
 - Brief hit/block impact feedback with no external assets or dependencies
+- Validated, depth-sorted parallax stage image layers with full-width tile coverage and removable layers
 - Consecutive-hit combo tracking with a live count and accumulated damage callout
 
 ## Controls
@@ -42,6 +43,7 @@ Punch, Kick, Block and Special Attacks.
 - Replace temporary fighter designs with the user's original character artwork and animation sheets
 - Sprite-sheet playback infrastructure and manifest-driven loading are implemented; production sprite files and clip metadata remain pending
 - Complete character-select polish and stage-specific artwork
+- Browser/device playtesting and balance tuning
 - Browser/device playtesting and balance tuning
 - Touch controls and audio
 
