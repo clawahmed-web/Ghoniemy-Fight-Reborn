@@ -45,7 +45,7 @@ All characters without an explicitly stated armor value use armor multiplier 1.0
 
 ## Character-specific rules and bonuses
 
-- Ghoniemy: no falling bonus item. When health falls below 25, he wins the current round automatically (exact trigger timing and tie/death priority must be implemented deterministically).
+- Ghoniemy: no falling bonus item. When health falls below 25 while still alive, he wins the current round automatically. A lethal hit is resolved first, so death takes priority.
 - Mahmoud: capybara bonus rolls through the full body, 10 damage normally and 15 against Nadine or Yasmin, every 7 seconds.
 - Ali: clay pot labelled "قدرة", 12 damage, every 6 seconds.
 - Yahya: never attacks with his own hands. At 8 consecutive hits without receiving a hit, summon Nadine, Yasmin and Ali in sequence for 8 + 8 + 9 = 25 total damage. Reset the streak when Yahya is hit.
