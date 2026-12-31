@@ -119,3 +119,9 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Updated renderer timing so locomotion/pose clips advance on match elapsed time while action clips use action time. Original character artwork is drawn at its source aspect ratio.
 - Missing art clips still include punch, kick, special attack / pistol draw-fire, hit reaction, victory and defeat. These remain on the procedural fallback until matching original-style animation sheets are created and archived.
 - CI validates loader support for separate source sheets and timed renderer playback. Browser visual verification remains pending.
+
+
+## Asset preservation verification (2027-01-01)
+- Recomputed SHA-256 for all five original uploaded PNG sheets available in the working session and compared each digest with `assets/characters/ghoniemy/source-sheets/SHA256SUMS`; all five matched exactly.
+- Hardened `.github/workflows/archive-ghoniemy-assets.yml`: it is now manual-dispatch only, downloads each source to a temporary file, verifies its pinned SHA-256 before installing it over a tracked asset, and checks the full repository checksum manifest before commit.
+- This prevents a stale or changed attachment URL from silently replacing the approved source artwork. The workflow itself has not been manually dispatched as part of this verification; the existing committed PNGs were verified directly.
