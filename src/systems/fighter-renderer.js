@@ -28,9 +28,12 @@ function drawFighter(ctx,f,index,groundY,time){
  const moving=action==="idle"&&Math.abs(f.vx||0)>8;
  const stride=moving?Math.sin(time*12+index*Math.PI)*Math.min(1,Math.abs(f.vx||0)/250):0;
  const breath=Math.sin(time*4+index)*2+(moving?Math.abs(stride)*2:0);
+ const crouching=f.pose==="crouch"&&action==="idle";
+ const jumping=f.pose==="jump"&&action==="idle";
+ const jumpLift=jumping?Math.abs(Math.sin(time*5+index))*48:0;
  const punch=action==="Punch",kick=action==="Kick",block=action==="Block",special=action==="Special Attacks",hit=action==="Hit";
  const lean=punch?swing*9:special?swing*5:hit?-11:0;
- ctx.save();ctx.translate(x,groundY+breath);ctx.scale(face,1);ctx.globalAlpha=f.defeated?.38:1;
+ ctx.save();ctx.translate(x,groundY+breath-jumpLift);ctx.scale(face,crouching?0.72:1);ctx.globalAlpha=f.defeated?.38:1;
  ctx.fillStyle="#03071299";ctx.beginPath();ctx.ellipse(0,4,43,10,0,0,Math.PI*2);ctx.fill();
  ctx.save();ctx.translate(lean,0);
  const rearKick=kick?swing*27:0;
@@ -71,7 +74,7 @@ function drawFighter(ctx,f,index,groundY,time){
  ctx.textAlign="center";ctx.font="bold 14px system-ui,sans-serif";ctx.fillStyle="#fff";ctx.shadowColor="#000";ctx.shadowBlur=5;
  ctx.fillText(style.name,x,groundY-202);ctx.shadowBlur=0;
  ctx.font="10px system-ui,sans-serif";ctx.fillStyle=style.secondary;
- ctx.fillText(action==="idle"?style.subtitle:action.toUpperCase(),x,groundY-185);
+ ctx.fillText(action!=="idle"?action.toUpperCase():crouching?"CROUCH":jumping?"JUMP":style.subtitle,x,groundY-185);
  ctx.restore();
 }
 export function drawFighters(ctx,fighters,{groundY=430,time=0}={}){
