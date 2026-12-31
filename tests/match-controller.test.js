@@ -54,3 +54,25 @@ test("rejects a winner outside the match", () => {
   const match = createMatch();
   assert.throws(() => recordRoundResult(match, "unknown"), /fighter in this match/);
 });
+
+
+test("marks winner and loser for terminal sprite routing at round end", () => {
+  const match = createMatch();
+  assert.equal(recordRoundResult(match, "player-2"), true);
+  assert.equal(match.fighters[1].victorious, true);
+  assert.equal(match.fighters[1].defeated, false);
+  assert.equal(match.fighters[0].defeated, true);
+  assert.equal(match.fighters[0].victorious, false);
+  assert.equal(match.fighters[0].action, "idle");
+  assert.equal(match.fighters[1].action, "idle");
+});
+
+test("clears victory and defeat presentation flags on round and match reset", () => {
+  const match = createMatch({ roundsToWin: 1 });
+  recordRoundResult(match, "player-1");
+  assert.equal(match.fighters[0].victorious, true);
+  assert.equal(match.fighters[1].defeated, true);
+  assert.equal(resetMatch(match), true);
+  assert.equal(match.fighters[0].victorious, false);
+  assert.equal(match.fighters[1].defeated, false);
+});
