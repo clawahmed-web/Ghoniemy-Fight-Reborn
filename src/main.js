@@ -30,7 +30,7 @@ function makeMatch(){
  hud.name1.textContent=a.name;hud.name2.textContent=b.name;
  ai=$("mode-select").value==="ai"?createAIController({difficulty:$("difficulty").value}):null;
  controls.aiControlled=Boolean(ai);controls.moveSpeeds=[a.speed,b.speed];
- controls.controls[1]=ai?{left:"__ai_left",right:"__ai_right",block:"__ai_block",punch:"__ai_punch",kick:"__ai_kick",special:"__ai_special"}:{left:"arrowleft",right:"arrowright",block:"arrowdown",punch:"j",kick:"k",special:"l"};
+ controls.controls[1]=ai?{left:"__ai_left",right:"__ai_right",block:"__ai_block",punch:"__ai_punch",kick:"__ai_kick",special:"__ai_special",jump:"__ai_jump",crouch:"__ai_crouch"}:{left:"arrowleft",right:"arrowright",block:"arrowdown",punch:"j",kick:"k",special:"l",jump:"arrowup",crouch:"m"};
  updateHud();
 }
 function awaitlessCreate(a,b){
