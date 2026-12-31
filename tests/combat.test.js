@@ -110,3 +110,30 @@ test("uses character-specific action duration during recovery", () => {
   updateFighter(fighter, 0.1);
   assert.equal(fighter.action, "Kick");
 });
+
+
+test("hitbox geometry respects facing and horizontal boundaries", () => {
+  const attacker = createFighter({ id: "p1", x: 100, facing: 1 });
+  const defender = createFighter({ id: "p2", x: 205, facing: -1 });
+  attacker.characterDefinition = { attacks: { Punch: { duration: 0.3, activeStart: 0.05, activeEnd: 0.2, range: 74, damage: 6, knockback: 95, cooldown: 0.2, hitbox: { width: 74, height: 48 } } } };
+  attacker.action = "Punch";
+  attacker.actionTime = 0.1;
+  assert.equal(resolveHit(attacker, defender).hit, false);
+  attacker.facing = -1;
+  defender.x = 80;
+  defender.facing = 1;
+  assert.equal(resolveHit(attacker, defender).hit, false);
+});
+
+test("hitbox geometry rejects vertical separation and supports crouching hurtboxes", () => {
+  const attacker = createFighter({ id: "p1", x: 100 });
+  const defender = createFighter({ id: "p2", x: 150, facing: -1 });
+  attacker.characterDefinition = { attacks: { Punch: { duration: 0.3, activeStart: 0.05, activeEnd: 0.2, range: 74, damage: 6, knockback: 95, cooldown: 0.2, hitbox: { width: 74, height: 48 } } } };
+  attacker.action = "Punch";
+  attacker.actionTime = 0.1;
+  defender.y = -130;
+  assert.equal(resolveHit(attacker, defender).hit, false);
+  defender.y = 0;
+  defender.pose = "crouch";
+  assert.equal(resolveHit(attacker, defender).hit, true);
+});
