@@ -1,21 +1,80 @@
 import { getTemporaryFighter } from "./temporary-roster.js";
-function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+
+function rounded(ctx,x,y,w,h,r,fill){
+  ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+}
+function line(ctx,points,color,width){
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);
+  for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);
+  ctx.stroke();
+}
+function limb(ctx,points,color,width){line(ctx,points,color,width)}
+function drawHead(ctx,style){
+  // Neck, ears, face, hair and facial features.
+  rounded(ctx,-8,-119,16,24,6,"#b87957");
+  ctx.fillStyle="#c98d68";ctx.beginPath();ctx.ellipse(0,-145,23,29,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#8b5944";ctx.beginPath();ctx.ellipse(-22,-145,5,8,0,0,Math.PI*2);ctx.ellipse(22,-145,5,8,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=style.hair;ctx.beginPath();ctx.moveTo(-23,-151);ctx.quadraticCurveTo(-29,-184,0,-179);ctx.quadraticCurveTo(29,-183,24,-148);ctx.lineTo(16,-158);ctx.lineTo(8,-165);ctx.lineTo(-1,-157);ctx.lineTo(-13,-164);ctx.lineTo(-19,-151);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#211a1a";ctx.beginPath();ctx.ellipse(-8,-145,2.5,3.5,0,0,Math.PI*2);ctx.ellipse(9,-145,2.5,3.5,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#704331";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-5,-132);ctx.quadraticCurveTo(0,-129,5,-132);ctx.stroke();
+  ctx.strokeStyle=style.secondary;ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-146,24,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
+}
+function drawFighter(ctx,f,index,groundY,time){
+ const style=getTemporaryFighter(f.characterId),x=f.x,face=f.facing||(index?-1:1);
+ const action=f.action||"idle",t=f.actionTime||0,progress=action==="idle"?0:Math.min(1,t/(action==="Punch"?.24:action==="Kick"?.34:action==="Special Attacks"?.5:.3));
+ const swing=Math.sin(progress*Math.PI),breath=Math.sin(time*4+index)*2;
+ const punch=action==="Punch",kick=action==="Kick",block=action==="Block",special=action==="Special Attacks";
+ const lean=punch?swing*9:special?swing*5:0;
+ ctx.save();ctx.translate(x,groundY+breath);ctx.scale(face,1);ctx.globalAlpha=f.defeated?.38:1;
+ // Ground shadow and a readable full-body silhouette.
+ ctx.fillStyle="#03071299";ctx.beginPath();ctx.ellipse(0,4,43,10,0,0,Math.PI*2);ctx.fill();
+ ctx.save();ctx.translate(lean,0);
+ // Rear leg and boot.
+ const rearKick=kick?swing*27:0;
+ limb(ctx,[[-12,-59],[-18,-34-rearKick],[-22,-12]],style.accent,17);
+ limb(ctx,[[-22,-12],[-34,-7]],"#151b29",13);
+ // Front leg with an articulated knee; kick extends through a full arc.
+ if(kick){
+   limb(ctx,[[12,-60],[25,-49-swing*8],[53+swing*31,-38-swing*35]],style.primary,18);
+   limb(ctx,[[53+swing*31,-38-swing*35],[68+swing*31,-35-swing*35]],"#151b29",14);
+ }else{
+   limb(ctx,[[12,-60],[17,-34],[22,-12]],style.primary,18);
+   limb(ctx,[[22,-12],[37,-7]],"#151b29",14);
+ }
+ // Torso, layered vest, waist belt and shoulder pads.
+ ctx.fillStyle=style.primary;ctx.beginPath();ctx.moveTo(-23,-119);ctx.quadraticCurveTo(0,-130,23,-119);ctx.lineTo(29,-67);ctx.quadraticCurveTo(0,-55,-29,-67);ctx.closePath();ctx.fill();
+ rounded(ctx,-27,-121,54,13,6,style.accent);
+ ctx.fillStyle=style.secondary;ctx.beginPath();ctx.moveTo(-8,-116);ctx.lineTo(0,-104);ctx.lineTo(8,-116);ctx.lineTo(6,-65);ctx.lineTo(-6,-65);ctx.closePath();ctx.fill();
+ rounded(ctx,-25,-69,50,9,4,style.accent);
+ // Rear arm with elbow articulation.
+ const rearGuard=block?-15:0;
+ limb(ctx,[[-22,-111],[-39,-91+rearGuard],[-31,-78+rearGuard]],style.primary,14);
+ ctx.fillStyle=style.secondary;ctx.beginPath();ctx.arc(-31,-77+rearGuard,9,0,Math.PI*2);ctx.fill();
+ // Front arm: punch fully extends, block raises both fists, special winds up.
+ let elbow=[34,-91],fist=[42,-76];
+ if(punch){elbow=[37+swing*20,-105];fist=[55+swing*48,-104]}
+ else if(block){elbow=[34,-118];fist=[40,-137]}
+ else if(special){elbow=[35,-91-swing*22];fist=[45,-75-swing*42]}
+ limb(ctx,[[22,-111],elbow,fist],style.primary,16);
+ ctx.fillStyle=style.secondary;ctx.beginPath();ctx.arc(fist[0],fist[1],11,0,Math.PI*2);ctx.fill();
+ // Shoulder badge and forearm wrap.
+ ctx.fillStyle=style.secondary;ctx.beginPath();ctx.arc(22,-111,8,0,Math.PI*2);ctx.fill();
+ if(block){ctx.strokeStyle="#f6d365";ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-103,53,-1.15,1.15);ctx.stroke()}
+ if(special){
+   ctx.shadowColor=style.primary;ctx.shadowBlur=25+10*swing;ctx.fillStyle=style.secondary;
+   ctx.beginPath();ctx.arc(58,-101-swing*25,16+4*swing,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ }
+ drawHead(ctx,style);
+ ctx.restore();
+ // Character identity and live action label.
+ ctx.textAlign="center";ctx.font="bold 14px system-ui,sans-serif";ctx.fillStyle="#fff";ctx.shadowColor="#000";ctx.shadowBlur=5;
+ ctx.fillText(style.name,x,groundY-202);ctx.shadowBlur=0;
+ ctx.font="10px system-ui,sans-serif";ctx.fillStyle=style.secondary;
+ ctx.fillText(action==="idle"?style.subtitle:action.toUpperCase(),x,groundY-185);
+ ctx.restore();
+}
 export function drawFighters(ctx,fighters,{groundY=430,time=0}={}){
  if(!ctx||!Array.isArray(fighters))throw new TypeError("Canvas context and fighter list are required");
- fighters.forEach((f,i)=>{
-  const s=getTemporaryFighter(f.characterId),x=f.x,face=f.facing||(i?-1:1),a=f.action,b=f.blocking;
-  ctx.save();ctx.translate(x,groundY+Math.sin(time*4+i)*(a==="idle"?2:0));ctx.scale(face,1);ctx.globalAlpha=f.defeated?.4:1;
-  ctx.fillStyle="#050a1288";ctx.beginPath();ctx.ellipse(0,3,42,10,0,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle=s.accent;roundRect(ctx,-23,-58,18,52,7);roundRect(ctx,5,-58,18,52,7);
-  ctx.fillStyle="#111827";roundRect(ctx,-28,-12,26,12,5);roundRect(ctx,2,-12,28,12,5);
-  ctx.fillStyle=s.primary;roundRect(ctx,-30,-119,60,65,15);ctx.fillStyle=s.secondary;roundRect(ctx,-8,-112,16,52,6);
-  ctx.strokeStyle=s.primary;ctx.lineWidth=15;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(-25,-105);ctx.lineTo(-39,b?-102:-78);ctx.stroke();
-  ctx.beginPath();ctx.moveTo(25,-105);ctx.lineTo(a==="Punch"?90:39,a==="Punch"?-91:-78);ctx.stroke();
-  ctx.fillStyle="#d9a47e";ctx.beginPath();ctx.arc(0,-139,25,0,Math.PI*2);ctx.fill();ctx.fillStyle=s.accent;ctx.beginPath();ctx.arc(0,-147,26,Math.PI,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#f8fafc";roundRect(ctx,5,-145,15,7,3);
-  if(b){ctx.strokeStyle="#f6d365";ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-92,48,-1.25,1.25);ctx.stroke()}
-  else if(a==="Kick"){ctx.strokeStyle=s.secondary;ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(15,-57);ctx.lineTo(58,-39);ctx.stroke()}
-  else if(a==="Special Attacks"){ctx.shadowColor=s.primary;ctx.shadowBlur=24;ctx.fillStyle=s.secondary;ctx.beginPath();ctx.arc(64,-88,18,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}
-  ctx.restore();ctx.save();ctx.textAlign="center";ctx.font="bold 13px system-ui";ctx.fillStyle="#fff";ctx.fillText(s.name,x,groundY-184);ctx.font="10px system-ui";ctx.fillStyle=s.secondary;ctx.fillText(a==="idle"?s.subtitle:a.toUpperCase(),x,groundY-168);ctx.restore();
- });
+ fighters.forEach((fighter,index)=>{if(fighter&&Number.isFinite(fighter.x))drawFighter(ctx,fighter,index,groundY,time)});
 }
