@@ -2,13 +2,13 @@ import { faceOpponents, releaseBlock, resolveHit, startAction, updateFighter } f
 import { recordRoundResult } from "./match-controller.js";
 
 export const DEFAULT_CONTROLS = Object.freeze([
-  Object.freeze({ left: "a", right: "d", block: "s", punch: "f", kick: "g", special: "h" }),
-  Object.freeze({ left: "arrowleft", right: "arrowright", block: "arrowdown", punch: "j", kick: "k", special: "l" })
+  Object.freeze({ left: "a", right: "d", block: "s", punch: "f", kick: "g", special: "h", jump: "w", crouch: "x" }),
+  Object.freeze({ left: "arrowleft", right: "arrowright", block: "arrowdown", punch: "j", kick: "k", special: "l", jump: "arrowup", crouch: "m" })
 ]);
 
 export function createPlayerController({ controls = DEFAULT_CONTROLS, moveSpeed = 250 } = {}) {
   if (!Array.isArray(controls) || controls.length !== 2 ||
-      !controls.every(map => map && ["left", "right", "block", "punch", "kick", "special"].every(key => typeof map[key] === "string" && map[key].length))) {
+      !controls.every(map => map && ["left", "right", "block", "punch", "kick", "special", "jump", "crouch"].every(key => typeof map[key] === "string" && map[key].length))) {
     throw new TypeError("Two complete player control maps are required");
   }
   if (!Number.isFinite(moveSpeed) || moveSpeed <= 0) throw new RangeError("moveSpeed must be positive");
@@ -24,6 +24,7 @@ function handleAction(fighter, map, input, previous) {
   const blockDown = pressed(input, map.block);
   if (blockDown && fighter.action === "idle") startAction(fighter, "Block");
   if (!blockDown && fighter.action === "Block") releaseBlock(fighter);
+  fighter.pose = fighter.action === "idle" && pressed(input, map.crouch) ? "crouch" : fighter.action === "idle" && pressed(input, map.jump) ? "jump" : "stand";
   const actions = [[map.punch, "Punch"], [map.kick, "Kick"], [map.special, "Special Attacks"]];
   for (const [key, action] of actions) {
     if (pressed(input, key) && !previous.has(key)) startAction(fighter, action);
@@ -54,7 +55,7 @@ export function updatePlayerCombat({ match, input, controller, dt }) {
         : (Number(right) - Number(left)) * (controller.moveSpeeds?.[index] ?? controller.moveSpeed);
     }
     updateFighter(fighter, dt);
-    controller.previous[index] = new Set([map.left, map.right, map.block, map.punch, map.kick, map.special].filter(key => pressed(input, key)));
+    controller.previous[index] = new Set([map.left, map.right, map.block, map.punch, map.kick, map.special, map.jump, map.crouch].filter(key => pressed(input, key)));
   });
 
   faceOpponents(first, second);
