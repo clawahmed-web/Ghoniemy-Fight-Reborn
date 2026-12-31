@@ -34,7 +34,7 @@ const comboHud={p1: $("p1-combo"),p2:$("p2-combo")};
 updateFighterSelectionPreview();
 $("select-p1").addEventListener("change",updateFighterSelectionPreview);
 $("select-p2").addEventListener("change",updateFighterSelectionPreview);
-const hud={round:$("round-label"),status:$("match-status"),p1:$("p1-health"),p2:$("p2-health"),w1:$("p1-wins"),w2:$("p2-wins"),hint:$("continue-hint"),name1:$("p1-name"),name2:$("p2-name")};
+const hud={round:$("round-label"),status:$("match-status"),p1:$("p1-health"),p2:$("p2-health"),w1:$("p1-wins"),w2:$("p2-wins"),continueButton:$("continue-match"),name1:$("p1-name"),name2:$("p2-name")};
 function selected(id){return getTemporaryFighter(id)}
 function makeMatch(){
  clearComboTracker(comboTracker);
@@ -61,12 +61,12 @@ function updateHud(){
  hud.p1.parentElement.setAttribute("aria-valuenow",String(Math.round(s.firstHealth)));
  hud.p2.parentElement.setAttribute("aria-valuenow",String(Math.round(s.secondHealth)));
  hud.w1.textContent=s.firstWins;hud.w2.textContent=s.secondWins;
- hud.hint.hidden=match.status==="active";
+ hud.continueButton.hidden=match.status==="active";hud.continueButton.textContent=match.status==="complete"?"PLAY AGAIN":"CONTINUE";
 }
-function resize(){const r=canvas.getBoundingClientRect();if(!viewport.resize(r.width,r.height,window.devicePixelRatio||1))return;canvas.width=viewport.pixelWidth;canvas.height=viewport.pixelHeight}
+function continueMatch(){if(!match)return;if(match.status==="round-over")resetRound(match);else if(match.status==="complete")resetMatch(match);controls.previous.forEach(keys=>keys.clear());updateHud()}\nfunction resize(){const r=canvas.getBoundingClientRect();if(!viewport.resize(r.width,r.height,window.devicePixelRatio||1))return;canvas.width=viewport.pixelWidth;canvas.height=viewport.pixelHeight}
 const observer=new ResizeObserver(resize);observer.observe(canvas);window.addEventListener("orientationchange",resize);resize();
 $("start-match").addEventListener("click",()=>{$("setup").hidden=true;$("game-shell").hidden=false;makeMatch()});
-$("back-setup").addEventListener("click",()=>{$("game-shell").hidden=true;$("setup").hidden=false});
+$("continue-match").addEventListener("click",continueMatch);\n$("back-setup").addEventListener("click",()=>{$("game-shell").hidden=true;$("setup").hidden=false});
 $("mode-select").addEventListener("change",()=>{$("difficulty-wrap").hidden=$("mode-select").value!=="ai"});
 const loop=new GameLoop({
  update:dt=>{
