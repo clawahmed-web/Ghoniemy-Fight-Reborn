@@ -8,8 +8,8 @@ This file is the handoff point for future continuation. Work from the existing H
 - [x] Add a capability/tooling reference document.
 - [x] Archive the five original Ghoniemy source sheets in GitHub.
 - [x] Keep the multi-source sprite loader and animation manifest in the codebase.
-- [ ] Verify all original source-sheet checksums against the uploaded originals.
-- [ ] Inspect the archive workflow and ensure it cannot overwrite approved assets with invalid downloads.
+- [x] Verify all five original source-sheet SHA-256 checksums against the uploaded PNGs in the current session; all five match exactly.
+- [x] Harden the archive workflow: manual-only trigger, verify each download against its pinned SHA-256 before replacing any tracked asset, then verify the repository checksum manifest.
 - [ ] Locate the original Khaled character sheets from the prior work and archive them unchanged. Current repository tree has no Khaled asset files; do not invent them.
 
 ## P1 — Complete Ghoniemy animation set
