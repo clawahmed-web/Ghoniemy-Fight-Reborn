@@ -50,7 +50,7 @@ export function applyCharacterDefinition(fighter, definition) {
   fighter.characterId = character.id;
   fighter.characterDefinition = character;
   fighter.maxHealth = character.stats.maxHealth;
-  fighter.health = Math.min(fighter.health, fighter.maxHealth);
+  fighter.health = character.stats.maxHealth;
   fighter.moveSpeed = character.stats.moveSpeed;
   fighter.armorMultiplier = character.stats.armorMultiplier ?? 1;
   fighter.lowHealthRoundWinThreshold = character.rules?.lowHealthRoundWinThreshold ?? null;
