@@ -22,6 +22,7 @@
 - Fixed timestep, viewport scaling, stage layer support
 - Stage image layers now validate decoded image dimensions and numeric settings, reject duplicate IDs, remain depth-sorted, support removal, and tile continuously across the viewport with depth-scaled camera parallax
 - Camera follow now validates target/smoothing values, validates and copies world bounds, clamps correctly when the world is smaller than the viewport, and supports clearing bounds
+- Camera follow is now connected to the live match: it tracks the midpoint between both fighters across an extended arena, clamps at world edges, and applies the world translation to fighter rendering while the stage remains screen-space with parallax
 - Added stage regression tests for layer validation, ordering/removal, and parallax tiling
 - Automated test coverage for core combat, player controls, HUD, fighter rendering and AI controller
 
@@ -42,6 +43,7 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 
 ## Remaining
 - Verify runtime in a real browser and fix any integration defects
+- Tune camera dead-zone and follow responsiveness after browser playtesting
 - Added reusable sprite-sheet frame selection, looping/non-looping playback, registry support, and renderer integration that selects idle/walk/jump/crouch/punch/kick/block/special/hit clips when registered
 - Procedural full-body renderer remains the automatic fallback whenever a character clip is not registered; no production sprite assets have been inserted yet
 - Add clean production sprite frames after the temporary reference sheets are normalized; current placeholder motion remains procedural
