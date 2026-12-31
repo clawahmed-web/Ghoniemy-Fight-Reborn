@@ -2,30 +2,8 @@ import { validateSpriteAnimation } from "./sprite-animation.js";
 
 const SAFE_ASSET_PATH = /^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[a-zA-Z0-9_./-]+$/;
 
-function validateCharacterEntry(id, entry) {
-  if (!id || typeof id !== "string" || !entry || typeof entry !== "object" || Array.isArray(entry)) return "Invalid character entry";
-  if (typeof entry.src !== "string" || !SAFE_ASSET_PATH.test(entry.src) || entry.src.split("/").some(segment => segment === "." || segment === "..")) return "Sprite src must be a safe relative asset path";
-  if (!entry.animations || typeof entry.animations !== "object" || Array.isArray(entry.animations)) return "Character animations must be an object";
-  return null;
-}
-
-function collectValidAnimations(definitions, image) {
-  const valid = {};
-  const rejected = [];
-  for (const [name, definition] of Object.entries(definitions)) {
-    try {
-      const clip = validateSpriteAnimation(definition);
-      const requiredWidth = clip.columns * clip.frameWidth;
-      const requiredHeight = Math.ceil(clip.frameCount / clip.columns) * clip.frameHeight;
-      if (requiredWidth > image.naturalWidth || requiredHeight > image.naturalHeight) {
-        throw new RangeError("Animation frames exceed sprite sheet dimensions");
-      }
-      valid[name] = clip;
-    } catch (error) {
-      rejected.push({ name, reason: error?.message ?? "Invalid animation definition" });
-    }
-  }
-  return { valid, rejected };
+function isSafeAssetPath(path) {
+  return typeof path === "string" && SAFE_ASSET_PATH.test(path) && !path.split("/").some(segment => segment === "." || segment === "..");
 }
 
 export async function loadCharacterSpriteSheets(manifest, registry, options = {}) {
@@ -38,37 +16,58 @@ export async function loadCharacterSpriteSheets(manifest, registry, options = {}
   if (!characters || typeof characters !== "object" || Array.isArray(characters)) throw new TypeError("Manifest characters must be an object");
 
   for (const [id, entry] of Object.entries(characters)) {
-    const invalid = validateCharacterEntry(id, entry);
-    if (invalid) {
-      report.failed.push({ id, reason: invalid });
+    if (!id || !entry || typeof entry !== "object" || Array.isArray(entry) || !entry.animations || typeof entry.animations !== "object" || Array.isArray(entry.animations)) {
+      report.failed.push({ id, reason: "Invalid character entry or animations map" });
       continue;
     }
-    try {
-      const image = imageFactory();
-      if (!image) throw new Error("Image factory returned no image");
-      const url = new URL(entry.src, baseUrl).href;
-      image.decoding = "async";
-      image.src = url;
-      if (typeof image.decode === "function") {
-        await image.decode();
-      } else {
-        await new Promise((resolve, reject) => {
+    const grouped = new Map();
+    for (const [name, rawDefinition] of Object.entries(entry.animations)) {
+      const src = rawDefinition?.src ?? entry.src;
+      if (!isSafeAssetPath(src)) {
+        report.failed.push({ id, animation: name, reason: "Sprite src must be a safe relative asset path" });
+        continue;
+      }
+      try {
+        const { src: ignoredSrc, ...definition } = rawDefinition;
+        const clip = validateSpriteAnimation(definition);
+        const list = grouped.get(src) ?? [];
+        list.push({ name, clip });
+        grouped.set(src, list);
+      } catch (error) {
+        report.failed.push({ id, animation: name, src, reason: error?.message ?? "Invalid animation definition" });
+      }
+    }
+
+    for (const [src, clips] of grouped) {
+      try {
+        const image = imageFactory();
+        if (!image) throw new Error("Image factory returned no image");
+        image.decoding = "async";
+        image.src = new URL(src, baseUrl).href;
+        if (typeof image.decode === "function") await image.decode();
+        else await new Promise((resolve, reject) => {
           image.onload = resolve;
           image.onerror = () => reject(new Error("Image failed to load"));
         });
+        if (!Number.isFinite(image.naturalWidth) || !Number.isFinite(image.naturalHeight) || image.naturalWidth <= 0 || image.naturalHeight <= 0) {
+          throw new Error("Decoded sprite sheet has no dimensions");
+        }
+        const valid = [];
+        for (const { name, clip } of clips) {
+          const requiredWidth = clip.columns * clip.frameWidth;
+          const requiredHeight = Math.ceil(clip.frameCount / clip.columns) * clip.frameHeight;
+          if (requiredWidth > image.naturalWidth || requiredHeight > image.naturalHeight) {
+            report.failed.push({ id, animation: name, src, reason: "Animation frames exceed sprite sheet dimensions" });
+            continue;
+          }
+          registry.registerSpriteSheet(id, image, { [name]: clip });
+          valid.push(name);
+        }
+        if (valid.length) report.loaded.push({ id, src, clips: valid });
+        else report.skipped.push({ id, src, reason: "No valid animation clips" });
+      } catch (error) {
+        report.failed.push({ id, src, reason: error?.message ?? "Unknown image loading error" });
       }
-      if (!Number.isFinite(image.naturalWidth) || !Number.isFinite(image.naturalHeight) || image.naturalWidth <= 0 || image.naturalHeight <= 0) {
-        throw new Error("Decoded sprite sheet has no dimensions");
-      }
-      const { valid, rejected } = collectValidAnimations(entry.animations, image);
-      if (!Object.keys(valid).length) {
-        report.skipped.push({ id, src: entry.src, reason: "No valid animation clips", rejected });
-        continue;
-      }
-      registry.registerSpriteSheet(id, image, valid);
-      report.loaded.push({ id, src: entry.src, clips: Object.keys(valid), rejected });
-    } catch (error) {
-      report.failed.push({ id, src: entry.src, reason: error?.message ?? "Unknown image loading error" });
     }
   }
   return report;
