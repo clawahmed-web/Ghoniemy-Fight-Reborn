@@ -11,7 +11,7 @@ export function createFighter({ id, x, facing = 1, maxHealth = 100, bounds = { m
   if (!Number.isFinite(x) || !Number.isFinite(maxHealth) || maxHealth <= 0) throw new RangeError("Invalid fighter position or health");
   if (!bounds || !(bounds.minX < bounds.maxX)) throw new RangeError("Invalid arena bounds");
   return {
-    id, x, y: 0, vx: 0, facing: facing < 0 ? -1 : 1,
+    id, x, y: 0, vx: 0, facing: facing < 0 ? -1 : 1, hurtbox: { width: 44, height: 170 },
     health: maxHealth, maxHealth, bounds: { ...bounds },
     action: "idle", actionTime: 0, cooldown: 0, hitThisAction: false,
     blocking: false, hitstun: 0, pose: "stand", roundsWon: 0, defeated: false
@@ -71,8 +71,25 @@ export function resolveHit(attacker, defender) {
   const spec = attacker?.characterDefinition?.attacks?.[attacker.action] ?? ACTIONS[attacker?.action];
   if (!spec || attacker.hitThisAction || attacker.defeated || defender.defeated) return { hit: false, damage: 0, blocked: false };
   if (attacker.actionTime < spec.activeStart || attacker.actionTime > spec.activeEnd) return { hit: false, damage: 0, blocked: false };
-  const distance = Math.abs(defender.x - attacker.x);
-  if (distance > spec.range) return { hit: false, damage: 0, blocked: false };
+  const direction = attacker.facing < 0 ? -1 : 1;
+  const targetDirection = defender.x >= attacker.x ? 1 : -1;
+  if (direction !== targetDirection) return { hit: false, damage: 0, blocked: false };
+
+  const hitbox = spec.hitbox ?? { width: spec.range, height: 96 };
+  const hurtbox = defender.hurtbox ?? { width: 44, height: defender.pose === "crouch" ? 105 : 170 };
+  const attackStart = attacker.x + direction * 18;
+  const attackEnd = attacker.x + direction * (18 + hitbox.width);
+  const attackLeft = Math.min(attackStart, attackEnd);
+  const attackRight = Math.max(attackStart, attackEnd);
+  const hurtLeft = defender.x - hurtbox.width / 2;
+  const hurtRight = defender.x + hurtbox.width / 2;
+  const attackBottom = (Number.isFinite(attacker.y) ? attacker.y : 0) - 42;
+  const attackTop = attackBottom - hitbox.height;
+  const hurtBottom = Number.isFinite(defender.y) ? defender.y : 0;
+  const hurtTop = hurtBottom - (defender.pose === "crouch" ? Math.min(hurtbox.height, 105) : hurtbox.height);
+  const overlaps = attackLeft <= hurtRight && attackRight >= hurtLeft &&
+    attackTop <= hurtBottom && attackBottom >= hurtTop;
+  if (!overlaps) return { hit: false, damage: 0, blocked: false };
   attacker.hitThisAction = true;
   const blocked = defender.blocking && defender.facing === (attacker.x >= defender.x ? 1 : -1);
   const damage = blocked ? Math.max(1, Math.floor(spec.damage * 0.15)) : spec.damage;
