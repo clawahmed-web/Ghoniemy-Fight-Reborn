@@ -60,3 +60,5 @@ test("rejects incomplete mappings and invalid speed", () => {
   assert.throws(() => createPlayerController({ controls: [{ left: "a" }, {}] }), /complete/);
   assert.throws(() => createPlayerController({ moveSpeed: 0 }), /positive/);
 });
+
+test("maps jump and crouch inputs to explicit fighter poses",()=>{const match=createMatch();const controller=createPlayerController();updatePlayerCombat({match,input:input("w"),controller,dt:0.016});assert.equal(match.fighters[0].pose,"jump");updatePlayerCombat({match,input:input("x"),controller,dt:0.016});assert.equal(match.fighters[0].pose,"crouch");updatePlayerCombat({match,input:input(),controller,dt:0.016});assert.equal(match.fighters[0].pose,"stand")});
