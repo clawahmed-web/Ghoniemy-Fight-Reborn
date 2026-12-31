@@ -30,3 +30,15 @@ test("combo tracker can be cleared and rejects invalid hit data", () => {
   clearComboTracker(tracker);
   assert.equal(tracker.entries.size, 0);
 });
+
+test("rejects out-of-order hit timestamps without changing the active combo", () => {
+  const tracker = createComboTracker();
+  recordComboHit(tracker, { attackerId: "p1", defenderId: "p2", damage: 6, time: 2 });
+  assert.throws(
+    () => recordComboHit(tracker, { attackerId: "p1", defenderId: "p2", damage: 9, time: 1.9 }),
+    RangeError
+  );
+  const [entry] = updateComboTracker(tracker, 2);
+  assert.equal(entry.count, 1);
+  assert.equal(entry.damage, 6);
+});
