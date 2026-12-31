@@ -70,7 +70,7 @@ const loop=new GameLoop({
  render:()=>{
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#0b101a";ctx.fillRect(0,0,canvas.width,canvas.height);viewport.apply(ctx);
   stage.draw(ctx,960,540,camera.x);
-  if(match)drawFighters(ctx,match.fighters,{groundY:GAME_CONFIG.stage.groundY,time:elapsed});
+  if(match)drawFighters(ctx,match.fighters,{groundY:GAME_CONFIG.stage.groundY,time:elapsed,assets});
   drawImpactFeedback(ctx,impactFeedback);
   scenes.render(ctx,{width:960,height:540});
  }
