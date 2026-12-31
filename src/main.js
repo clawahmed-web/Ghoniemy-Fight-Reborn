@@ -9,7 +9,7 @@ import{getCameraTarget}from"./systems/camera-follow.js";
 import{Viewport}from"./systems/viewport.js";
 import{GameLoop}from"./core/game-loop.js";
 import{startAction,releaseBlock}from"./systems/combat.js";
-import{createMatch,resetRound,resetMatch}from"./systems/match-controller.js";
+import{createMatch,resetRound,resetMatch,updateRoundPresentation}from"./systems/match-controller.js";
 import{createPlayerController,updatePlayerCombat}from"./systems/player-controller.js";
 import{getMatchHudState}from"./systems/match-hud.js";
 import{drawFighters}from"./systems/fighter-renderer.js";
@@ -78,7 +78,7 @@ const loop=new GameLoop({
    controls.previous.forEach(keys=>keys.clear());
   }
   enterWasDown=enter;
-  if(match){if(ai&&match.status==="active")updateAI({match,controller:ai,dt,startAction,releaseBlock});const combat=updatePlayerCombat({match,input,controller:controls,dt});camera.follow(getCameraTarget(match.fighters,{currentCameraX:camera.x,deadZoneRatio:0.18}),0,0.12);for(const hit of combat.hits){const defender=match.fighters.find(f=>f.id===hit.defenderId);if(defender)addImpact(impactFeedback,{x:defender.x,y:GAME_CONFIG.stage.groundY-94,blocked:hit.blocked});if(!hit.blocked)recordComboHit(comboTracker,{attackerId:hit.attackerId,defenderId:hit.defenderId,damage:hit.damage,time:elapsed})}updateHud()}
+  if(match){if(match.status==="active"){if(ai)updateAI({match,controller:ai,dt,startAction,releaseBlock});const combat=updatePlayerCombat({match,input,controller:controls,dt});for(const hit of combat.hits){const defender=match.fighters.find(f=>f.id===hit.defenderId);if(defender)addImpact(impactFeedback,{x:defender.x,y:GAME_CONFIG.stage.groundY-94,blocked:hit.blocked});if(!hit.blocked)recordComboHit(comboTracker,{attackerId:hit.attackerId,defenderId:hit.defenderId,damage:hit.damage,time:elapsed})}}else{updateRoundPresentation(match,dt)}camera.follow(getCameraTarget(match.fighters,{currentCameraX:camera.x,deadZoneRatio:0.18}),0,0.12);updateHud()}
  },
  render:()=>{
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#0b101a";ctx.fillRect(0,0,canvas.width,canvas.height);viewport.apply(ctx);
