@@ -3,6 +3,7 @@ import{Stage}from"./stage.js";
 import{InputManager}from"./input.js";
 import{SceneManager}from"./core/scene-manager.js";
 import{AssetRegistry}from"./core/asset-registry.js";
+import{loadSpriteManifest}from"./systems/sprite-asset-loader.js";
 import{Camera2D}from"./systems/camera.js";
 import{Viewport}from"./systems/viewport.js";
 import{GameLoop}from"./core/game-loop.js";
@@ -76,5 +77,6 @@ const loop=new GameLoop({
  }
 });
 loop.start();
+void loadSpriteManifest("./src/systems/asset-manifest.json",assets).then(report=>{window.GhoniemySpriteLoadReport=report}).catch(error=>{window.GhoniemySpriteLoadReport={loaded:[],failed:[{id:"manifest",reason:error.message}],skipped:[]}});
 window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,get match(){return match},roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch}),createAIController,updateAI});
 window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect()},{once:true});
