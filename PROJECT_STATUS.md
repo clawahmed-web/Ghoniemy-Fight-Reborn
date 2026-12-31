@@ -132,3 +132,10 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Terminal-state clips use action-time playback, consistent with attack and hit-reaction clips.
 - Added a regression test proving defeat/victory clip selection takes priority over idle/locomotion.
 - No victory/defeat source artwork was fabricated; until those approved sheets are registered, the existing renderer fallback remains active.
+
+
+## Ghoniemy round-end animation state integration (2027-01-01)
+- Round resolution now marks the winning fighter as `victorious` and the losing fighter as `defeated`, and stops their current action/movement for terminal presentation.
+- Round and match resets clear both presentation flags.
+- Added regression tests for winner/loser flags and reset behavior. These flags feed the victory/defeat clip routing added in the previous change.
+- The actual victory/defeat artwork remains pending; no substitute sprite art was invented.
