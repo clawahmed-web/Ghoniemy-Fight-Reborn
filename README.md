@@ -27,6 +27,7 @@ These are temporary vector-rendered placeholders and are intended to be replaced
 - Player versus CPU with Easy, Normal and Hard difficulty
 - First to two round wins
 - Health bars, round score, match winner and restart flow
+- Brief hit/block impact feedback with no external assets or dependencies
 
 ## Controls
 - Player 1: A/D move, S Block, F Punch, G Kick, H Special Attacks
