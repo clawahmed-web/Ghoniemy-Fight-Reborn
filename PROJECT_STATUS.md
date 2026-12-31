@@ -139,3 +139,9 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Round and match resets clear both presentation flags.
 - Added regression tests for winner/loser flags and reset behavior. These flags feed the victory/defeat clip routing added in the previous change.
 - The actual victory/defeat artwork remains pending; no substitute sprite art was invented.
+
+
+## Complete round-reset combat cleanup (2027-01-01)
+- Round and full-match resets now clear stale hit-stun, multi-hit counters, and crouch pose in addition to health, movement, action, cooldown, block, and terminal presentation flags.
+- Added regression tests for both round reset and full-match reset to prevent combat state leaking into the next round.
+- GitHub Actions run for commit `c14564079899d58621c7c57a53079c67ebcc074d` completed successfully (node-tests job).
