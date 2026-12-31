@@ -19,7 +19,7 @@ export function createFighter({ id, x, facing = 1, maxHealth = 100, bounds = { m
 }
 
 export function startAction(fighter, action) {
-  if (!fighter || fighter.defeated || fighter.health <= 0 || fighter.hitstun > 0 || fighter.action !== "idle" || fighter.cooldown > 0) return false;
+  if (!fighter || fighter.defeated || fighter.victorious || fighter.health <= 0 || fighter.hitstun > 0 || fighter.action !== "idle" || fighter.cooldown > 0) return false;
   if (action === "Block") {
     fighter.action = "Block";
     fighter.blocking = true;
@@ -48,6 +48,7 @@ export function updateFighter(fighter, dt) {
   if (!Number.isFinite(dt) || dt < 0) throw new RangeError("dt must be a non-negative number");
   fighter.cooldown = Math.max(0, fighter.cooldown - dt);
   if (fighter.hitstun > 0) {
+    fighter.actionTime = (fighter.actionTime || 0) + dt;
     fighter.hitstun = Math.max(0, fighter.hitstun - dt);
     fighter.x = Math.max(fighter.bounds.minX, Math.min(fighter.bounds.maxX, fighter.x + fighter.vx * dt));
     const drag = Math.max(0, 1 - (FRICTION * dt) / Math.max(Math.abs(fighter.vx), 1));
