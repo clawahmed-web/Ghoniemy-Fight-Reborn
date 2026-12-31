@@ -28,6 +28,7 @@ These are temporary vector-rendered placeholders and are intended to be replaced
 - First to two round wins
 - Health bars, round score, match winner and restart flow
 - Brief hit/block impact feedback with no external assets or dependencies
+- Consecutive-hit combo tracking with a live count and accumulated damage callout
 
 ## Controls
 - Player 1: A/D move, S Block, F Punch, G Kick, H Special Attacks
