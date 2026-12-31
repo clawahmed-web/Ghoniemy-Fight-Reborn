@@ -53,3 +53,8 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 
 - Hardened sprite manifest loading: validates each clip with the shared animation schema, checks frame-grid bounds against decoded image dimensions, and reports invalid clips individually while retaining valid clips from the same sheet.
 - Added regression coverage for mixed-validity animation sets and sheets whose clips exceed the image bounds.
+
+- Added a validated unified character-definition model containing movement/health stats, per-action timing/damage/range/knockback/cooldown, hitbox dimensions, animation metadata and art metadata.
+- Migrated the temporary roster to this definition model and apply each definition directly to its fighter at match creation.
+- Combat hit resolution and recovery timing now read the fighter's own attack definitions, with existing defaults retained as fallback.
+- Added tests for character-specific damage and action duration.
