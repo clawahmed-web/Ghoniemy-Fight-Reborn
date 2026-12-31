@@ -15,6 +15,7 @@ export function updateAI({ match, controller, dt, startAction, releaseBlock }) {
   const [human, bot] = match.fighters;
   controller.timer -= dt;
   updateFighter(bot, dt);
+  if (bot.hitstun > 0) return;
   const distance = Math.abs(human.x - bot.x);
   const direction = human.x < bot.x ? -1 : 1;
   bot.facing = direction;
