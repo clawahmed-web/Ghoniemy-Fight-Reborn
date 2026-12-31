@@ -145,3 +145,14 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Round and full-match resets now clear stale hit-stun, multi-hit counters, and crouch pose in addition to health, movement, action, cooldown, block, and terminal presentation flags.
 - Added regression tests for both round reset and full-match reset to prevent combat state leaking into the next round.
 - GitHub Actions run for commit `c14564079899d58621c7c57a53079c67ebcc074d` completed successfully (node-tests job).
+
+
+## Ghoniemy combat animation clock integration (2027-01-01)
+- Fixed hit-reaction timing: hit-stun now advances the fighter action clock, so a registered `hit` sprite clip can progress instead of remaining on frame zero.
+- Added match-presentation ticking for `round-over` and `complete` states; victorious and defeated fighters now advance their terminal clips even though player input and AI are disabled outside an active round.
+- Prevented victorious fighters from starting new combat actions.
+- Exposed the presentation update through the browser foundation match-system API.
+- Added automated regression tests for hit-reaction timing, round-over and completed-match terminal timing, clock reset on a new round, and routing of punch/kick/special/hit/block/victory/defeat clips.
+- Added a CI syntax check for `src/main.js` before the unit suite.
+- GitHub Actions run `53056332500` on commit `e5bfdcf592e089b64c889a7d7f21ba0eb6bc1847`: entrypoint syntax check passed; `npm test` passed; workflow conclusion: success.
+- Visual browser QA remains unverified. Original Ghoniemy artwork remains limited to the five archived sheets; punch, kick, special/pistol, hit, victory, and defeat art are still pending.
