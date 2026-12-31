@@ -14,6 +14,7 @@
 - AI approach, attack and guard decisions
 - Articulated full-body fighter rendering with head, face, hair, torso, arms, legs and boots; action poses respond to idle, Punch, Kick, Block, Special Attacks and defeat
 - Health bars, round count, wins, round continuation and match restart
+- Short-lived hit and block impact bursts with six directional sparks, driven by confirmed combat-hit events
 - Fixed timestep, viewport scaling, stage layer support
 - Automated test coverage for core combat, player controls, HUD, fighter rendering and AI controller
 
