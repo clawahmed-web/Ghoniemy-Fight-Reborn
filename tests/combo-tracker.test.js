@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createComboTracker, recordComboHit, updateComboTracker, clearComboTracker } from "../src/systems/combo-tracker.js";
+
+test("starts a combo and accumulates consecutive hit count and damage", () => {
+  const tracker = createComboTracker();
+  recordComboHit(tracker, { attackerId: "p1", defenderId: "p2", damage: 6, time: 1 });
+  const combo = recordComboHit(tracker, { attackerId: "p1", defenderId: "p2", damage: 9, time: 1.5 });
+  assert.equal(combo.count, 2);
+  assert.equal(combo.damage, 15);
+});
+
+test("a late hit or a different defender starts a new combo", () => {
+  const tracker = createComboTracker({ windowSeconds: 1 });
+  recordComboHit(tracker, { attackerId: "p1", defenderId: "p2", damage: 5, time: 1 });
+  assert.equal(recordComboHit(tracker, { attackerId: "p1", defenderId: "p2", damage: 7, time: 2.01 }).count, 1);
+  assert.equal(recordComboHit(tracker, { attackerId: "p1", defenderId: "p3", damage: 4, time: 2.2 }).count, 1);
+});
+
+test("combo entries expire after the combo window", () => {
+  const tracker = createComboTracker();
+  recordComboHit(tracker, { attackerId: "p1", defenderId: "p2", damage: 6, time: 1 });
+  assert.deepEqual(updateComboTracker(tracker, 2.2), []);
+});
+
+test("combo tracker can be cleared and rejects invalid hit data", () => {
+  const tracker = createComboTracker();
+  assert.throws(() => recordComboHit(tracker, { attackerId: "p1", defenderId: "p2", damage: 0, time: 1 }), /Valid/);
+  recordComboHit(tracker, { attackerId: "p1", defenderId: "p2", damage: 6, time: 1 });
+  clearComboTracker(tracker);
+  assert.equal(tracker.entries.size, 0);
+});
