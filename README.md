@@ -39,7 +39,13 @@ Punch, Kick, Block and Special Attacks.
 
 ## Pending final game work
 - Replace temporary fighter designs with the user's original character artwork and animation sheets
-- Add full sprite animation states and impact effects
+- Sprite-sheet playback infrastructure and manifest-driven loading are implemented; production sprite files and clip metadata remain pending
 - Complete character-select polish and stage-specific artwork
 - Browser/device playtesting and balance tuning
 - Touch controls and audio
+
+
+## Sprite asset integration
+The game reads `src/systems/asset-manifest.json` at startup. Character entries can point to local PNG sprite sheets and define per-state clips; successful sheets are registered automatically. A missing or invalid sheet is isolated and the existing procedural fighter renderer remains available. The latest load report is exposed as `window.GhoniemySpriteLoadReport` for diagnostics.
+
+No production sprite sheets are included yet. Add the user's approved artwork under the local assets directory and define its real frame dimensions and clip metadata in the manifest before enabling it.
