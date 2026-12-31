@@ -10,6 +10,7 @@ import{createFighter,startAction,releaseBlock,updateFighter,resolveHit,faceOppon
 import{createMatch,recordRoundResult,resetRound,resetMatch}from"./systems/match-controller.js";
 import{createPlayerController,updatePlayerCombat}from"./systems/player-controller.js";
 import{getMatchHudState}from"./systems/match-hud.js";
+import{drawFighterMarkers}from"./systems/fighter-renderer.js";
 
 const canvas=document.querySelector("#game");
 const ctx=canvas.getContext("2d",{alpha:false});
@@ -75,6 +76,7 @@ const loop=new GameLoop({
     ctx.fillRect(0,0,canvas.width,canvas.height);
     viewport.apply(ctx);
     stage.draw(ctx,GAME_CONFIG.render.logicalWidth,GAME_CONFIG.render.logicalHeight,camera.x);
+    drawFighterMarkers(ctx,match.fighters,{groundY:GAME_CONFIG.stage.groundY});
     scenes.render(ctx,{width:GAME_CONFIG.render.logicalWidth,height:GAME_CONFIG.render.logicalHeight});
   }
 });
@@ -86,6 +88,6 @@ window.GhoniemyFoundation=Object.freeze({
   combat:Object.freeze({createFighter,startAction,releaseBlock,updateFighter,resolveHit,faceOpponents}),
   matchSystem:Object.freeze({createMatch,recordRoundResult,resetRound,resetMatch}),
   players:Object.freeze({createPlayerController,updatePlayerCombat}),
-  hud:Object.freeze({getMatchHudState})
+  hud:Object.freeze({getMatchHudState,drawFighterMarkers})
 });
 window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect()},{once:true});
