@@ -63,10 +63,12 @@ function updateHud(){
  hud.w1.textContent=s.firstWins;hud.w2.textContent=s.secondWins;
  hud.continueButton.hidden=match.status==="active";hud.continueButton.textContent=match.status==="complete"?"PLAY AGAIN":"CONTINUE";
 }
-function continueMatch(){if(!match)return;if(match.status==="round-over")resetRound(match);else if(match.status==="complete")resetMatch(match);controls.previous.forEach(keys=>keys.clear());updateHud()}\nfunction resize(){const r=canvas.getBoundingClientRect();if(!viewport.resize(r.width,r.height,window.devicePixelRatio||1))return;canvas.width=viewport.pixelWidth;canvas.height=viewport.pixelHeight}
+function continueMatch(){if(!match)return;if(match.status==="round-over")resetRound(match);else if(match.status==="complete")resetMatch(match);controls.previous.forEach(keys=>keys.clear());updateHud()}
+function resize(){const r=canvas.getBoundingClientRect();if(!viewport.resize(r.width,r.height,window.devicePixelRatio||1))return;canvas.width=viewport.pixelWidth;canvas.height=viewport.pixelHeight}
 const observer=new ResizeObserver(resize);observer.observe(canvas);window.addEventListener("orientationchange",resize);resize();
 $("start-match").addEventListener("click",()=>{$("setup").hidden=true;$("game-shell").hidden=false;makeMatch()});
-$("continue-match").addEventListener("click",continueMatch);\n$("back-setup").addEventListener("click",()=>{$("game-shell").hidden=true;$("setup").hidden=false});
+$("continue-match").addEventListener("click",continueMatch);
+$("back-setup").addEventListener("click",()=>{$("game-shell").hidden=true;$("setup").hidden=false});
 $("mode-select").addEventListener("change",()=>{$("difficulty-wrap").hidden=$("mode-select").value!=="ai"});
 const loop=new GameLoop({
  update:dt=>{
@@ -90,5 +92,5 @@ const loop=new GameLoop({
 });
 loop.start();
 void loadSpriteManifest("./src/systems/asset-manifest.json",assets).then(report=>{window.GhoniemySpriteLoadReport=report}).catch(error=>{window.GhoniemySpriteLoadReport={loaded:[],failed:[{id:"manifest",reason:error.message}],skipped:[]}});
-window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,get match(){return match},roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch}),createAIController,updateAI});
+window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,get match(){return match},roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch,updateRoundPresentation}),createAIController,updateAI});
 window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect();touchControlsCleanup()},{once:true});
