@@ -46,3 +46,7 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Improve AI strategy and tune combat balance
 - Replace temporary fighters and stage with the user's original assets when provided
 - Add sound and mobile touch controls
+
+- Added a manifest-driven sprite asset loader with safe relative paths, async image decoding, per-character failure isolation, and diagnostics; startup loads the manifest without blocking the match.
+- Added automated tests for successful registration, decode failures, empty clip definitions, unsafe paths, and manifest fetching.
+- Production character entries remain intentionally unconfigured until real user-approved sprite sheets and their measured frame metadata are supplied.
