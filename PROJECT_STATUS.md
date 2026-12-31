@@ -39,7 +39,8 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 
 ## Remaining
 - Verify runtime in a real browser and fix any integration defects
-- Added reusable sprite-sheet frame selection, looping/non-looping playback, and registry support; no production sprite assets have been inserted yet
+- Added reusable sprite-sheet frame selection, looping/non-looping playback, registry support, and renderer integration that selects idle/walk/jump/crouch/punch/kick/block/special/hit clips when registered
+- Procedural full-body renderer remains the automatic fallback whenever a character clip is not registered; no production sprite assets have been inserted yet
 - Add clean production sprite frames after the temporary reference sheets are normalized; current placeholder motion remains procedural
 - Replace procedural placeholder motion with clean production sprite frames after final art references are supplied
 - Improve AI strategy and tune combat balance
