@@ -16,6 +16,9 @@ export function getCameraTarget(fighters, {
 
   const maxCameraX = Math.max(0, worldWidth - viewportWidth);
   const midpoint = (fighters[0].x + fighters[1].x) / 2;
+  if (deadZoneRatio === 0) {
+    return Math.max(0, Math.min(midpoint - viewportWidth / 2, maxCameraX));
+  }
   const deadZone = viewportWidth * deadZoneRatio;
   const leftEdge = currentCameraX + deadZone;
   const rightEdge = currentCameraX + viewportWidth - deadZone;
