@@ -22,11 +22,11 @@ function drawHead(ctx,style){
 }
 function drawFighter(ctx,f,index,groundY,time,assets){
  const style=getTemporaryFighter(f.characterId),x=f.x,face=f.facing||(index?-1:1);
- const action=f.hitstun>0?"Hit":f.action||"idle";
- const animationName=action==="Punch"?"punch":action==="Kick"?"kick":action==="Block"?"block":action==="Special Attacks"?"special":action==="Hit"?"hit":f.pose==="jump"?"jump":f.pose==="crouch"?"crouch":Math.abs(f.vx||0)>8?"walk":"idle";
+ const action=f.defeated?"Defeat":f.victorious?"Victory":f.hitstun>0?"Hit":f.action||"idle";
+ const animationName=action==="Punch"?"punch":action==="Kick"?"kick":action==="Block"?"block":action==="Special Attacks"?"special":action==="Hit"?"hit":action==="Victory"?"victory":action==="Defeat"?"defeat":f.pose==="jump"?"jump":f.pose==="crouch"?"crouch":Math.abs(f.vx||0)>8?"walk":"idle";
  const sprite=assets?.getSpriteSheet?.(f.characterId,animationName);
  if(sprite){
-  const actionTimed=["punch","kick","special","hit"].includes(animationName);
+  const actionTimed=["punch","kick","special","hit","victory","defeat"].includes(animationName);
   const elapsed=actionTimed?(f.actionTime||0):time;
   ctx.save();ctx.translate(x,groundY);ctx.scale(face,1);
   drawSpriteAnimation(ctx,sprite.image,sprite.definition,elapsed,-48,-192,96,192);
