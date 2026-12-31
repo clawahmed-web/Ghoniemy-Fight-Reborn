@@ -6,20 +6,17 @@
     "layout": "row-major grid",
     "frameOrigin": "top-left",
     "units": "pixels",
-    "animationFields": ["frameWidth", "frameHeight", "frameCount", "fps", "loop", "columns"]
+    "animationFields": ["src", "frameWidth", "frameHeight", "frameCount", "fps", "loop", "columns"]
   },
   "locations": {},
   "characters": {
     "ghoniemy": {
-      "src": "../../assets/characters/ghoniemy/source-sheets/00-idle-source.png",
       "animations": {
-        "idle": { "frameWidth": 362, "frameHeight": 724, "frameCount": 6, "fps": 7, "loop": true, "columns": 6 }
-      },
-      "animationSources": {
-        "walk": "../../assets/characters/ghoniemy/source-sheets/01-walk-source.png",
-        "jump": "../../assets/characters/ghoniemy/source-sheets/02-jump-source.png",
-        "crouch": "../../assets/characters/ghoniemy/source-sheets/03-crouch-source.png",
-        "block": "../../assets/characters/ghoniemy/source-sheets/04-block-source.png"
+        "idle": { "src": "../../assets/characters/ghoniemy/source-sheets/00-idle-source.png", "frameWidth": 362, "frameHeight": 724, "frameCount": 6, "fps": 7, "loop": true, "columns": 6 },
+        "walk": { "src": "../../assets/characters/ghoniemy/source-sheets/01-walk-source.png", "frameWidth": 362, "frameHeight": 724, "frameCount": 6, "fps": 10, "loop": true, "columns": 6 },
+        "jump": { "src": "../../assets/characters/ghoniemy/source-sheets/02-jump-source.png", "frameWidth": 362, "frameHeight": 724, "frameCount": 6, "fps": 10, "loop": false, "columns": 6 },
+        "crouch": { "src": "../../assets/characters/ghoniemy/source-sheets/03-crouch-source.png", "frameWidth": 362, "frameHeight": 724, "frameCount": 6, "fps": 8, "loop": false, "columns": 6 },
+        "block": { "src": "../../assets/characters/ghoniemy/source-sheets/04-block-source.png", "frameWidth": 362, "frameHeight": 724, "frameCount": 6, "fps": 8, "loop": true, "columns": 6 }
       }
     }
   },
