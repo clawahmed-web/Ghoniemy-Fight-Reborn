@@ -20,6 +20,8 @@ export function updateFighterSelectionPreview(documentRef = document) {
     setText(documentRef, `preview-p${side}-role`, fighter.subtitle);
     setText(documentRef, `preview-p${side}-health-value`, fighter.maxHealth);
     setText(documentRef, `preview-p${side}-speed-value`, fighter.speed);
+    const attacks = fighter.definition.attacks;
+    setText(documentRef, `preview-p${side}-attacks`, [attacks.Punch.damage, attacks.Kick.damage, attacks["Special Attacks"].damage].join(" / "));
     setBar(documentRef, `preview-p${side}-health`, fighter.maxHealth, 120);
     setBar(documentRef, `preview-p${side}-speed`, fighter.speed, 300);
   });
