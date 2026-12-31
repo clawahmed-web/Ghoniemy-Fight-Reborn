@@ -25,14 +25,14 @@ This file is the handoff point for future continuation. Work from the existing H
 - [ ] Victory sprite sheet.
 - [ ] Defeat sprite sheet.
 - [ ] Add each approved sheet to the manifest and validate dimensions/transparency/frame metadata.
-- [ ] Connect all action clips to combat/match state transitions and test them.
+- [x] Connect all action clips to combat/match state transitions and test their routing/timing; missing art still falls back until approved sheets are registered.
 - [x] Route explicit victory/defeat fighter states to their dedicated clips when approved sheets are registered; retain fallback rendering until then.
 - [x] Set winner/loser presentation flags at round end and clear them on reset so terminal clips can actually be selected.
 
 ## P2 — Character and combat integration
 - [ ] Confirm all existing roster definitions and map approved assets to the correct character IDs.
 - [ ] Ensure health, damage, blocking, hit-stun, knockback, and hit feedback are synchronized with animation state.
-- [ ] Ensure round-end victory/defeat states stop normal control and play the correct animation.
+- [x] Ensure round-end victory/defeat states stop normal control and advance their terminal animation clocks; approved terminal artwork remains pending.
 - [ ] Verify player-vs-AI and local two-player modes end-to-end.
 - [ ] Verify keyboard and touch control parity.
 
@@ -54,3 +54,11 @@ At the end of each work session, update:
 
 ## Continuation rule
 When the user presses Continue, resume from this backlog and current GitHub HEAD. Do not recreate the project, do not open Runway, and do not generate video. Use the image-generation workflow already established in the conversation for new still sprite sheets, then archive each approved image to this repository before integrating it.
+
+
+## 2027-01-01 animation timing continuation
+- [x] Advance hit-reaction action time during hit-stun so a registered hit sprite sheet does not remain on its first frame.
+- [x] Advance victory/defeat action time during round-over and completed-match states; active input/AI remain disabled outside active matches.
+- [x] Prevent victorious fighters from starting another action.
+- [x] Add routing coverage for punch, kick, special, hit, block, victory, and defeat clips.
+- [x] Add a CI syntax check for the browser entrypoint before running the Node test suite.
