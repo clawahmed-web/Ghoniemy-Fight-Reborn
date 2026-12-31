@@ -1,8 +1,50 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createAIController,updateAI} from "../src/systems/ai-controller.js";
-import {createMatch} from "../src/systems/match-controller.js";
-import {startAction,releaseBlock} from "../src/systems/combat.js";
-test("creates all supported difficulty profiles",()=>{for(const difficulty of ["easy","normal","hard"])assert.equal(createAIController({difficulty}).difficulty,difficulty);assert.throws(()=>createAIController({difficulty:"impossible"}),/Unsupported/)});
-test("AI closes distance toward the player",()=>{const match=createMatch();match.fighters[0].x=200;match.fighters[1].x=800;const ai=createAIController({difficulty:"normal"});updateAI({match,controller:ai,dt:0.5,startAction,releaseBlock});assert.ok(match.fighters[1].vx<0)});
-test("AI does not act after a match ends",()=>{const match=createMatch();match.status="complete";const ai=createAIController();updateAI({match,controller:ai,dt:1,startAction,releaseBlock});assert.equal(match.fighters[1].vx,0)});
+import { createAIController, updateAI, chooseAIAction } from "../src/systems/ai-controller.js";
+import { createMatch } from "../src/systems/match-controller.js";
+import { startAction, releaseBlock } from "../src/systems/combat.js";
+
+test("creates all supported difficulty profiles", () => {
+  for (const difficulty of ["easy", "normal", "hard"]) assert.equal(createAIController({ difficulty }).difficulty, difficulty);
+  assert.throws(() => createAIController({ difficulty: "impossible" }), /Unsupported/);
+});
+
+test("difficulty profiles scale reaction, aggression, guard and special usage", () => {
+  const easy = createAIController({ difficulty: "easy" }).settings;
+  const hard = createAIController({ difficulty: "hard" }).settings;
+  assert.ok(hard.reaction < easy.reaction);
+  assert.ok(hard.aggression > easy.aggression);
+  assert.ok(hard.guard > easy.guard);
+  assert.ok(hard.special > easy.special);
+});
+
+test("AI closes distance toward the player", () => {
+  const match = createMatch();
+  match.fighters[0].x = 200;
+  match.fighters[1].x = 800;
+  const ai = createAIController({ difficulty: "normal" });
+  updateAI({ match, controller: ai, dt: 0.5, startAction, releaseBlock });
+  assert.ok(match.fighters[1].vx < 0);
+});
+
+test("AI chooses defensive and varied attacks based on range and opponent action", () => {
+  const settings = createAIController({ difficulty: "hard" }).settings;
+  assert.equal(chooseAIAction({ distance: 70, roll: 0.1, opponentAttacking: true, settings }), "Block");
+  assert.equal(chooseAIAction({ distance: 120, roll: 0.25, opponentAttacking: false, settings }), "Special Attacks");
+  assert.equal(chooseAIAction({ distance: 90, roll: 0.45, opponentAttacking: false, settings }), "Kick");
+  assert.equal(chooseAIAction({ distance: 60, roll: 0.69, opponentAttacking: false, settings }), "Punch");
+  assert.equal(chooseAIAction({ distance: 60, roll: 0.95, opponentAttacking: false, settings }), "idle");
+});
+
+test("AI does not act after a match ends", () => {
+  const match = createMatch();
+  match.status = "complete";
+  const ai = createAIController();
+  updateAI({ match, controller: ai, dt: 1, startAction, releaseBlock });
+  assert.equal(match.fighters[1].vx, 0);
+});
+
+test("AI decision rejects invalid inputs", () => {
+  const settings = createAIController().settings;
+  assert.throws(() => chooseAIAction({ distance: -1, roll: 0.5, opponentAttacking: false, settings }), /Valid/);
+});
