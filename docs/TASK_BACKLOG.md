@@ -25,7 +25,9 @@ This file is the handoff point for future continuation. Work from the existing H
 - [ ] Victory sprite sheet.
 - [ ] Defeat sprite sheet.
 - [ ] Add each approved sheet to the manifest and validate dimensions/transparency/frame metadata.
-- [ ] Connect all action clips to combat/match state transitions and test them.\n- [x] Route explicit victory/defeat fighter states to their dedicated clips when approved sheets are registered; retain fallback rendering until then.\n- [x] Set winner/loser presentation flags at round end and clear them on reset so terminal clips can actually be selected.
+- [ ] Connect all action clips to combat/match state transitions and test them.
+- [x] Route explicit victory/defeat fighter states to their dedicated clips when approved sheets are registered; retain fallback rendering until then.
+- [x] Set winner/loser presentation flags at round end and clear them on reset so terminal clips can actually be selected.
 
 ## P2 — Character and combat integration
 - [ ] Confirm all existing roster definitions and map approved assets to the correct character IDs.
