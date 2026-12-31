@@ -53,3 +53,6 @@ Punch, Kick, Block and Special Attacks.
 The game reads `src/systems/asset-manifest.json` at startup. Character entries can point to local PNG sprite sheets and define per-state clips; successful sheets are registered automatically. A missing or invalid sheet is isolated and the existing procedural fighter renderer remains available. The latest load report is exposed as `window.GhoniemySpriteLoadReport` for diagnostics.
 
 No production sprite sheets are included yet. Add the user's approved artwork under the local assets directory and define its real frame dimensions and clip metadata in the manifest before enabling it.
+
+## Camera framing update
+The live camera uses an 18% horizontal dead zone on each side of the viewport: small fighter movements no longer pull the camera continuously, while crossing an inner edge smoothly advances the camera target. The framing remains clamped to the 1,600-unit arena.
