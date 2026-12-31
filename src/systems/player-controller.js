@@ -12,7 +12,7 @@ export function createPlayerController({ controls = DEFAULT_CONTROLS, moveSpeed 
     throw new TypeError("Two complete player control maps are required");
   }
   if (!Number.isFinite(moveSpeed) || moveSpeed <= 0) throw new RangeError("moveSpeed must be positive");
-  return { controls: controls.map(map => ({ ...map })), moveSpeed, previous: [new Set(), new Set()] };
+  return { controls: controls.map(map => ({ ...map })), moveSpeed, moveSpeeds: [moveSpeed, moveSpeed], aiControlled: false, previous: [new Set(), new Set()] };
 }
 
 function pressed(input, key) {
@@ -39,6 +39,7 @@ export function updatePlayerCombat({ match, input, controller, dt }) {
   faceOpponents(first, second);
 
   match.fighters.forEach((fighter, index) => {
+    if (index === 1 && controller.aiControlled) return;
     const map = controller.controls[index];
     const previous = controller.previous[index];
     const left = pressed(input, map.left);
@@ -46,7 +47,7 @@ export function updatePlayerCombat({ match, input, controller, dt }) {
     handleAction(fighter, map, input, previous);
     fighter.vx = fighter.action === "Block" || fighter.action !== "idle"
       ? 0
-      : (Number(right) - Number(left)) * controller.moveSpeed;
+      : (Number(right) - Number(left)) * (controller.moveSpeeds?.[index] ?? controller.moveSpeed);
     updateFighter(fighter, dt);
     controller.previous[index] = new Set([map.left, map.right, map.block, map.punch, map.kick, map.special].filter(key => pressed(input, key)));
   });
