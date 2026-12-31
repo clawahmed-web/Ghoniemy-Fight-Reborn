@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createMatch, recordRoundResult, resetRound, resetMatch } from "../src/systems/match-controller.js";
+import { createMatch, recordRoundResult, resetRound, resetMatch, updateRoundPresentation } from "../src/systems/match-controller.js";
 
 test("creates a two-fighter match with configurable round target", () => {
   const match = createMatch({ roundsToWin: 3 });
@@ -104,4 +104,37 @@ test("clears stale combat state on full match reset", () => {
   assert.equal(fighter.hitstun, 0);
   assert.equal(fighter.hitCountThisAction, 0);
   assert.equal(fighter.pose, "stand");
+});
+
+
+test("advances victory and defeat animation clocks after a round ends", () => {
+  const match = createMatch();
+  assert.equal(recordRoundResult(match, "player-1"), true);
+  assert.equal(updateRoundPresentation(match, 0.1), true);
+  assert.equal(match.fighters[0].actionTime, 0.1);
+  assert.equal(match.fighters[1].actionTime, 0.1);
+  assert.equal(updateRoundPresentation(match, 0.05), true);
+  assert.equal(match.fighters[0].actionTime, 0.15);
+  assert.equal(match.fighters[1].actionTime, 0.15);
+  assert.equal(resetRound(match), true);
+  assert.equal(updateRoundPresentation(match, 0.1), false);
+  assert.equal(match.fighters[0].actionTime, 0);
+  assert.equal(match.fighters[1].actionTime, 0);
+});
+
+test("advances terminal animation clocks after the match is complete", () => {
+  const match = createMatch({ roundsToWin: 1 });
+  assert.equal(recordRoundResult(match, "player-2"), true);
+  assert.equal(match.status, "complete");
+  assert.equal(updateRoundPresentation(match, 0.2), true);
+  assert.equal(match.fighters[1].actionTime, 0.2);
+  assert.equal(match.fighters[0].actionTime, 0.2);
+  assert.throws(() => updateRoundPresentation(match, -0.1), /non-negative/);
+});
+
+test("does not advance terminal clocks for ordinary active matches", () => {
+  const match = createMatch();
+  assert.equal(updateRoundPresentation(match, 0.1), false);
+  assert.equal(match.fighters[0].actionTime, 0);
+  assert.equal(match.fighters[1].actionTime, 0);
 });
