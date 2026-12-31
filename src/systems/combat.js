@@ -12,7 +12,7 @@ export function createFighter({ id, x, facing = 1, maxHealth = 100, bounds = { m
   if (!bounds || !(bounds.minX < bounds.maxX)) throw new RangeError("Invalid arena bounds");
   return {
     id, x, y: 0, vx: 0, facing: facing < 0 ? -1 : 1, hurtbox: { width: 44, height: 170 },
-    health: maxHealth, maxHealth, bounds: { ...bounds },
+    health: maxHealth, maxHealth, armorMultiplier: 1, bounds: { ...bounds },
     action: "idle", actionTime: 0, cooldown: 0, hitThisAction: false,
     blocking: false, hitstun: 0, pose: "stand", roundsWon: 0, defeated: false
   };
@@ -31,6 +31,7 @@ export function startAction(fighter, action) {
   fighter.action = action;
   fighter.actionTime = 0;
   fighter.hitThisAction = false;
+  fighter.hitCountThisAction = 0;
   fighter.blocking = false;
   return true;
 }
@@ -69,7 +70,7 @@ export function updateFighter(fighter, dt) {
 
 export function resolveHit(attacker, defender) {
   const spec = attacker?.characterDefinition?.attacks?.[attacker.action] ?? ACTIONS[attacker?.action];
-  if (!spec || attacker.hitThisAction || attacker.defeated || defender.defeated) return { hit: false, damage: 0, blocked: false };
+  if (!spec || (attacker.hitCountThisAction ?? (attacker.hitThisAction ? 1 : 0)) >= (spec.hitCount ?? 1) || attacker.defeated || defender.defeated) return { hit: false, damage: 0, blocked: false };
   if (attacker.actionTime < spec.activeStart || attacker.actionTime > spec.activeEnd) return { hit: false, damage: 0, blocked: false };
   const direction = attacker.facing < 0 ? -1 : 1;
   const targetDirection = defender.x >= attacker.x ? 1 : -1;
@@ -91,8 +92,10 @@ export function resolveHit(attacker, defender) {
     attackTop <= hurtBottom && attackBottom >= hurtTop;
   if (!overlaps) return { hit: false, damage: 0, blocked: false };
   attacker.hitThisAction = true;
+  attacker.hitCountThisAction = (attacker.hitCountThisAction ?? 0) + 1;
   const blocked = defender.blocking && defender.facing === (attacker.x >= defender.x ? 1 : -1);
-  const damage = blocked ? Math.max(1, Math.floor(spec.damage * 0.15)) : spec.damage;
+  const mitigatedDamage = blocked ? Math.max(1, Math.floor(spec.damage * 0.15)) : spec.damage;
+  const damage = mitigatedDamage * (defender.armorMultiplier ?? 1);
   defender.health = Math.max(0, defender.health - damage);
   defender.defeated = defender.health === 0;
   if (!blocked) {
