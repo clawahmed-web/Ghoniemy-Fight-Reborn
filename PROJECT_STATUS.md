@@ -70,3 +70,7 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 
 - Improved CPU decision-making with difficulty-scaled reaction, aggression, guarding and special-attack usage; decisions now account for opponent attack state and engagement distance.
 - Added deterministic unit coverage for AI tactical decisions, difficulty scaling and invalid decision inputs.
+
+- Added a deterministic combo tracker: consecutive unblocked hits on the same opponent within 1.15 seconds increment the combo and accumulate damage; expired chains clear automatically.
+- Integrated live combo callouts into the match HUD and reset combo state when a new match starts.
+- Added tests for combo accumulation, timeout reset, target changes, clearing and invalid hit data.
