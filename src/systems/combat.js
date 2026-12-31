@@ -68,7 +68,7 @@ export function updateFighter(fighter, dt) {
 }
 
 export function resolveHit(attacker, defender) {
-  const spec = ACTIONS[attacker?.action];
+  const spec = attacker?.characterDefinition?.attacks?.[attacker.action] ?? ACTIONS[attacker?.action];
   if (!spec || attacker.hitThisAction || attacker.defeated || defender.defeated) return { hit: false, damage: 0, blocked: false };
   if (attacker.actionTime < spec.activeStart || attacker.actionTime > spec.activeEnd) return { hit: false, damage: 0, blocked: false };
   const distance = Math.abs(defender.x - attacker.x);
