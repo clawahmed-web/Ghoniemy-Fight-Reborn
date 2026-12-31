@@ -48,3 +48,26 @@ test("loads a JSON manifest through an injectable fetch implementation", async (
   });
   assert.deepEqual(report, { loaded: [], failed: [], skipped: [] });
 });
+
+test("keeps valid clips and reports invalid or out-of-bounds clips separately", async () => {
+  const assets = registry();
+  const report = await loadCharacterSpriteSheets({ characters: {
+    ember: { src: "assets/ember.png", animations: {
+      idle: clip,
+      punch: { ...clip, frameWidth: 999 },
+      broken: { ...clip, fps: 0 }
+    } }
+  } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
+  assert.deepEqual(report.loaded[0].clips, ["idle"]);
+  assert.equal(report.loaded[0].rejected.length, 2);
+  assert.deepEqual(Object.keys(assets.sheets.get("ember").animations), ["idle"]);
+});
+
+test("skips a sheet when every clip exceeds its decoded image bounds", async () => {
+  const assets = registry();
+  const report = await loadCharacterSpriteSheets({ characters: {
+    ember: { src: "assets/ember.png", animations: { idle: { ...clip, frameWidth: 256 } } }
+  } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
+  assert.equal(report.skipped[0].id, "ember");
+  assert.equal(assets.sheets.size, 0);
+});
