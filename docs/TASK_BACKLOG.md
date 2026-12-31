@@ -1,0 +1,54 @@
+# Task Backlog and Continuation Protocol
+
+This file is the handoff point for future continuation. Work from the existing HEAD; do not restart the project.
+
+## P0 — Preserve and verify existing work
+- [x] Keep the existing HTML/CSS/JavaScript project and architecture.
+- [x] Add a requirements reference document.
+- [x] Add a capability/tooling reference document.
+- [x] Archive the five original Ghoniemy source sheets in GitHub.
+- [x] Keep the multi-source sprite loader and animation manifest in the codebase.
+- [ ] Verify all original source-sheet checksums against the uploaded originals.
+- [ ] Inspect the archive workflow and ensure it cannot overwrite approved assets with invalid downloads.
+- [ ] Locate the original Khaled character sheets from the prior work and archive them unchanged. Current repository tree has no Khaled asset files; do not invent them.
+
+## P1 — Complete Ghoniemy animation set
+- [x] Idle source sheet.
+- [x] Walk source sheet.
+- [x] Jump source sheet.
+- [x] Crouch source sheet.
+- [x] Block source sheet.
+- [ ] Punch sprite sheet.
+- [ ] Kick sprite sheet.
+- [ ] Special attack sprite sheet.
+- [ ] Hit-reaction sprite sheet.
+- [ ] Victory sprite sheet.
+- [ ] Defeat sprite sheet.
+- [ ] Add each approved sheet to the manifest and validate dimensions/transparency/frame metadata.
+- [ ] Connect all action clips to combat/match state transitions and test them.
+
+## P2 — Character and combat integration
+- [ ] Confirm all existing roster definitions and map approved assets to the correct character IDs.
+- [ ] Ensure health, damage, blocking, hit-stun, knockback, and hit feedback are synchronized with animation state.
+- [ ] Ensure round-end victory/defeat states stop normal control and play the correct animation.
+- [ ] Verify player-vs-AI and local two-player modes end-to-end.
+- [ ] Verify keyboard and touch control parity.
+
+## P3 — Verification and release readiness
+- [ ] Run the full unit test suite and fix regressions.
+- [ ] Add browser smoke tests for loading, character selection, match start, movement, attacks, and round end.
+- [ ] Test on narrow/mobile and desktop viewports.
+- [ ] Confirm no missing assets, console errors, or broken manifest paths.
+- [ ] Update README and PROJECT_STATUS with verified results.
+- [ ] Keep all changes committed to this repository.
+
+## Required handoff format
+At the end of each work session, update:
+- Current branch and HEAD commit.
+- Files changed and why.
+- Assets added with paths, dimensions, frame count, and checksum.
+- Tests run and exact results.
+- Remaining blockers and the next smallest executable task.
+
+## Continuation rule
+When the user presses Continue, resume from this backlog and current GitHub HEAD. Do not recreate the project, do not open Runway, and do not generate video. Use the image-generation workflow already established in the conversation for new still sprite sheets, then archive each approved image to this repository before integrating it.
