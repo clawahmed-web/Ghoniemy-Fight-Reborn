@@ -29,14 +29,16 @@ export class AssetRegistry {
     if (!animations || typeof animations !== "object" || !Object.keys(animations).length) {
       throw new TypeError("At least one animation definition is required");
     }
-    this.spriteSheets.set(key, { image, animations: structuredClone(animations) });
-    return this.spriteSheets.get(key);
+    const clips = this.spriteSheets.get(key) ?? new Map();
+    for (const [name, definition] of Object.entries(animations)) {
+      clips.set(name, { image, definition: structuredClone(definition) });
+    }
+    this.spriteSheets.set(key, clips);
+    return clips;
   }
 
   getSpriteSheet(key, animation = "idle") {
-    const sheet = this.spriteSheets.get(key);
-    if (!sheet) return null;
-    const definition = sheet.animations[animation];
-    return definition ? { image: sheet.image, definition } : null;
+    const clip = this.spriteSheets.get(key)?.get(animation);
+    return clip ? { image: clip.image, definition: clip.definition } : null;
   }
 }
