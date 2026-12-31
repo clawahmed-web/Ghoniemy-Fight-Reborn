@@ -15,6 +15,7 @@
 - Articulated full-body fighter rendering with head, face, hair, torso, arms, legs and boots; action poses respond to idle, Punch, Kick, Block, Special Attacks and defeat
 - Procedural walk-cycle limb articulation and body bounce while moving; idle breathing remains separate
 - Temporary jump pose with vertical lift and crouch pose with compressed body scale
+- Improved punch, kick and special-attack anticipation/strike/recovery arcs with distinct windup and follow-through
 - Separate keyboard bindings and automated tests for jump and crouch states
 - Health bars, round count, wins, round continuation and match restart
 - Short-lived hit and block impact bursts with six directional sparks, driven by confirmed combat-hit events
