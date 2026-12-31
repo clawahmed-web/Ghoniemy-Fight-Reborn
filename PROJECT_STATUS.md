@@ -1,40 +1,40 @@
-# Project Status — Foundation 008
+# Project Status — Temporary Playable Roster
 
-## Repository baseline
-- Repository: `clawahmed-web/Ghoniemy-Fight-Reborn`
-- Default branch: `main`
-- Latest increment renders live fighter position/action markers while preserving empty slots for original character artwork.
+## Repository
+- `clawahmed-web/Ghoniemy-Fight-Reborn`
+- Branch: `main`
 
 ## Implemented
-- Responsive HTML shell, Canvas renderer, stage and asset registry
-- Fixed-timestep loop and logical 960×540 viewport
-- User-provided stage image layer support
-- Combat primitives: Punch, Kick, Block and Special Attacks
-- Damage, knockback, block mitigation, cooldown and defeat handling
-- Match lifecycle, round scoring, round reset and match reset
-- Two-player keyboard controller connected to the runtime
-- Live health bars, round number, wins and match status
-- Enter advances after a round and restarts a completed match
-- Canvas fighter-position markers that reflect movement, action, block and defeat state
-- Automated tests for viewport, loop, combat, match, player controller, HUD and fighter markers
-- GitHub Actions test workflow
+- Responsive browser shell and Canvas arena
+- Three selectable temporary vector fighters: EMBER, VOLT and ONYX
+- Different temporary fighter health and movement profiles
+- Character selection for both sides
+- Local two-player mode
+- Player versus CPU mode with Easy, Normal and Hard difficulty settings
+- AI approach, attack and guard decisions
+- Fighter rendering responds to facing, idle movement, Punch, Kick, Block, Special Attacks and defeat
+- Health bars, round count, wins, round continuation and match restart
+- Fixed timestep, viewport scaling, stage layer support
+- Automated test coverage for core combat, player controls, HUD, fighter rendering and AI controller
 
 ## Controls
 - Player 1: A/D move, S Block, F Punch, G Kick, H Special Attacks
 - Player 2: Left/Right arrows move, Down Arrow Block, J Punch, K Kick, L Special Attacks
-- Enter: continue or restart after a match state change
+- Enter: continue/restart
 
-## Visual presentation boundary
-The current arena shows abstract position/action markers labelled Player 1 and Player 2. These are temporary interface indicators, not character artwork. No replacement character images or invented roster content has been added. The original character and location images remain pending.
+## Temporary roster
+- EMBER: balanced profile, 100 health, 250 movement speed
+- VOLT: quick profile, 92 health, 285 movement speed
+- ONYX: heavy profile, 112 health, 215 movement speed
 
-## Remaining work
-- Original character roster, sprite sheets and animation definitions
-- Real character rendering and animation playback
-- Character selection UI based on the supplied roster
-- AI opponents and Easy/Normal/Hard behavior
-- Final stage artwork and stage-specific boundaries
-- Touch/mobile controls
-- Browser playtest on desktop and mobile
+These are temporary vector designs created for testing. They are not claimed to be the user's final characters and can be replaced by the supplied references.
 
-## Asset policy
-Use the user's original character and location references when supplied. Do not generate, substitute or overwrite canonical artwork. Confirmed move names remain Punch, Kick, Block and Special Attacks.
+## Verification boundary
+GitHub Actions is configured to run `npm test`. Browser playtesting and visual QA have not yet been confirmed. Do not claim full release readiness until those checks are completed.
+
+## Remaining
+- Verify runtime in a real browser and fix any integration defects
+- Add proper animation timing/frames and hit effects
+- Improve AI strategy and tune combat balance
+- Replace temporary fighters and stage with the user's original assets when provided
+- Add sound and mobile touch controls
