@@ -8,6 +8,7 @@ import{Viewport}from"./systems/viewport.js";
 import{GameLoop}from"./core/game-loop.js";
 import{createFighter,startAction,releaseBlock,updateFighter,resolveHit,faceOpponents}from"./systems/combat.js";
 import{createMatch,recordRoundResult,resetRound,resetMatch}from"./systems/match-controller.js";
+import{createPlayerController,updatePlayerCombat}from"./systems/player-controller.js";
 
 const canvas=document.querySelector("#game");
 const ctx=canvas.getContext("2d",{alpha:false});
@@ -45,6 +46,7 @@ loop.start();
 window.GhoniemyFoundation=Object.freeze({
   config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,
   combat:Object.freeze({createFighter,startAction,releaseBlock,updateFighter,resolveHit,faceOpponents}),
-  match:Object.freeze({createMatch,recordRoundResult,resetRound,resetMatch})
+  match:Object.freeze({createMatch,recordRoundResult,resetRound,resetMatch}),
+  players:Object.freeze({createPlayerController,updatePlayerCombat})
 });
 window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect()},{once:true});
