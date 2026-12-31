@@ -76,3 +76,32 @@ test("clears victory and defeat presentation flags on round and match reset", ()
   assert.equal(match.fighters[0].victorious, false);
   assert.equal(match.fighters[1].defeated, false);
 });
+
+
+test("clears stale hitstun, hit counters, and crouch pose on round reset", () => {
+  const match = createMatch();
+  const fighter = match.fighters[0];
+  fighter.hitstun = 0.12;
+  fighter.hitThisAction = true;
+  fighter.hitCountThisAction = 2;
+  fighter.pose = "crouch";
+  assert.equal(recordRoundResult(match, "player-2"), true);
+  assert.equal(resetRound(match), true);
+  assert.equal(fighter.hitstun, 0);
+  assert.equal(fighter.hitThisAction, false);
+  assert.equal(fighter.hitCountThisAction, 0);
+  assert.equal(fighter.pose, "stand");
+});
+
+test("clears stale combat state on full match reset", () => {
+  const match = createMatch({ roundsToWin: 1 });
+  const fighter = match.fighters[0];
+  fighter.hitstun = 0.1;
+  fighter.hitCountThisAction = 3;
+  fighter.pose = "crouch";
+  assert.equal(recordRoundResult(match, "player-1"), true);
+  assert.equal(resetMatch(match), true);
+  assert.equal(fighter.hitstun, 0);
+  assert.equal(fighter.hitCountThisAction, 0);
+  assert.equal(fighter.pose, "stand");
+});
