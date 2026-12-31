@@ -120,8 +120,8 @@ test("hitbox geometry respects facing and horizontal boundaries", () => {
   attacker.actionTime = 0.1;
   assert.equal(resolveHit(attacker, defender).hit, false);
   attacker.facing = -1;
-  defender.x = 80;
-  defender.facing = 1;
+  defender.x = 205;
+  defender.facing = -1;
   assert.equal(resolveHit(attacker, defender).hit, false);
 });
 
