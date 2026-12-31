@@ -8,3 +8,5 @@ test("rejects invalid renderer input",()=>{assert.throws(()=>drawFighters(null,[
 test("adds a distinct articulated stride while a fighter moves",()=>{const idle=context(),moving=context();const base={id:"player-1",characterId:"ember",x:200,facing:1,action:"idle",vx:0};drawFighters(idle,[base],{time:0.4});drawFighters(moving,[{...base,vx:250}],{time:0.4});assert.notDeepEqual(moving.points,idle.points)});
 
 test("renders crouch with a lower body scale and jump with vertical lift",()=>{const crouch=context(),jump=context();const fighter={id:"player-1",characterId:"ember",x:200,facing:1,action:"idle"};drawFighters(crouch,[{...fighter,pose:"crouch"}],{time:0.4});drawFighters(jump,[{...fighter,pose:"jump"}],{time:0.4});assert.ok(crouch.scales.some(([,y])=>y===0.72));assert.ok(jump.translations[0][1]<430)});
+
+test("punch animation has different windup and strike poses",()=>{const windup=context(),strike=context();const fighter={id:"player-1",characterId:"ember",x:200,facing:1,action:"Punch"};drawFighters(windup,[{...fighter,actionTime:0.02}],{time:0.4});drawFighters(strike,[{...fighter,actionTime:0.12}],{time:0.4});assert.notDeepEqual(windup.points,strike.points)});
