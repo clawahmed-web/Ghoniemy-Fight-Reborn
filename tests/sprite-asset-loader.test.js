@@ -4,7 +4,11 @@ import { loadCharacterSpriteSheets, loadSpriteManifest } from "../src/systems/sp
 
 function registry() {
   const sheets = new Map();
-  return { sheets, registerSpriteSheet(key, image, animations) { sheets.set(key, { image, animations }); } };
+  return { sheets, registerSpriteSheet(key, image, animations) {
+    const current = sheets.get(key) ?? { animations: {} };
+    for (const [name, definition] of Object.entries(animations)) current.animations[name] = { image, definition };
+    sheets.set(key, current);
+  } };
 }
 function image({ fail = false } = {}) {
   return { naturalWidth: 128, naturalHeight: 96, async decode() { if (fail) throw new Error("decode failed"); } };
@@ -15,7 +19,7 @@ test("loads manifest-driven character sheets and registers available clips", asy
   const assets = registry();
   const report = await loadCharacterSpriteSheets({ characters: { ember: { src: "assets/sprites/ember.png", animations: { idle: clip } } } }, assets, { baseUrl: "https://game.test/" , imageFactory: () => image() });
   assert.deepEqual(report.loaded.map(item => item.id), ["ember"]);
-  assert.deepEqual(assets.sheets.get("ember").animations.idle, clip);
+  assert.deepEqual(assets.sheets.get("ember").animations.idle.definition, clip);
 });
 
 test("isolates image decode failures and keeps other characters loadable", async () => {
@@ -58,7 +62,7 @@ test("keeps valid clips and reports invalid or out-of-bounds clips separately", 
     } }
   } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
   assert.deepEqual(report.loaded[0].clips, ["idle"]);
-  assert.equal(report.loaded[0].rejected.length, 2);
+  assert.equal(report.failed.length, 2);
   assert.deepEqual(Object.keys(assets.sheets.get("ember").animations), ["idle"]);
 });
 
@@ -69,4 +73,17 @@ test("skips a sheet when every clip exceeds its decoded image bounds", async () 
   } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
   assert.equal(report.skipped[0].id, "ember");
   assert.equal(assets.sheets.size, 0);
+});
+
+test("loads different animation clips from separate original source sheets", async () => {
+  const assets = registry();
+  const report = await loadCharacterSpriteSheets({ characters: {
+    ghoniemy: { animations: {
+      idle: { ...clip, src: "assets/idle.png" },
+      walk: { ...clip, src: "assets/walk.png" }
+    } }
+  } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
+  assert.equal(report.loaded.length, 2);
+  assert.deepEqual(Object.keys(assets.sheets.get("ghoniemy").animations), ["idle", "walk"]);
+  assert.notEqual(assets.sheets.get("ghoniemy").animations.idle.image, assets.sheets.get("ghoniemy").animations.walk.image);
 });
