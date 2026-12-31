@@ -1,4 +1,5 @@
 import { getTemporaryFighter } from "./temporary-roster.js";
+import { drawSpriteAnimation } from "./sprite-animation.js";
 
 function rounded(ctx,x,y,w,h,r,fill){
   ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
@@ -19,9 +20,20 @@ function drawHead(ctx,style){
   ctx.strokeStyle="#704331";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-5,-132);ctx.quadraticCurveTo(0,-129,5,-132);ctx.stroke();
   ctx.strokeStyle=style.secondary;ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-146,24,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
 }
-function drawFighter(ctx,f,index,groundY,time){
+function drawFighter(ctx,f,index,groundY,time,assets){
  const style=getTemporaryFighter(f.characterId),x=f.x,face=f.facing||(index?-1:1);
- const action=f.hitstun>0?"Hit":f.action||"idle",t=f.actionTime||0;
+ const action=f.hitstun>0?"Hit":f.action||"idle";
+ const animationName=action==="Punch"?"punch":action==="Kick"?"kick":action==="Block"?"block":action==="Special Attacks"?"special":action==="Hit"?"hit":f.pose==="jump"?"jump":f.pose==="crouch"?"crouch":Math.abs(f.vx||0)>8?"walk":"idle";
+ const sprite=assets?.getSpriteSheet?.(f.characterId,animationName);
+ if(sprite){
+  const elapsed=animationName==="idle"||animationName==="walk"?time:(f.actionTime||0);
+  ctx.save();ctx.translate(x,groundY);ctx.scale(face,1);
+  drawSpriteAnimation(ctx,sprite.image,sprite.definition,elapsed,-64,-192,128,192);
+  ctx.restore();
+  ctx.save();ctx.textAlign="center";ctx.font="bold 14px system-ui,sans-serif";ctx.fillStyle="#fff";ctx.shadowColor="#000";ctx.shadowBlur=5;ctx.fillText(style.name,x,groundY-202);ctx.shadowBlur=0;ctx.font="10px system-ui,sans-serif";ctx.fillStyle=style.secondary;ctx.fillText(action!=="idle"?action.toUpperCase():animationName.toUpperCase(),x,groundY-185);ctx.restore();
+  return;
+ }
+ const t=f.actionTime||0;
  const duration=action==="Punch"?.24:action==="Kick"?.34:action==="Special Attacks"?.5:.3;
  const progress=action==="idle"||action==="Hit"?0:Math.min(1,t/duration);
  const windup=progress<0.22?1-progress/0.22:0;
@@ -79,7 +91,7 @@ function drawFighter(ctx,f,index,groundY,time){
  ctx.fillText(action!=="idle"?action.toUpperCase():crouching?"CROUCH":jumping?"JUMP":style.subtitle,x,groundY-185);
  ctx.restore();
 }
-export function drawFighters(ctx,fighters,{groundY=430,time=0}={}){
+export function drawFighters(ctx,fighters,{groundY=430,time=0,assets=null}={}){
  if(!ctx||!Array.isArray(fighters))throw new TypeError("Canvas context and fighter list are required");
- fighters.forEach((fighter,index)=>{if(fighter&&Number.isFinite(fighter.x))drawFighter(ctx,fighter,index,groundY,time)});
+ fighters.forEach((fighter,index)=>{if(fighter&&Number.isFinite(fighter.x))drawFighter(ctx,fighter,index,groundY,time,assets)});
 }
