@@ -29,7 +29,7 @@
 <div class="round-panel"><strong id="round-label">ROUND 1</strong><span>VS</span><small id="match-status" aria-live="polite">FIGHT IN PROGRESS</small><b id="p1-combo" class="combo-callout" hidden></b><b id="p2-combo" class="combo-callout" hidden></b></div>
 <div class="fighter-panel"><div class="fighter-meta"><strong id="p2-name">ONYX</strong><span>WINS <b id="p2-wins">0</b></span></div><div class="health-track" role="progressbar" aria-label="Player 2 health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="p2-health" class="health-fill player-two"></div></div></div>
 </section>
-<section class="arena"><canvas id="game" aria-label="Live fighting game arena"></canvas><div class="stage-tag">TEMPORARY TEST ARENA · ORIGINAL LOCATION ART PENDING</div><div class="arena-footnote"><span>FIGHTER TEST BUILD</span><span id="continue-hint" class="continue-hint" hidden>PRESS ENTER TO CONTINUE / RESTART</span></div></section>
+<section class="arena"><canvas id="game" aria-label="Live fighting game arena"></canvas><div class="stage-tag">TEMPORARY TEST ARENA · ORIGINAL LOCATION ART PENDING</div><div class="arena-footnote"><span>FIGHTER TEST BUILD</span><button id="continue-match" class="continue-button" type="button" hidden>CONTINUE</button></div></section>
 <section id="touch-controls" class="touch-controls" aria-label="Touch game controls">
   <div class="touch-movement">
     <button type="button" data-game-key="a" aria-label="Move left" aria-pressed="false">◀</button>
@@ -44,6 +44,6 @@
     <button type="button" data-game-key="h" aria-label="Special attack" aria-pressed="false">SPECIAL</button>
   </div>
 </section>
-<section class="controls"><div><b>PLAYER 1</b><span>A/D Move · W Jump · X Crouch · S Block · F Punch · G Kick · H Special</span></div><div><b>PLAYER 2</b><span>←/→ Move · ↑ Jump · M Crouch · ↓ Block · J Punch · K Kick · L Special</span></div><p>After a round or match ends, press ENTER. In CPU mode Player 2 is AI-controlled.</p></section>
+<section class="controls"><div><b>PLAYER 1</b><span>A/D Move · W Jump · X Crouch · S Block · F Punch · G Kick · H Special</span></div><div><b>PLAYER 2</b><span>←/→ Move · ↑ Jump · M Crouch · ↓ Block · J Punch · K Kick · L Special</span></div><p>Use the CONTINUE button or press ENTER after a round or match ends. In CPU mode Player 2 is AI-controlled.</p></section>
 <button id="back-setup" class="secondary">BACK TO FIGHTER SELECT</button>
 </section><footer><span>HTML · CSS · JAVASCRIPT</span><span>Temporary fighter build</span></footer></main><script type="module" src="./src/main.js"></script></body></html>
