@@ -21,6 +21,7 @@
 - Short-lived hit and block impact bursts with six directional sparks, driven by confirmed combat-hit events
 - Fixed timestep, viewport scaling, stage layer support
 - Stage image layers now validate decoded image dimensions and numeric settings, reject duplicate IDs, remain depth-sorted, support removal, and tile continuously across the viewport with depth-scaled camera parallax
+- Camera follow now validates target/smoothing values, validates and copies world bounds, clamps correctly when the world is smaller than the viewport, and supports clearing bounds
 - Added stage regression tests for layer validation, ordering/removal, and parallax tiling
 - Automated test coverage for core combat, player controls, HUD, fighter rendering and AI controller
 
@@ -47,7 +48,7 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Replace procedural placeholder motion with clean production sprite frames after final art references are supplied
 - Improve AI strategy and tune combat balance
 - Replace temporary fighters and stage with the user's original assets when provided
-- Add sound and mobile touch controls
+- Add sound and complete mobile touch-control usability review
 
 - Added a manifest-driven sprite asset loader with safe relative paths, async image decoding, per-character failure isolation, and diagnostics; startup loads the manifest without blocking the match.
 - Added automated tests for successful registration, decode failures, empty clip definitions, unsafe paths, and manifest fetching.
@@ -79,3 +80,7 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 
 - Added mobile touch controls for Player 1 with pointer-safe held movement, jump, crouch, guard, punch, kick and special actions; keyboard input remains supported and touch listeners are cleaned up on page exit.
 - Added accessible labels and pressed-state feedback for touch buttons.
+
+
+## Camera regression coverage
+- Added tests for smoothed following, world-bound clamping, worlds smaller than the viewport, invalid inputs, clearing bounds, and rounded canvas translation.
