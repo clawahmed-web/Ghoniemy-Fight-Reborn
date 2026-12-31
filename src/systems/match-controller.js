@@ -97,3 +97,15 @@ export function resetMatch(match) {
   match.winnerId = null;
   return true;
 }
+
+
+export function updateRoundPresentation(match, dt) {
+  if (!match || !["round-over", "complete"].includes(match.status)) return false;
+  if (!Number.isFinite(dt) || dt < 0) throw new RangeError("dt must be a non-negative number");
+  for (const fighter of match.fighters) {
+    if (fighter.victorious || fighter.defeated) {
+      fighter.actionTime = (fighter.actionTime || 0) + dt;
+    }
+  }
+  return true;
+}
