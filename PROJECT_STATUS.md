@@ -109,3 +109,13 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Applied character armor to incoming hit damage and added the automatic round-win threshold below 25 health (only while alive); lethal defeat is resolved first.
 - Added Ghoniemy to both fighter-select dropdowns and the roster panel. Production artwork remains pending; current rendering uses the existing placeholder renderer.
 - Added regression tests for three pistol hits, armor damage reduction, and Ghoniemy character-definition rules.
+
+## Original Ghoniemy sprite preservation and integration (2027-01-01)
+- Archived all five user-supplied original PNG sprite sheets unchanged under `assets/characters/ghoniemy/source-sheets/`; no frame splitting or recompression was performed.
+- Added SHA-256 checksums for all archived source sheets.
+- Added a GitHub Actions archive workflow so the original uploaded source sheets are committed to this repository and retained with the project.
+- Registered separate source images for Ghoniemy idle, walk, jump, crouch and block clips. The manifest uses the original 6-frame horizontal sheets at 362×724 per frame.
+- Updated the sprite registry and loader to support multiple source images for one character; clips are registered independently and decode failures remain isolated.
+- Updated renderer timing so locomotion/pose clips advance on match elapsed time while action clips use action time. Original character artwork is drawn at its source aspect ratio.
+- Missing art clips still include punch, kick, special attack / pistol draw-fire, hit reaction, victory and defeat. These remain on the procedural fallback until matching original-style animation sheets are created and archived.
+- CI validates loader support for separate source sheets and timed renderer playback. Browser visual verification remains pending.
