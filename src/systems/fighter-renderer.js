@@ -24,30 +24,33 @@ function drawFighter(ctx,f,index,groundY,time){
  const action=f.hitstun>0?"Hit":f.action||"idle",t=f.actionTime||0;
  const duration=action==="Punch"?.24:action==="Kick"?.34:action==="Special Attacks"?.5:.3;
  const progress=action==="idle"||action==="Hit"?0:Math.min(1,t/duration);
- const swing=Math.sin(progress*Math.PI),breath=Math.sin(time*4+index)*2;
+ const swing=Math.sin(progress*Math.PI);
+ const moving=action==="idle"&&Math.abs(f.vx||0)>8;
+ const stride=moving?Math.sin(time*12+index*Math.PI)*Math.min(1,Math.abs(f.vx||0)/250):0;
+ const breath=Math.sin(time*4+index)*2+(moving?Math.abs(stride)*2:0);
  const punch=action==="Punch",kick=action==="Kick",block=action==="Block",special=action==="Special Attacks",hit=action==="Hit";
  const lean=punch?swing*9:special?swing*5:hit?-11:0;
  ctx.save();ctx.translate(x,groundY+breath);ctx.scale(face,1);ctx.globalAlpha=f.defeated?.38:1;
  ctx.fillStyle="#03071299";ctx.beginPath();ctx.ellipse(0,4,43,10,0,0,Math.PI*2);ctx.fill();
  ctx.save();ctx.translate(lean,0);
  const rearKick=kick?swing*27:0;
- limb(ctx,[[-12,-59],[-18,-34-rearKick],[-22,-12]],style.accent,17);
- limb(ctx,[[-22,-12],[-34,-7]],"#151b29",13);
+ limb(ctx,[[-12,-59],[-18-stride*10,-34-rearKick+stride*5],[-22-stride*17,-12]],style.accent,17);
+ limb(ctx,[[-22-stride*17,-12],[-34-stride*17,-7]],"#151b29",13);
  if(kick){
    limb(ctx,[[12,-60],[25,-49-swing*8],[53+swing*31,-38-swing*35]],style.primary,18);
    limb(ctx,[[53+swing*31,-38-swing*35],[68+swing*31,-35-swing*35]],"#151b29",14);
  }else{
-   limb(ctx,[[12,-60],[17,-34],[22,-12]],style.primary,18);
-   limb(ctx,[[22,-12],[37,-7]],"#151b29",14);
+   limb(ctx,[[12,-60],[17+stride*10,-34-stride*5],[22+stride*17,-12]],style.primary,18);
+   limb(ctx,[[22+stride*17,-12],[37+stride*17,-7]],"#151b29",14);
  }
  ctx.fillStyle=style.primary;ctx.beginPath();ctx.moveTo(-23,-119);ctx.quadraticCurveTo(0,-130,23,-119);ctx.lineTo(29,-67);ctx.quadraticCurveTo(0,-55,-29,-67);ctx.closePath();ctx.fill();
  rounded(ctx,-27,-121,54,13,6,style.accent);
  ctx.fillStyle=style.secondary;ctx.beginPath();ctx.moveTo(-8,-116);ctx.lineTo(0,-104);ctx.lineTo(8,-116);ctx.lineTo(6,-65);ctx.lineTo(-6,-65);ctx.closePath();ctx.fill();
  rounded(ctx,-25,-69,50,9,4,style.accent);
  const rearGuard=block?-15:0;
- limb(ctx,[[-22,-111],[-39,-91+rearGuard],[-31,-78+rearGuard]],style.primary,14);
+ limb(ctx,[[-22,-111],[-39-stride*7,-91+rearGuard],[-31-stride*10,-78+rearGuard]],style.primary,14);
  ctx.fillStyle=style.secondary;ctx.beginPath();ctx.arc(-31,-77+rearGuard,9,0,Math.PI*2);ctx.fill();
- let elbow=[34,-91],fist=[42,-76];
+ let elbow=[34-stride*7,-91],fist=[42-stride*10,-76];
  if(punch){elbow=[37+swing*20,-105];fist=[55+swing*48,-104]}
  else if(block){elbow=[34,-118];fist=[40,-137]}
  else if(special){elbow=[35,-91-swing*22];fist=[45,-75-swing*42]}
