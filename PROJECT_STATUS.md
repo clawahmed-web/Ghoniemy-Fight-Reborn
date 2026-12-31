@@ -74,3 +74,6 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Added a deterministic combo tracker: consecutive unblocked hits on the same opponent within 1.15 seconds increment the combo and accumulate damage; expired chains clear automatically.
 - Integrated live combo callouts into the match HUD and reset combo state when a new match starts.
 - Added tests for combo accumulation, timeout reset, target changes, clearing and invalid hit data.
+
+- Added mobile touch controls for Player 1 with pointer-safe held movement, jump, crouch, guard, punch, kick and special actions; keyboard input remains supported and touch listeners are cleaned up on page exit.
+- Added accessible labels and pressed-state feedback for touch buttons.
