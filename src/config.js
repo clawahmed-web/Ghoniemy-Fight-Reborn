@@ -1,0 +1,1 @@
+export const GAME_CONFIG=Object.freeze({title:"Ghoniemy Fight Reborn",render:{logicalWidth:960,logicalHeight:540,targetFPS:60,pixelArt:true},stage:{id:"stage-01",name:"Location artwork pending",groundY:430},modes:["versus-ai","local-two-player"],aiDifficulties:["easy","normal","hard"],moveNamesConfirmed:["Punch","Kick","Block","Special Attacks"]});
