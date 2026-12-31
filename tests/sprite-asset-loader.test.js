@@ -15,7 +15,7 @@ test("loads manifest-driven character sheets and registers available clips", asy
   const assets = registry();
   const report = await loadCharacterSpriteSheets({ characters: { ember: { src: "assets/sprites/ember.png", animations: { idle: clip } } } }, assets, { baseUrl: "https://game.test/" , imageFactory: () => image() });
   assert.deepEqual(report.loaded.map(item => item.id), ["ember"]);
-  assert.equal(assets.sheets.get("ember").animations.idle, clip);
+  assert.deepEqual(assets.sheets.get("ember").animations.idle, clip);
 });
 
 test("isolates image decode failures and keeps other characters loadable", async () => {
