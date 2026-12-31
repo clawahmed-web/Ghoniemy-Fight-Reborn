@@ -1,3 +1,5 @@
+import { updateFighter } from "./combat.js";
+
 export function createAIController({ difficulty = "normal", seed = 1 } = {}) {
   if (!["easy", "normal", "hard"].includes(difficulty)) throw new RangeError("Unsupported AI difficulty");
   const settings = {
@@ -12,6 +14,7 @@ export function updateAI({ match, controller, dt, startAction, releaseBlock }) {
   if (!match || match.status !== "active" || !controller) return;
   const [human, bot] = match.fighters;
   controller.timer -= dt;
+  updateFighter(bot, dt);
   const distance = Math.abs(human.x - bot.x);
   const direction = human.x < bot.x ? -1 : 1;
   bot.facing = direction;
