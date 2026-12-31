@@ -18,6 +18,7 @@ import{updateFighterSelectionPreview}from"./systems/character-select.js";
 import{createAIController,updateAI}from"./systems/ai-controller.js";
 import{createImpactFeedback,addImpact,updateImpactFeedback,drawImpactFeedback}from"./systems/impact-feedback.js";
 import{createComboTracker,recordComboHit,updateComboTracker,clearComboTracker}from"./systems/combo-tracker.js";
+import{bindTouchControls}from"./systems/touch-controls.js";
 
 const $=id=>document.getElementById(id);
 const canvas=$("game"),ctx=canvas.getContext("2d",{alpha:false});
@@ -26,6 +27,7 @@ const viewport=new Viewport({logicalWidth:960,logicalHeight:540});
 const controls=createPlayerController();
 let match,mode="local",ai,elapsed=0,enterWasDown=false;
 const impactFeedback=createImpactFeedback();
+const touchControlsCleanup=bindTouchControls(input,$("touch-controls"));
 const comboTracker=createComboTracker();
 const comboHud={p1: $("p1-combo"),p2:$("p2-combo")};
 updateFighterSelectionPreview();
@@ -88,4 +90,4 @@ const loop=new GameLoop({
 loop.start();
 void loadSpriteManifest("./src/systems/asset-manifest.json",assets).then(report=>{window.GhoniemySpriteLoadReport=report}).catch(error=>{window.GhoniemySpriteLoadReport={loaded:[],failed:[{id:"manifest",reason:error.message}],skipped:[]}});
 window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,get match(){return match},roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch}),createAIController,updateAI});
-window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect()},{once:true});
+window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect();touchControlsCleanup()},{once:true});
