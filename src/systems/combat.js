@@ -14,7 +14,7 @@ export function createFighter({ id, x, facing = 1, maxHealth = 100, bounds = { m
     id, x, y: 0, vx: 0, facing: facing < 0 ? -1 : 1,
     health: maxHealth, maxHealth, bounds: { ...bounds },
     action: "idle", actionTime: 0, cooldown: 0, hitThisAction: false,
-    blocking: false, hitstun: 0, roundsWon: 0, defeated: false
+    blocking: false, hitstun: 0, pose: "stand", roundsWon: 0, defeated: false
   };
 }
 
