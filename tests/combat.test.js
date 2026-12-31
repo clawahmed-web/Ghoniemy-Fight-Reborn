@@ -162,3 +162,23 @@ test("Ghoniemy armor multiplies incoming damage by 0.85", () => {
   assert.equal(result.damage, 5.1);
   assert.equal(defender.health, 94.9);
 });
+
+
+test("advances the hit-reaction animation clock during hitstun", () => {
+  const attacker = createFighter({ id: "p1", x: 100 });
+  const defender = createFighter({ id: "p2", x: 150, facing: -1 });
+  assert.equal(startAction(attacker, "Kick"), true);
+  updateFighter(attacker, 0.12);
+  assert.equal(resolveHit(attacker, defender).hit, true);
+  assert.equal(defender.actionTime, 0);
+  updateFighter(defender, 0.06);
+  assert.equal(defender.actionTime, 0.06);
+  assert.ok(defender.hitstun > 0);
+});
+
+test("victorious fighters cannot start another action", () => {
+  const fighter = createFighter({ id: "winner", x: 200 });
+  fighter.victorious = true;
+  assert.equal(startAction(fighter, "Punch"), false);
+  assert.equal(startAction(fighter, "Block"), false);
+});
