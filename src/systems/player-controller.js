@@ -20,6 +20,7 @@ function pressed(input, key) {
 }
 
 function handleAction(fighter, map, input, previous) {
+  if (fighter.hitstun > 0) return;
   const blockDown = pressed(input, map.block);
   if (blockDown && fighter.action === "idle") startAction(fighter, "Block");
   if (!blockDown && fighter.action === "Block") releaseBlock(fighter);
@@ -45,9 +46,13 @@ export function updatePlayerCombat({ match, input, controller, dt }) {
     const left = pressed(input, map.left);
     const right = pressed(input, map.right);
     handleAction(fighter, map, input, previous);
-    fighter.vx = fighter.action === "Block" || fighter.action !== "idle"
-      ? 0
-      : (Number(right) - Number(left)) * (controller.moveSpeeds?.[index] ?? controller.moveSpeed);
+    if (fighter.hitstun > 0) {
+      // updateFighter owns knockback movement until hitstun expires.
+    } else {
+      fighter.vx = fighter.action === "Block" || fighter.action !== "idle"
+        ? 0
+        : (Number(right) - Number(left)) * (controller.moveSpeeds?.[index] ?? controller.moveSpeed);
+    }
     updateFighter(fighter, dt);
     controller.previous[index] = new Set([map.left, map.right, map.block, map.punch, map.kick, map.special].filter(key => pressed(input, key)));
   });
