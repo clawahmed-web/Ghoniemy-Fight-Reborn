@@ -50,3 +50,6 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Added a manifest-driven sprite asset loader with safe relative paths, async image decoding, per-character failure isolation, and diagnostics; startup loads the manifest without blocking the match.
 - Added automated tests for successful registration, decode failures, empty clip definitions, unsafe paths, and manifest fetching.
 - Production character entries remain intentionally unconfigured until real user-approved sprite sheets and their measured frame metadata are supplied.
+
+- Hardened sprite manifest loading: validates each clip with the shared animation schema, checks frame-grid bounds against decoded image dimensions, and reports invalid clips individually while retaining valid clips from the same sheet.
+- Added regression coverage for mixed-validity animation sets and sheets whose clips exceed the image bounds.
