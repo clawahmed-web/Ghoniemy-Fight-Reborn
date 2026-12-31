@@ -39,7 +39,8 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 
 ## Remaining
 - Verify runtime in a real browser and fix any integration defects
-- Add clean production sprite frames and animation timing after the temporary reference sheets are normalized; current placeholder motion remains procedural
+- Added reusable sprite-sheet frame selection, looping/non-looping playback, and registry support; no production sprite assets have been inserted yet
+- Add clean production sprite frames after the temporary reference sheets are normalized; current placeholder motion remains procedural
 - Replace procedural placeholder motion with clean production sprite frames after final art references are supplied
 - Improve AI strategy and tune combat balance
 - Replace temporary fighters and stage with the user's original assets when provided
