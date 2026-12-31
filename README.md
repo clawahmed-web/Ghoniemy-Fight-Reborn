@@ -56,3 +56,7 @@ No production sprite sheets are included yet. Add the user's approved artwork un
 
 ## Camera framing update
 The live camera uses an 18% horizontal dead zone on each side of the viewport: small fighter movements no longer pull the camera continuously, while crossing an inner edge smoothly advances the camera target. The framing remains clamped to the 1,600-unit arena.
+
+
+## Approved combat specification
+See [GAMEPLAY_SPEC.md](GAMEPLAY_SPEC.md) for the approved nine-character roster, health, armor, move damage, special abilities, recurring bonuses, match rules, and explicitly unresolved tuning values. `src/systems/combat-rules.js` provides tested multiplicative chain, combo, counter-hit, and incoming armor calculations.
