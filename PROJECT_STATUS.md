@@ -58,3 +58,8 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Migrated the temporary roster to this definition model and apply each definition directly to its fighter at match creation.
 - Combat hit resolution and recovery timing now read the fighter's own attack definitions, with existing defaults retained as fallback.
 - Added tests for character-specific damage and action duration.
+
+- Replaced range-only hit checks with directional rectangular hitbox versus defender hurtbox overlap, including vertical overlap and crouch hurtbox height; retained range-based fallback dimensions for older attack definitions.
+- Added regression tests for hitbox edge boundaries, facing direction, vertical separation and crouch interaction.
+- Added a live fighter-select preview that updates both fighters' names, roles, health and movement-speed meters when either selection changes.
+- Added responsive preview styling and automated selection-preview tests.
