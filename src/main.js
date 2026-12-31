@@ -13,6 +13,7 @@ import{getMatchHudState}from"./systems/match-hud.js";
 import{drawFighters}from"./systems/fighter-renderer.js";
 import{TEMPORARY_ROSTER,getTemporaryFighter}from"./systems/temporary-roster.js";
 import{createAIController,updateAI}from"./systems/ai-controller.js";
+import{createImpactFeedback,addImpact,updateImpactFeedback,drawImpactFeedback}from"./systems/impact-feedback.js";
 
 const $=id=>document.getElementById(id);
 const canvas=$("game"),ctx=canvas.getContext("2d",{alpha:false});
@@ -20,6 +21,7 @@ const stage=new Stage(),input=new InputManager(),scenes=new SceneManager(),asset
 const viewport=new Viewport({logicalWidth:960,logicalHeight:540});
 const controls=createPlayerController();
 let match,mode="local",ai,elapsed=0,enterWasDown=false;
+const impactFeedback=createImpactFeedback();
 const hud={round:$("round-label"),status:$("match-status"),p1:$("p1-health"),p2:$("p2-health"),w1:$("p1-wins"),w2:$("p2-wins"),hint:$("continue-hint"),name1:$("p1-name"),name2:$("p2-name")};
 function selected(id){return getTemporaryFighter(id)}
 function makeMatch(){
@@ -55,7 +57,7 @@ $("back-setup").addEventListener("click",()=>{$("game-shell").hidden=true;$("set
 $("mode-select").addEventListener("change",()=>{$("difficulty-wrap").hidden=$("mode-select").value!=="ai"});
 const loop=new GameLoop({
  update:dt=>{
-  elapsed+=dt;scenes.update(dt);
+  elapsed+=dt;scenes.update(dt);updateImpactFeedback(impactFeedback,dt);
   const enter=input.isDown("enter");
   if(match&&enter&&!enterWasDown){
    if(match.status==="round-over")resetRound(match);
@@ -63,12 +65,13 @@ const loop=new GameLoop({
    controls.previous.forEach(keys=>keys.clear());
   }
   enterWasDown=enter;
-  if(match){if(ai&&match.status==="active")updateAI({match,controller:ai,dt,startAction,releaseBlock});updatePlayerCombat({match,input,controller:controls,dt});updateHud()}
+  if(match){if(ai&&match.status==="active")updateAI({match,controller:ai,dt,startAction,releaseBlock});const combat=updatePlayerCombat({match,input,controller:controls,dt});for(const hit of combat.hits){const defender=match.fighters.find(f=>f.id===hit.defenderId);if(defender)addImpact(impactFeedback,{x:defender.x,y:GAME_CONFIG.stage.groundY-94,blocked:hit.blocked})}updateHud()}
  },
  render:()=>{
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#0b101a";ctx.fillRect(0,0,canvas.width,canvas.height);viewport.apply(ctx);
   stage.draw(ctx,960,540,camera.x);
   if(match)drawFighters(ctx,match.fighters,{groundY:GAME_CONFIG.stage.groundY,time:elapsed});
+  drawImpactFeedback(ctx,impactFeedback);
   scenes.render(ctx,{width:960,height:540});
  }
 });
