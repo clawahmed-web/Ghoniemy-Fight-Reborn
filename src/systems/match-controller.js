@@ -11,7 +11,8 @@ function resetFighter(fighter, x, maxHealth) {
   fighter.cooldown = 0;
   fighter.hitThisAction = false;
   fighter.blocking = false;
-  fighter.defeated = false;\n  fighter.victorious = false;
+  fighter.defeated = false;
+  fighter.victorious = false;
 }
 
 export function createMatch({
@@ -54,7 +55,15 @@ export function createMatch({
 export function recordRoundResult(match, winnerId) {
   if (!match || match.status !== "active") return false;
   if (!match.fighterIds.includes(winnerId)) throw new RangeError("Winner must be a fighter in this match");
-  match.roundWins[winnerId] += 1;\n  for (const fighter of match.fighters) {\n    fighter.victorious = fighter.id === winnerId;\n    fighter.defeated = fighter.id !== winnerId;\n    fighter.action = "idle";\n    fighter.actionTime = 0;\n    fighter.vx = 0;\n    fighter.blocking = false;\n  }
+  match.roundWins[winnerId] += 1;
+  for (const fighter of match.fighters) {
+    fighter.victorious = fighter.id === winnerId;
+    fighter.defeated = fighter.id !== winnerId;
+    fighter.action = "idle";
+    fighter.actionTime = 0;
+    fighter.vx = 0;
+    fighter.blocking = false;
+  }
   if (match.roundWins[winnerId] >= match.roundsToWin) {
     match.status = "complete";
     match.winnerId = winnerId;
