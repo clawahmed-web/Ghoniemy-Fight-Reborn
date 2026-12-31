@@ -44,3 +44,17 @@ test("applies Ghoniemy armor and low-health round rule", () => {
   assert.equal(fighter.armorMultiplier, 0.85);
   assert.equal(fighter.lowHealthRoundWinThreshold, 25);
 });
+
+test("initializes a selected character at its own maximum health", () => {
+  const fighter = { health: 100, maxHealth: 100 };
+  const ghoniemy = createCharacterDefinition({
+    ...definition, id: "ghoniemy", name: "GHONIEMY",
+    stats: { maxHealth: 120, moveSpeed: 245, armorMultiplier: 0.85 },
+    rules: { lowHealthRoundWinThreshold: 25 }
+  });
+  applyCharacterDefinition(fighter, ghoniemy);
+  assert.equal(fighter.health, 120);
+  assert.equal(fighter.maxHealth, 120);
+  assert.equal(fighter.armorMultiplier, 0.85);
+  assert.equal(fighter.lowHealthRoundWinThreshold, 25);
+});
