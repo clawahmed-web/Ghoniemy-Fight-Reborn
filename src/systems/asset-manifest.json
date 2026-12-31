@@ -1,6 +1,13 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "policy": "Original user assets are canonical; never replace them without permission.",
+  "spriteFormat": {
+    "image": "PNG",
+    "layout": "row-major grid",
+    "frameOrigin": "top-left",
+    "units": "pixels",
+    "animationFields": ["frameWidth", "frameHeight", "frameCount", "fps", "loop", "columns"]
+  },
   "locations": {},
   "characters": {},
   "effects": {},
