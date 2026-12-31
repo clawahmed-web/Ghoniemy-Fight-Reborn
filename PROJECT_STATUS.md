@@ -94,3 +94,10 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Added exact-inner-edge assertions to confirm the dead-zone holds the current camera position when the fighter midpoint is exactly on either threshold.
 - Added world-edge assertions confirming crossed dead-zone targets remain clamped at the arena's left and right limits.
 - Both new tests passed in an isolated Node.js `node --test` run against the current camera-follow implementation. GitHub Actions is the repository-level verification gate for the pushed change.
+
+
+## Approved combat rules baseline (2027-01-01)
+- Added `GAMEPLAY_SPEC.md` as the authoritative nine-character gameplay specification, including health, armor, all move and ability damage, recurring bonuses, mode rules, and unresolved values that must not be guessed.
+- Added pure combat damage calculations: multiplicative 1.14 chain growth per subsequent hit within the 1.2s chain window, capped at 1.8; 1.6 combo multiplier; 1.35 counter-hit multiplier; and defender armor applied as an incoming-damage multiplier.
+- Added unit tests for chain growth/cap, stacked combo and counter-hit, armor application, and invalid inputs.
+- This is a documented and unit-tested combat-rules baseline. The full nine-character roster and special-ability effects are not yet wired into the live match loop; the current playable roster remains temporary until the roster/ability integration phase.
