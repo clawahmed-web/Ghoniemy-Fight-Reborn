@@ -6,13 +6,13 @@
 
 ## Implemented
 - Responsive browser shell and Canvas arena
-- Three selectable temporary vector fighters: EMBER, VOLT and ONYX
+- Three selectable temporary full-body vector fighters: EMBER, VOLT and ONYX
 - Different temporary fighter health and movement profiles
 - Character selection for both sides
 - Local two-player mode
 - Player versus CPU mode with Easy, Normal and Hard difficulty settings
 - AI approach, attack and guard decisions
-- Fighter rendering responds to facing, idle movement, Punch, Kick, Block, Special Attacks and defeat
+- Articulated full-body fighter rendering with head, face, hair, torso, arms, legs and boots; action poses respond to idle, Punch, Kick, Block, Special Attacks and defeat
 - Health bars, round count, wins, round continuation and match restart
 - Fixed timestep, viewport scaling, stage layer support
 - Automated test coverage for core combat, player controls, HUD, fighter rendering and AI controller
