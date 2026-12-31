@@ -31,3 +31,16 @@ test("applies the single character definition to a fighter", () => {
   assert.equal(fighter.moveSpeed, 250);
   assert.equal(fighter.characterDefinition.name, "EMBER");
 });
+
+
+test("applies Ghoniemy armor and low-health round rule", () => {
+  const fighter = { health: 120, maxHealth: 120 };
+  const ghoniemy = createCharacterDefinition({
+    ...definition, id: "ghoniemy", name: "GHONIEMY",
+    stats: { maxHealth: 120, moveSpeed: 245, armorMultiplier: 0.85 },
+    rules: { lowHealthRoundWinThreshold: 25 }
+  });
+  applyCharacterDefinition(fighter, ghoniemy);
+  assert.equal(fighter.armorMultiplier, 0.85);
+  assert.equal(fighter.lowHealthRoundWinThreshold, 25);
+});
