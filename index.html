@@ -1,17 +1,29 @@
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>Ghoniemy Fight Reborn</title><link rel="stylesheet" href="./src/styles.css"></head>
-<body>
-<main class="shell">
-  <header><div class="mark">GF</div><div><h1>GHONIEMY <b>FIGHT</b></h1><small>REBORN · 2D ARCADE FIGHTER</small></div><span class="build">FOUNDATION 007</span></header>
-  <section class="match-hud" aria-label="Match status">
-    <div class="fighter-panel"><div class="fighter-meta"><strong>PLAYER 1</strong><span>WINS <b id="p1-wins">0</b></span></div><div class="health-track" role="progressbar" aria-label="Player 1 health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="p1-health" class="health-fill player-one"></div></div></div>
-    <div class="round-panel"><strong id="round-label">ROUND 1</strong><span>VS</span><small id="match-status" aria-live="polite">FIGHT IN PROGRESS</small></div>
-    <div class="fighter-panel"><div class="fighter-meta"><strong>PLAYER 2</strong><span>WINS <b id="p2-wins">0</b></span></div><div class="health-track" role="progressbar" aria-label="Player 2 health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="p2-health" class="health-fill player-two"></div></div></div>
-  </section>
-  <section class="arena"><canvas id="game" aria-label="Game arena"></canvas><div class="stage-tag">● STAGE SLOT · LOCATION ART PENDING</div><div class="arena-footnote"><span>FIGHTER POSITIONS · VISUAL PLACEHOLDERS ONLY</span><span id="continue-hint" class="continue-hint" hidden>PRESS ENTER TO CONTINUE</span></div></section>
-  <section class="controls"><div><b>PLAYER 1</b><span>A / D Move · S Block · F Punch · G Kick · H Special Attacks</span></div><div><b>PLAYER 2</b><span>← / → Move · ↓ Block · J Punch · K Kick · L Special Attacks</span></div><p>After a round ends, press ENTER. After the match ends, press ENTER to restart.</p></section>
-  <footer><span>HTML · CSS · JAVASCRIPT</span><span>Desktop + Mobile Browser</span></footer>
-</main>
-<script type="module" src="./src/main.js"></script>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>Ghoniemy Fight Reborn</title><link rel="stylesheet" href="./src/styles.css"></head>
+<body><main class="shell">
+<header><div class="mark">GF</div><div><h1>GHONIEMY <b>FIGHT</b></h1><small>REBORN · 2D ARCADE FIGHTER</small></div><span class="build">TEMP ROSTER · 3 FIGHTERS</span></header>
+<section id="setup" class="setup">
+<div class="setup-title"><span>FIGHTER SELECT</span><h2>Choose your fighters</h2><p>Three temporary designs are playable until your original character references arrive.</p></div>
+<div class="select-grid">
+<label>PLAYER 1<select id="select-p1"><option value="ember">EMBER — Balanced</option><option value="volt">VOLT — Fast</option><option value="onyx">ONYX — Heavy</option></select></label>
+<label>PLAYER 2 / CPU<select id="select-p2"><option value="onyx">ONYX — Heavy</option><option value="ember">EMBER — Balanced</option><option value="volt">VOLT — Fast</option></select></label>
+</div>
+<div class="mode-row"><label>GAME MODE<select id="mode-select"><option value="local">LOCAL TWO PLAYERS</option><option value="ai">PLAYER VS CPU</option></select></label><label id="difficulty-wrap" hidden>CPU DIFFICULTY<select id="difficulty"><option value="easy">EASY</option><option value="normal" selected>NORMAL</option><option value="hard">HARD</option></select></label></div>
+<button id="start-match" class="primary">START FIGHT</button>
+<div class="roster">
+<article class="fighter-card ember-card"><div class="mini-fighter ember-mini"></div><b>EMBER</b><span>Balanced striker</span><small>100 HEALTH · 250 SPEED</small></article>
+<article class="fighter-card volt-card"><div class="mini-fighter volt-mini"></div><b>VOLT</b><span>Quick movement</span><small>92 HEALTH · 285 SPEED</small></article>
+<article class="fighter-card onyx-card"><div class="mini-fighter onyx-mini"></div><b>ONYX</b><span>Heavy fighter</span><small>112 HEALTH · 215 SPEED</small></article>
+</div>
+<p class="temporary-note">TEMPORARY ORIGINAL PLACEHOLDER DESIGNS · REPLACEABLE WITH YOUR ART</p>
+</section>
+<section id="game-shell" hidden>
+<section class="match-hud" aria-label="Match status">
+<div class="fighter-panel"><div class="fighter-meta"><strong id="p1-name">EMBER</strong><span>WINS <b id="p1-wins">0</b></span></div><div class="health-track" role="progressbar" aria-label="Player 1 health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="p1-health" class="health-fill player-one"></div></div></div>
+<div class="round-panel"><strong id="round-label">ROUND 1</strong><span>VS</span><small id="match-status" aria-live="polite">FIGHT IN PROGRESS</small></div>
+<div class="fighter-panel"><div class="fighter-meta"><strong id="p2-name">ONYX</strong><span>WINS <b id="p2-wins">0</b></span></div><div class="health-track" role="progressbar" aria-label="Player 2 health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="p2-health" class="health-fill player-two"></div></div></div>
+</section>
+<section class="arena"><canvas id="game" aria-label="Live fighting game arena"></canvas><div class="stage-tag">TEMPORARY TEST ARENA · ORIGINAL LOCATION ART PENDING</div><div class="arena-footnote"><span>FIGHTER TEST BUILD</span><span id="continue-hint" class="continue-hint" hidden>PRESS ENTER TO CONTINUE / RESTART</span></div></section>
+<section class="controls"><div><b>PLAYER 1</b><span>A/D Move · S Block · F Punch · G Kick · H Special</span></div><div><b>PLAYER 2</b><span>←/→ Move · ↓ Block · J Punch · K Kick · L Special</span></div><p>After a round or match ends, press ENTER. In CPU mode Player 2 is AI-controlled.</p></section>
+<button id="back-setup" class="secondary">BACK TO FIGHTER SELECT</button>
+</section><footer><span>HTML · CSS · JAVASCRIPT</span><span>Temporary fighter build</span></footer></main><script type="module" src="./src/main.js"></script></body></html>
