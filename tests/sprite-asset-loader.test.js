@@ -33,7 +33,7 @@ test("skips empty clips and rejects unsafe paths without requesting them", async
   const assets = registry();
   const report = await loadCharacterSpriteSheets({ characters: {
     ember: { src: "assets/ember.png", animations: {} },
-    volt: { src: "../volt.png", animations: { idle: clip } }
+    volt: { src: "/volt.png", animations: { idle: clip } }
   } }, assets, { imageFactory: () => image() });
   assert.equal(report.skipped.length, 1);
   assert.equal(report.failed.length, 1);
