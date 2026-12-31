@@ -125,3 +125,10 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Recomputed SHA-256 for all five original uploaded PNG sheets available in the working session and compared each digest with `assets/characters/ghoniemy/source-sheets/SHA256SUMS`; all five matched exactly.
 - Hardened `.github/workflows/archive-ghoniemy-assets.yml`: it is now manual-dispatch only, downloads each source to a temporary file, verifies its pinned SHA-256 before installing it over a tracked asset, and checks the full repository checksum manifest before commit.
 - This prevents a stale or changed attachment URL from silently replacing the approved source artwork. The workflow itself has not been manually dispatched as part of this verification; the existing committed PNGs were verified directly.
+
+
+## Ghoniemy terminal-state animation routing (2027-01-01)
+- Updated fighter rendering to prioritize explicit defeated/victorious states and request the matching `defeat` / `victory` sprite clips.
+- Terminal-state clips use action-time playback, consistent with attack and hit-reaction clips.
+- Added a regression test proving defeat/victory clip selection takes priority over idle/locomotion.
+- No victory/defeat source artwork was fabricated; until those approved sheets are registered, the existing renderer fallback remains active.
