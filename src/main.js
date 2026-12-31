@@ -6,7 +6,8 @@ import{AssetRegistry}from"./core/asset-registry.js";
 import{Camera2D}from"./systems/camera.js";
 import{Viewport}from"./systems/viewport.js";
 import{GameLoop}from"./core/game-loop.js";
-import{startAction,releaseBlock,resetRound,resetMatch}from"./systems/match-controller.js";
+import{startAction,releaseBlock}from"./systems/combat.js";
+import{createMatch,resetRound,resetMatch}from"./systems/match-controller.js";
 import{createPlayerController,updatePlayerCombat}from"./systems/player-controller.js";
 import{getMatchHudState}from"./systems/match-hud.js";
 import{drawFighters}from"./systems/fighter-renderer.js";
@@ -30,7 +31,6 @@ function makeMatch(){
  updateHud();
 }
 function awaitlessCreate(a,b){
- const {createMatch}=window.GhoniemyFoundation.matchSystem;
  const m=createMatch({maxHealth:100});
  m.fighters[0].characterId=a.id;m.fighters[0].maxHealth=a.maxHealth;m.fighters[0].health=a.maxHealth;
  m.fighters[1].characterId=b.id;m.fighters[1].maxHealth=b.maxHealth;m.fighters[1].health=b.maxHealth;
@@ -72,5 +72,5 @@ const loop=new GameLoop({
  }
 });
 loop.start();
-window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,get match(){return match},roster:TEMPORARY_ROSTER,createAIController,updateAI});
+window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,get match(){return match},roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch}),createAIController,updateAI});
 window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect()},{once:true});
