@@ -29,14 +29,14 @@ test("camera dead zone holds position while the fighter midpoint stays inside it
 });
 
 test("camera dead zone follows only after the midpoint crosses an inner edge", () => {
-  assert.equal(getCameraTarget([{ x: 850 }, { x: 950 }], {
+  assert.equal(getCameraTarget([{ x: 950 }, { x: 1050 }], {
     currentCameraX: 200,
     deadZoneRatio: 0.2
-  }), 758);
-  assert.equal(getCameraTarget([{ x: 350 }, { x: 450 }], {
+  }), 232);
+  assert.equal(getCameraTarget([{ x: 250 }, { x: 350 }], {
     currentCameraX: 200,
     deadZoneRatio: 0.2
-  }), 158);
+  }), 108);
 });
 
 test("camera dead zone rejects invalid ratios and positions", () => {
