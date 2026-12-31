@@ -30,6 +30,7 @@ These are temporary vector-rendered placeholders and are intended to be replaced
 - Brief hit/block impact feedback with no external assets or dependencies
 - Validated, depth-sorted parallax stage image layers with full-width tile coverage and removable layers
 - Camera follow smoothing, ordered world bounds, small-world clamping, and input validation
+- Fighter-centered camera tracking across an extended 1,600-unit arena, with screen-space stage rendering and depth-scaled parallax
 - Consecutive-hit combo tracking with a live count and accumulated damage callout
 
 ## Controls
