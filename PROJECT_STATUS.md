@@ -14,6 +14,8 @@
 - AI approach, attack and guard decisions
 - Articulated full-body fighter rendering with head, face, hair, torso, arms, legs and boots; action poses respond to idle, Punch, Kick, Block, Special Attacks and defeat
 - Procedural walk-cycle limb articulation and body bounce while moving; idle breathing remains separate
+- Temporary jump pose with vertical lift and crouch pose with compressed body scale
+- Separate keyboard bindings and automated tests for jump and crouch states
 - Health bars, round count, wins, round continuation and match restart
 - Short-lived hit and block impact bursts with six directional sparks, driven by confirmed combat-hit events
 - Fixed timestep, viewport scaling, stage layer support
@@ -37,7 +39,7 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 ## Remaining
 - Verify runtime in a real browser and fix any integration defects
 - Add clean production sprite frames and animation timing after the temporary reference sheets are normalized; current placeholder motion remains procedural
-- Add jump/crouch states and corresponding control/input tests
+- Replace procedural placeholder motion with clean production sprite frames after final art references are supplied
 - Improve AI strategy and tune combat balance
 - Replace temporary fighters and stage with the user's original assets when provided
 - Add sound and mobile touch controls
