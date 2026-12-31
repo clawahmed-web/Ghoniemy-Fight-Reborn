@@ -6,6 +6,7 @@ import{AssetRegistry}from"./core/asset-registry.js";
 import{Camera2D}from"./systems/camera.js";
 import{Viewport}from"./systems/viewport.js";
 import{GameLoop}from"./core/game-loop.js";
+import{createFighter,startAction,releaseBlock,updateFighter,resolveHit,faceOpponents}from"./systems/combat.js";
 
 const canvas=document.querySelector("#game");
 const ctx=canvas.getContext("2d",{alpha:false});
@@ -40,5 +41,5 @@ const loop=new GameLoop({
 });
 loop.start();
 
-window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop});
+window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,combat:Object.freeze({createFighter,startAction,releaseBlock,updateFighter,resolveHit,faceOpponents})});
 window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect()},{once:true});
