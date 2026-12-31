@@ -11,6 +11,9 @@ export function recordComboHit(tracker, { attackerId, defenderId, damage, time }
     throw new TypeError("Valid combo tracker and hit details are required");
   }
   const previous = tracker.entries.get(attackerId);
+  if (previous && time < previous.lastHitAt) {
+    throw new RangeError("Combo hit time must not move backwards");
+  }
   const continues = previous && previous.defenderId === defenderId && time - previous.lastHitAt <= tracker.windowSeconds;
   const entry = {
     attackerId,
