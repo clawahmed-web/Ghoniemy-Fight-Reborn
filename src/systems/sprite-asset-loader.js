@@ -4,7 +4,7 @@ const SAFE_ASSET_PATH = /^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[a-zA-Z0-9_./-]+$/;
 
 function validateCharacterEntry(id, entry) {
   if (!id || typeof id !== "string" || !entry || typeof entry !== "object" || Array.isArray(entry)) return "Invalid character entry";
-  if (typeof entry.src !== "string" || !SAFE_ASSET_PATH.test(entry.src) || entry.src === ".") return "Sprite src must be a safe relative asset path";
+  if (typeof entry.src !== "string" || !SAFE_ASSET_PATH.test(entry.src) || entry.src.split("/").some(segment => segment === "." || segment === "..")) return "Sprite src must be a safe relative asset path";
   if (!entry.animations || typeof entry.animations !== "object" || Array.isArray(entry.animations)) return "Character animations must be an object";
   return null;
 }
