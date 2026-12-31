@@ -67,3 +67,6 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Gave the temporary roster distinct combat profiles rather than identical attacks: VOLT has faster, lighter attacks; ONYX has slower, heavier attacks; EMBER remains balanced.
 - Character-select preview now displays each fighter's Punch / Kick / Special damage values, driven from the same character definitions used by combat.
 - Added regression assertions for the displayed per-character attack values.
+
+- Improved CPU decision-making with difficulty-scaled reaction, aggression, guarding and special-attack usage; decisions now account for opponent attack state and engagement distance.
+- Added deterministic unit coverage for AI tactical decisions, difficulty scaling and invalid decision inputs.
