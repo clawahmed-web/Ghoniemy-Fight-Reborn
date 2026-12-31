@@ -17,6 +17,7 @@ import{applyCharacterDefinition}from"./systems/character-definition.js";
 import{updateFighterSelectionPreview}from"./systems/character-select.js";
 import{createAIController,updateAI}from"./systems/ai-controller.js";
 import{createImpactFeedback,addImpact,updateImpactFeedback,drawImpactFeedback}from"./systems/impact-feedback.js";
+import{createComboTracker,recordComboHit,updateComboTracker,clearComboTracker}from"./systems/combo-tracker.js";
 
 const $=id=>document.getElementById(id);
 const canvas=$("game"),ctx=canvas.getContext("2d",{alpha:false});
@@ -25,12 +26,15 @@ const viewport=new Viewport({logicalWidth:960,logicalHeight:540});
 const controls=createPlayerController();
 let match,mode="local",ai,elapsed=0,enterWasDown=false;
 const impactFeedback=createImpactFeedback();
+const comboTracker=createComboTracker();
+const comboHud={p1: $("p1-combo"),p2:$("p2-combo")};
 updateFighterSelectionPreview();
 $("select-p1").addEventListener("change",updateFighterSelectionPreview);
 $("select-p2").addEventListener("change",updateFighterSelectionPreview);
 const hud={round:$("round-label"),status:$("match-status"),p1:$("p1-health"),p2:$("p2-health"),w1:$("p1-wins"),w2:$("p2-wins"),hint:$("continue-hint"),name1:$("p1-name"),name2:$("p2-name")};
 function selected(id){return getTemporaryFighter(id)}
 function makeMatch(){
+ clearComboTracker(comboTracker);
  const a=selected($("select-p1").value),b=selected($("select-p2").value);
  match=(awaitlessCreate(a,b));
  hud.name1.textContent=a.name;hud.name2.textContent=b.name;
@@ -71,7 +75,7 @@ const loop=new GameLoop({
    controls.previous.forEach(keys=>keys.clear());
   }
   enterWasDown=enter;
-  if(match){if(ai&&match.status==="active")updateAI({match,controller:ai,dt,startAction,releaseBlock});const combat=updatePlayerCombat({match,input,controller:controls,dt});for(const hit of combat.hits){const defender=match.fighters.find(f=>f.id===hit.defenderId);if(defender)addImpact(impactFeedback,{x:defender.x,y:GAME_CONFIG.stage.groundY-94,blocked:hit.blocked})}updateHud()}
+  if(match){if(ai&&match.status==="active")updateAI({match,controller:ai,dt,startAction,releaseBlock});const combat=updatePlayerCombat({match,input,controller:controls,dt});for(const hit of combat.hits){const defender=match.fighters.find(f=>f.id===hit.defenderId);if(defender)addImpact(impactFeedback,{x:defender.x,y:GAME_CONFIG.stage.groundY-94,blocked:hit.blocked});if(!hit.blocked)recordComboHit(comboTracker,{attackerId:hit.attackerId,defenderId:hit.defenderId,damage:hit.damage,time:elapsed})}updateHud()}
  },
  render:()=>{
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#0b101a";ctx.fillRect(0,0,canvas.width,canvas.height);viewport.apply(ctx);
