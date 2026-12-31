@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createMatch } from "../src/systems/match-controller.js";
+import { createMatch, updateRoundPresentation } from "../src/systems/match-controller.js";
 import { createPlayerController, updatePlayerCombat } from "../src/systems/player-controller.js";
 
 function input(...keys) {
@@ -62,3 +62,42 @@ test("rejects incomplete mappings and invalid speed", () => {
 });
 
 test("maps jump and crouch inputs to explicit fighter poses",()=>{const match=createMatch();const controller=createPlayerController();updatePlayerCombat({match,input:input("w"),controller,dt:0.016});assert.equal(match.fighters[0].pose,"jump");updatePlayerCombat({match,input:input("x"),controller,dt:0.016});assert.equal(match.fighters[0].pose,"crouch");updatePlayerCombat({match,input:input(),controller,dt:0.016});assert.equal(match.fighters[0].pose,"stand")});
+
+
+test("a lethal player attack ends the round and starts timed victory/defeat presentation", () => {
+  const match = createMatch({ spawnPositions: [100, 145], roundsToWin: 2 });
+  const controller = createPlayerController();
+  const [winner, loser] = match.fighters;
+  loser.health = 9;
+
+  const result = updatePlayerCombat({
+    match,
+    input: input("g"),
+    controller,
+    dt: 0.12
+  });
+
+  assert.equal(result.hits.length, 1);
+  assert.equal(result.hits[0].hit, true);
+  assert.equal(result.hits[0].damage, 9);
+  assert.equal(result.roundEnded, true);
+  assert.equal(match.status, "round-over");
+  assert.equal(match.roundWins[winner.id], 1);
+  assert.equal(winner.victorious, true);
+  assert.equal(loser.defeated, true);
+  assert.equal(winner.actionTime, 0);
+  assert.equal(loser.actionTime, 0);
+
+  assert.equal(updatePlayerCombat({
+    match,
+    input: input("d", "arrowleft"),
+    controller,
+    dt: 0.1
+  }).roundEnded, false);
+  assert.equal(winner.x, 100);
+  assert.equal(loser.x, 145);
+
+  updateRoundPresentation(match, 0.1);
+  assert.ok(Math.abs(winner.actionTime - 0.1) < 1e-9);
+  assert.ok(Math.abs(loser.actionTime - 0.1) < 1e-9);
+});
