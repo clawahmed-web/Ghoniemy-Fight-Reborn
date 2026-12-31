@@ -55,10 +55,15 @@ At the end of each work session, update:
 ## Continuation rule
 When the user presses Continue, resume from this backlog and current GitHub HEAD. Do not recreate the project, do not open Runway, and do not generate video. Use the image-generation workflow already established in the conversation for new still sprite sheets, then archive each approved image to this repository before integrating it.
 
-
 ## 2027-01-01 animation timing continuation
 - [x] Advance hit-reaction action time during hit-stun so a registered hit sprite sheet does not remain on its first frame.
 - [x] Advance victory/defeat action time during round-over and completed-match states; active input/AI remain disabled outside active matches.
 - [x] Prevent victorious fighters from starting another action.
 - [x] Add routing coverage for punch, kick, special, hit, block, victory, and defeat clips.
 - [x] Add a CI syntax check for the browser entrypoint before running the Node test suite.
+
+## 2027-01-01 combo timestamp hardening
+- [x] Reject out-of-order hit timestamps per attacker so delayed/stale events cannot extend or corrupt an active combo.
+- [x] Preserve the previous combo entry when an out-of-order timestamp is rejected.
+- [x] Add a regression test for timestamp rollback and state preservation.
+- [ ] Verify the pushed commit with the full GitHub Actions test workflow.
