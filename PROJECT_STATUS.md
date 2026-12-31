@@ -88,3 +88,9 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Added tests for smoothed following, world-bound clamping, worlds smaller than the viewport, invalid inputs, clearing bounds, and rounded canvas translation.
 
 - Added optional dead-zone framing to fighter-centered camera targeting; the live match now holds the camera steady while the fighters remain inside the inner viewport region and follows when they cross its edges. Added tests for hold behavior, both edge transitions, and invalid settings.
+
+
+## Camera boundary regression update (2027-01-01)
+- Added exact-inner-edge assertions to confirm the dead-zone holds the current camera position when the fighter midpoint is exactly on either threshold.
+- Added world-edge assertions confirming crossed dead-zone targets remain clamped at the arena's left and right limits.
+- Both new tests passed in an isolated Node.js `node --test` run against the current camera-follow implementation. GitHub Actions is the repository-level verification gate for the pushed change.
