@@ -27,6 +27,7 @@ function makeMatch(){
  match=(awaitlessCreate(a,b));
  hud.name1.textContent=a.name;hud.name2.textContent=b.name;
  ai=$("mode-select").value==="ai"?createAIController({difficulty:$("difficulty").value}):null;
+ controls.aiControlled=Boolean(ai);controls.moveSpeeds=[a.speed,b.speed];
  controls.controls[1]=ai?{left:"__ai_left",right:"__ai_right",block:"__ai_block",punch:"__ai_punch",kick:"__ai_kick",special:"__ai_special"}:{left:"arrowleft",right:"arrowright",block:"arrowdown",punch:"j",kick:"k",special:"l"};
  updateHud();
 }
@@ -62,7 +63,7 @@ const loop=new GameLoop({
    controls.previous.forEach(keys=>keys.clear());
   }
   enterWasDown=enter;
-  if(match){updatePlayerCombat({match,input,controller:controls,dt});if(ai&&match.status==="active")updateAI({match,controller:ai,dt,startAction,releaseBlock});updateHud()}
+  if(match){if(ai&&match.status==="active")updateAI({match,controller:ai,dt,startAction,releaseBlock});updatePlayerCombat({match,input,controller:controls,dt});updateHud()}
  },
  render:()=>{
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#0b101a";ctx.fillRect(0,0,canvas.width,canvas.height);viewport.apply(ctx);
