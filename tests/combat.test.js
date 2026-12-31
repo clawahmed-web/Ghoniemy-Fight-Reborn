@@ -114,7 +114,7 @@ test("uses character-specific action duration during recovery", () => {
 
 test("hitbox geometry respects facing and horizontal boundaries", () => {
   const attacker = createFighter({ id: "p1", x: 100, facing: 1 });
-  const defender = createFighter({ id: "p2", x: 205, facing: -1 });
+  const defender = createFighter({ id: "p2", x: 220, facing: -1 });
   attacker.characterDefinition = { attacks: { Punch: { duration: 0.3, activeStart: 0.05, activeEnd: 0.2, range: 74, damage: 6, knockback: 95, cooldown: 0.2, hitbox: { width: 74, height: 48 } } } };
   attacker.action = "Punch";
   attacker.actionTime = 0.1;
