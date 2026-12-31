@@ -70,3 +70,22 @@ test("movement is clamped to the arena and negative dt is rejected", () => {
   assert.equal(fighter.x, 920);
   assert.throws(() => updateFighter(fighter, -0.1), RangeError);
 });
+
+test("unblocked hits cause brief hitstun and knockback that decelerates", () => {
+  const attacker = createFighter({ id: "p1", x: 100 });
+  const defender = createFighter({ id: "p2", x: 150, facing: -1 });
+  startAction(attacker, "Kick");
+  updateFighter(attacker, 0.12);
+  assert.equal(resolveHit(attacker, defender).hit, true);
+  assert.equal(defender.hitstun, 0.18);
+  assert.equal(startAction(defender, "Punch"), false);
+  const startX = defender.x;
+  updateFighter(defender, 0.08);
+  assert.ok(defender.x > startX);
+  assert.ok(defender.hitstun > 0);
+  assert.ok(defender.vx < 145);
+  updateFighter(defender, 0.12);
+  assert.equal(defender.hitstun, 0);
+  assert.equal(defender.vx, 0);
+  assert.equal(startAction(defender, "Punch"), true);
+});
