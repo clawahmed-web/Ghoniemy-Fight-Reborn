@@ -86,3 +86,5 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 
 ## Camera regression coverage
 - Added tests for smoothed following, world-bound clamping, worlds smaller than the viewport, invalid inputs, clearing bounds, and rounded canvas translation.
+
+- Added optional dead-zone framing to fighter-centered camera targeting; the live match now holds the camera steady while the fighters remain inside the inner viewport region and follows when they cross its edges. Added tests for hold behavior, both edge transitions, and invalid settings.
