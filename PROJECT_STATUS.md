@@ -101,3 +101,11 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Added pure combat damage calculations: multiplicative 1.14 chain growth per subsequent hit within the 1.2s chain window, capped at 1.8; 1.6 combo multiplier; 1.35 counter-hit multiplier; and defender armor applied as an incoming-damage multiplier.
 - Added unit tests for chain growth/cap, stacked combo and counter-hit, armor application, and invalid inputs.
 - This is a documented and unit-tested combat-rules baseline. The full nine-character roster and special-ability effects are not yet wired into the live match loop; the current playable roster remains temporary until the roster/ability integration phase.
+
+
+## Ghoniemy playable character integration
+- Added Ghoniemy as a selectable playable character with 120 health, 0.85 incoming-damage armor multiplier, 245 movement speed, Tissue punch (11), Earthquake kick (16), and a three-shot pistol special (3 x 8 damage).
+- Implemented multi-hit actions with a per-action hit counter so the pistol can connect three times in its active window.
+- Applied character armor to incoming hit damage and added the automatic round-win threshold below 25 health (only while alive); lethal defeat is resolved first.
+- Added Ghoniemy to both fighter-select dropdowns and the roster panel. Production artwork remains pending; current rendering uses the existing placeholder renderer.
+- Added regression tests for three pistol hits, armor damage reduction, and Ghoniemy character-definition rules.
