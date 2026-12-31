@@ -63,3 +63,7 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Added regression tests for hitbox edge boundaries, facing direction, vertical separation and crouch interaction.
 - Added a live fighter-select preview that updates both fighters' names, roles, health and movement-speed meters when either selection changes.
 - Added responsive preview styling and automated selection-preview tests.
+
+- Gave the temporary roster distinct combat profiles rather than identical attacks: VOLT has faster, lighter attacks; ONYX has slower, heavier attacks; EMBER remains balanced.
+- Character-select preview now displays each fighter's Punch / Kick / Special damage values, driven from the same character definitions used by combat.
+- Added regression assertions for the displayed per-character attack values.
