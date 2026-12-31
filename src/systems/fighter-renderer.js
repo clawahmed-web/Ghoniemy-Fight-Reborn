@@ -26,9 +26,10 @@ function drawFighter(ctx,f,index,groundY,time,assets){
  const animationName=action==="Punch"?"punch":action==="Kick"?"kick":action==="Block"?"block":action==="Special Attacks"?"special":action==="Hit"?"hit":f.pose==="jump"?"jump":f.pose==="crouch"?"crouch":Math.abs(f.vx||0)>8?"walk":"idle";
  const sprite=assets?.getSpriteSheet?.(f.characterId,animationName);
  if(sprite){
-  const elapsed=animationName==="idle"||animationName==="walk"?time:(f.actionTime||0);
+  const actionTimed=["punch","kick","special","hit"].includes(animationName);
+  const elapsed=actionTimed?(f.actionTime||0):time;
   ctx.save();ctx.translate(x,groundY);ctx.scale(face,1);
-  drawSpriteAnimation(ctx,sprite.image,sprite.definition,elapsed,-64,-192,128,192);
+  drawSpriteAnimation(ctx,sprite.image,sprite.definition,elapsed,-48,-192,96,192);
   ctx.restore();
   ctx.save();ctx.textAlign="center";ctx.font="bold 14px system-ui,sans-serif";ctx.fillStyle="#fff";ctx.shadowColor="#000";ctx.shadowBlur=5;ctx.fillText(style.name,x,groundY-202);ctx.shadowBlur=0;ctx.font="10px system-ui,sans-serif";ctx.fillStyle=style.secondary;ctx.fillText(action!=="idle"?action.toUpperCase():animationName.toUpperCase(),x,groundY-185);ctx.restore();
   return;
