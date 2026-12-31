@@ -20,3 +20,26 @@ test("camera target rejects missing fighters and invalid dimensions", () => {
 test("camera target stays at the origin when the world is narrower than the viewport", () => {
   assert.equal(getCameraTarget([{ x: 40 }, { x: 60 }], { viewportWidth: 960, worldWidth: 500 }), 0);
 });
+
+test("camera dead zone holds position while the fighter midpoint stays inside it", () => {
+  assert.equal(getCameraTarget([{ x: 650 }, { x: 750 }], {
+    currentCameraX: 200,
+    deadZoneRatio: 0.2
+  }), 200);
+});
+
+test("camera dead zone follows only after the midpoint crosses an inner edge", () => {
+  assert.equal(getCameraTarget([{ x: 850 }, { x: 950 }], {
+    currentCameraX: 200,
+    deadZoneRatio: 0.2
+  }), 758);
+  assert.equal(getCameraTarget([{ x: 350 }, { x: 450 }], {
+    currentCameraX: 200,
+    deadZoneRatio: 0.2
+  }), 158);
+});
+
+test("camera dead zone rejects invalid ratios and positions", () => {
+  assert.throws(() => getCameraTarget([{ x: 10 }, { x: 20 }], { deadZoneRatio: 0.5 }), /valid camera/);
+  assert.throws(() => getCameraTarget([{ x: 10 }, { x: 20 }], { currentCameraX: -1 }), /valid camera/);
+});
