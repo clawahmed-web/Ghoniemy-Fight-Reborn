@@ -6,6 +6,26 @@ const BASE_ATTACKS = Object.freeze({
   "Special Attacks": Object.freeze({ duration: 0.5, activeStart: 0.16, activeEnd: 0.3, range: 132, damage: 14, knockback: 205, cooldown: 0.85, hitbox: Object.freeze({ width: 132, height: 90 }) })
 });
 
+const ATTACK_PROFILES = {
+  ember: { damage: 1, duration: 1, range: 1, cooldown: 1 },
+  volt: { damage: 0.88, duration: 0.84, range: 0.92, cooldown: 0.88 },
+  onyx: { damage: 1.22, duration: 1.16, range: 1.12, cooldown: 1.2 }
+};
+
+function attacksFor(id) {
+  const profile = ATTACK_PROFILES[id];
+  return Object.fromEntries(Object.entries(BASE_ATTACKS).map(([name, attack]) => [name, {
+    ...attack,
+    damage: Math.max(1, Math.round(attack.damage * profile.damage)),
+    duration: Number((attack.duration * profile.duration).toFixed(3)),
+    activeStart: Number((attack.activeStart * profile.duration).toFixed(3)),
+    activeEnd: Number((attack.activeEnd * profile.duration).toFixed(3)),
+    range: Math.round(attack.range * profile.range),
+    cooldown: Number((attack.cooldown * profile.cooldown).toFixed(3)),
+    hitbox: { width: Math.round(attack.hitbox.width * profile.range), height: attack.hitbox.height }
+  }]));
+}
+
 const DEFINITIONS = [
   { id: "ember", name: "EMBER", subtitle: "Balanced striker", primary: "#e86b4b", secondary: "#ffc078", accent: "#7c2d2a", hair: "#39251f", stats: { speed: 250, maxHealth: 100 } },
   { id: "volt", name: "VOLT", subtitle: "Quick movement", primary: "#4ca7df", secondary: "#b7e7ff", accent: "#214c83", hair: "#182332", stats: { speed: 285, maxHealth: 92 } },
@@ -16,7 +36,7 @@ export const TEMPORARY_ROSTER = Object.freeze(DEFINITIONS.map(item => {
   const definition = createCharacterDefinition({
     id: item.id, name: item.name, subtitle: item.subtitle,
     stats: { moveSpeed: item.stats.speed, maxHealth: item.stats.maxHealth },
-    attacks: BASE_ATTACKS, animations: {}, art: {}
+    attacks: attacksFor(item.id), animations: {}, art: {}
   });
   return Object.freeze({
     ...item, speed: definition.stats.moveSpeed, maxHealth: definition.stats.maxHealth,
