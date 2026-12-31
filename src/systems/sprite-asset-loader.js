@@ -21,6 +21,10 @@ export async function loadCharacterSpriteSheets(manifest, registry, options = {}
       continue;
     }
     const grouped = new Map();
+    if (!Object.keys(entry.animations).length) {
+      report.skipped.push({ id, reason: "No animation clips configured" });
+      continue;
+    }
     for (const [name, rawDefinition] of Object.entries(entry.animations)) {
       const src = rawDefinition?.src ?? entry.src;
       if (!isSafeAssetPath(src)) {
