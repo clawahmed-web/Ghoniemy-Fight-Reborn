@@ -137,3 +137,28 @@ test("hitbox geometry rejects vertical separation and supports crouching hurtbox
   defender.pose = "crouch";
   assert.equal(resolveHit(attacker, defender).hit, true);
 });
+
+
+test("Ghoniemy pistol lands three separate eight-damage shots", () => {
+  const attacker = createFighter({ id: "p1", x: 100 });
+  const defender = createFighter({ id: "p2", x: 150, facing: -1 });
+  attacker.characterDefinition = { attacks: { "Special Attacks": { duration: 0.62, activeStart: 0.16, activeEnd: 0.42, range: 300, damage: 8, hitCount: 3, knockback: 45, cooldown: 1.1, hitbox: { width: 300, height: 110 } } } };
+  assert.equal(startAction(attacker, "Special Attacks"), true);
+  attacker.actionTime = 0.2;
+  assert.equal(resolveHit(attacker, defender).damage, 8);
+  assert.equal(resolveHit(attacker, defender).damage, 8);
+  assert.equal(resolveHit(attacker, defender).damage, 8);
+  assert.equal(resolveHit(attacker, defender).hit, false);
+  assert.equal(defender.health, 76);
+});
+
+test("Ghoniemy armor multiplies incoming damage by 0.85", () => {
+  const attacker = createFighter({ id: "p1", x: 100 });
+  const defender = createFighter({ id: "ghoniemy", x: 150, facing: -1 });
+  defender.armorMultiplier = 0.85;
+  startAction(attacker, "Punch");
+  updateFighter(attacker, 0.08);
+  const result = resolveHit(attacker, defender);
+  assert.equal(result.damage, 5.1);
+  assert.equal(defender.health, 94.9);
+});
