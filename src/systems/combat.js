@@ -3,6 +3,8 @@ const ACTIONS = Object.freeze({
   Kick: Object.freeze({ duration: 0.34, activeStart: 0.11, activeEnd: 0.22, range: 92, damage: 9, knockback: 145, cooldown: 0.4 }),
   "Special Attacks": Object.freeze({ duration: 0.5, activeStart: 0.16, activeEnd: 0.3, range: 132, damage: 14, knockback: 205, cooldown: 0.85 })
 });
+const HITSTUN_DURATION = 0.18;
+const FRICTION = 720;
 
 export function createFighter({ id, x, facing = 1, maxHealth = 100, bounds = { minX: 40, maxX: 920 } }) {
   if (!id) throw new TypeError("Fighter id is required");
@@ -12,12 +14,12 @@ export function createFighter({ id, x, facing = 1, maxHealth = 100, bounds = { m
     id, x, y: 0, vx: 0, facing: facing < 0 ? -1 : 1,
     health: maxHealth, maxHealth, bounds: { ...bounds },
     action: "idle", actionTime: 0, cooldown: 0, hitThisAction: false,
-    blocking: false, roundsWon: 0, defeated: false
+    blocking: false, hitstun: 0, roundsWon: 0, defeated: false
   };
 }
 
 export function startAction(fighter, action) {
-  if (!fighter || fighter.defeated || fighter.health <= 0 || fighter.action !== "idle" || fighter.cooldown > 0) return false;
+  if (!fighter || fighter.defeated || fighter.health <= 0 || fighter.hitstun > 0 || fighter.action !== "idle" || fighter.cooldown > 0) return false;
   if (action === "Block") {
     fighter.action = "Block";
     fighter.blocking = true;
@@ -44,6 +46,14 @@ export function releaseBlock(fighter) {
 export function updateFighter(fighter, dt) {
   if (!Number.isFinite(dt) || dt < 0) throw new RangeError("dt must be a non-negative number");
   fighter.cooldown = Math.max(0, fighter.cooldown - dt);
+  if (fighter.hitstun > 0) {
+    fighter.hitstun = Math.max(0, fighter.hitstun - dt);
+    fighter.x = Math.max(fighter.bounds.minX, Math.min(fighter.bounds.maxX, fighter.x + fighter.vx * dt));
+    const drag = Math.max(0, 1 - (FRICTION * dt) / Math.max(Math.abs(fighter.vx), 1));
+    fighter.vx *= drag;
+    if (fighter.hitstun === 0) fighter.vx = 0;
+    return;
+  }
   fighter.x = Math.max(fighter.bounds.minX, Math.min(fighter.bounds.maxX, fighter.x + fighter.vx * dt));
   if (fighter.action === "Block") return;
   if (fighter.action === "idle") return;
@@ -68,7 +78,13 @@ export function resolveHit(attacker, defender) {
   const damage = blocked ? Math.max(1, Math.floor(spec.damage * 0.15)) : spec.damage;
   defender.health = Math.max(0, defender.health - damage);
   defender.defeated = defender.health === 0;
-  if (!blocked) defender.vx = (attacker.x <= defender.x ? 1 : -1) * spec.knockback;
+  if (!blocked) {
+    defender.action = "idle";
+    defender.actionTime = 0;
+    defender.blocking = false;
+    defender.hitstun = HITSTUN_DURATION;
+    defender.vx = (attacker.x <= defender.x ? 1 : -1) * spec.knockback;
+  }
   return { hit: true, damage, blocked };
 }
 
