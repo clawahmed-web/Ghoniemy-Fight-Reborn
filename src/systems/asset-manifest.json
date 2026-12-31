@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "policy": "Original user assets are canonical; never replace them without permission.",
+  "policy": "Original user assets are canonical; preserve source sheets unchanged and never replace them without permission.",
   "spriteFormat": {
     "image": "PNG",
     "layout": "row-major grid",
@@ -9,7 +9,20 @@
     "animationFields": ["frameWidth", "frameHeight", "frameCount", "fps", "loop", "columns"]
   },
   "locations": {},
-  "characters": {},
+  "characters": {
+    "ghoniemy": {
+      "src": "../../assets/characters/ghoniemy/source-sheets/00-idle-source.png",
+      "animations": {
+        "idle": { "frameWidth": 362, "frameHeight": 724, "frameCount": 6, "fps": 7, "loop": true, "columns": 6 }
+      },
+      "animationSources": {
+        "walk": "../../assets/characters/ghoniemy/source-sheets/01-walk-source.png",
+        "jump": "../../assets/characters/ghoniemy/source-sheets/02-jump-source.png",
+        "crouch": "../../assets/characters/ghoniemy/source-sheets/03-crouch-source.png",
+        "block": "../../assets/characters/ghoniemy/source-sheets/04-block-source.png"
+      }
+    }
+  },
   "effects": {},
   "audio": {}
 }
