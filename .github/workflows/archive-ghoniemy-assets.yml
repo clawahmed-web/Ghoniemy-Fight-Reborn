@@ -1,0 +1,48 @@
+name: Archive Ghoniemy Original Sprite Sheets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/archive-ghoniemy-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  archive-original-sheets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download original uploaded sheets without modifying them
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/characters/ghoniemy/source-sheets
+          curl --fail --location --silent --show-error 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Nc7PRTOWmkCeIxT2w7ISp5xdps/c9460d18-ec7b-42ac-aa66-58277a8e94a0.png' -o assets/characters/ghoniemy/source-sheets/00-idle-source.png
+          curl --fail --location --silent --show-error 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Nc7PRTOWmkCeIxT2w7ISp5xdps/58f54774-7c66-4d09-9fd8-3f472b5eaf53.png' -o assets/characters/ghoniemy/source-sheets/01-walk-source.png
+          curl --fail --location --silent --show-error 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Nc7PRTOWmkCeIxT2w7ISp5xdps/c4f3d8f3-1764-4191-b025-3699a3884f17.png' -o assets/characters/ghoniemy/source-sheets/02-jump-source.png
+          curl --fail --location --silent --show-error 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Nc7PRTOWmkCeIxT2w7ISp5xdps/43eb61de-d581-4a1f-8f42-61c1921eb571.png' -o assets/characters/ghoniemy/source-sheets/03-crouch-source.png
+          curl --fail --location --silent --show-error 'https://d2ol7oe51mr4n9.cloudfront.net/user_3Nc7PRTOWmkCeIxT2w7ISp5xdps/69715129-6f3f-4fcb-aabf-9c42d8a06223.png' -o assets/characters/ghoniemy/source-sheets/04-block-source.png
+          file assets/characters/ghoniemy/source-sheets/*.png
+          sha256sum assets/characters/ghoniemy/source-sheets/*.png > assets/characters/ghoniemy/source-sheets/SHA256SUMS
+
+      - name: Commit preserved original sheets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/characters/ghoniemy/source-sheets
+          if git diff --cached --quiet; then
+            echo "Original sheets already archived."
+            exit 0
+          fi
+          git commit -m "Archive original Ghoniemy sprite sheets"
+          git push origin HEAD:main
