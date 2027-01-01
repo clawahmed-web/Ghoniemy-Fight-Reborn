@@ -66,3 +66,21 @@ test("routes Nadeen's approved Khod Box, Kick, Energy Wave and Victory clips", (
  drawFighters(c, fighters, { assets, time: 1 });
  assert.deepEqual(names, ["khodBox", "kick", "ability", "victory"]);
 });
+
+
+test("keeps approved idle artwork instead of drawing a dummy when an action clip is missing", () => {
+ const c=context(),draws=[];c.drawImage=(...args)=>draws.push(args);
+ const image={};const assets={getSpriteSheet(key,name){return name==="idle"?{image,definition:{frameWidth:32,frameHeight:48,frameCount:6,fps:6,loop:true,columns:1}}:null}};
+ drawFighters(c,[{characterId:"yasmin",x:250,facing:1,action:"Block",actionTime:0.1}],{assets,time:0.2});
+ assert.equal(draws.length,1);
+ assert.equal(draws[0][0],image);
+ assert.deepEqual(c.calls,[]);
+});
+
+test("plays Nadeen Khod Box from the action clock rather than global match time", () => {
+ const c=context(),draws=[];c.drawImage=(...args)=>draws.push(args);
+ const assets={getSpriteSheet(key,name){return name==="khodBox"?{image:{},definition:{frameWidth:32,frameHeight:48,frameCount:6,fps:10,loop:false,columns:1}}:null}};
+ drawFighters(c,[{characterId:"nadeen",x:250,facing:1,action:"Punch",actionTime:0.21}],{assets,time:9});
+ assert.equal(draws.length,1);
+ assert.equal(draws[0][1],0);
+});
