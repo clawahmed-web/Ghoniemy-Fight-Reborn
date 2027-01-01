@@ -232,3 +232,12 @@
 - [x] Add updateAI integration coverage for releasing Block when the next decision is idle.
 - [ ] Node and Chromium CI remain unverified on the latest branch HEAD; these tests are committed but no pass is claimed.
 - No AI tuning, damage, hitboxes, or move choreography changed; this increment adds tests only.
+
+
+## 2027-01-02 verified CI handoff — CPU and input regression coverage
+- GitHub Actions Tests run #424 completed successfully on commit `599678c31d6b1e8697dea0ac96c4590576f0276c`.
+- The `node-tests` job passed `node --check src/main.js`, `npm test`, Chromium installation, and `npm run test:browser`.
+- The real-browser suite includes CPU Easy/Normal/Hard mode startup and approach movement, Local mode difficulty-selector visibility, mixed keyboard/touch ownership, and two simultaneous pointers on one touch control.
+- The Node suite includes AI Block, Special Attacks initiation, and Block release integration cases.
+- CI is verified for this exact commit. This does not establish manual visual QA or physical-device testing.
+- No combat balance, damage, hitboxes, approved art, arena rendering, or move choreography changed. No PR was merged and `main` was not modified.
