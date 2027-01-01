@@ -228,3 +228,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Verify both keyboard inputs release without remaining pressed.
 - [ ] Verify this new browser test and the complete workflow on the pushed HEAD.
 - [ ] Extend browser coverage to Player 2 attacks/blocking and touch-control parity; this increment only covers independent movement and key release.
+
+
+## 2027-01-01 Player 2 combat browser coverage
+- [x] Add a separate Chromium smoke test for Local Two-Player Player 2 controls.
+- [x] Verify Player 2 enters and exits Block using ArrowDown.
+- [x] Verify Player 2 lands a Punch using J and reduces Player 1 health through the live combat loop.
+- [ ] Confirm the full GitHub Actions workflow on the new main HEAD; do not mark browser QA complete before the run passes.
+- [ ] Extend Player 2 coverage to Kick, Special Attacks, knockback and touch-control parity.
