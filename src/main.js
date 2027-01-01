@@ -30,7 +30,7 @@ let match,mode="local",ai,elapsed=0,enterWasDown=false;
 const impactFeedback=createImpactFeedback();
 const touchControlsCleanup=bindTouchControls(input,$("touch-controls"));
 const comboTracker=createComboTracker();
-const comboHud={p1: $("p1-combo"),p2:$("p2-combo")};
+const comboHud={p1:$("p1-combo"),p2:$("p2-combo")};
 updateFighterSelectionPreview();
 $("select-p1").addEventListener("change",()=>updateFighterSelectionPreview());
 $("select-p2").addEventListener("change",()=>updateFighterSelectionPreview());
@@ -39,7 +39,7 @@ function selected(id){return getTemporaryFighter(id)}
 function makeMatch(){
  clearComboTracker(comboTracker);
  const a=selected($("select-p1").value),b=selected($("select-p2").value);
- match=(awaitlessCreate(a,b));
+ match=awaitlessCreate(a,b);
  hud.name1.textContent=a.name;hud.name2.textContent=b.name;
  ai=$("mode-select").value==="ai"?createAIController({difficulty:$("difficulty").value}):null;
  controls.aiControlled=Boolean(ai);controls.moveSpeeds=[a.definition.stats.moveSpeed,b.definition.stats.moveSpeed];
@@ -90,7 +90,7 @@ const loop=new GameLoop({
   scenes.render(ctx,{width:960,height:540});
  }
 });
-window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,get match(){return match},roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch,updateRoundPresentation}),createAIController,updateAI});
+window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,controls,get match(){return match},roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch,updateRoundPresentation}),createAIController,updateAI});
 loop.start();
 void loadSpriteManifest("./src/systems/asset-manifest.json",assets).then(report=>{window.GhoniemySpriteLoadReport=report}).catch(error=>{window.GhoniemySpriteLoadReport={loaded:[],failed:[{id:"manifest",reason:error.message}],skipped:[]}});
 window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect();touchControlsCleanup()},{once:true});
