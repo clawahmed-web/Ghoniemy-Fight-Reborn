@@ -53,3 +53,58 @@ test("local Player 2 can Block and land a Punch", async ({ page }) => {
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });
+
+
+test("local Player 2 Kick and Special Attacks both resolve hits", async ({ page }) => {
+  const pageErrors = [];
+  const consoleErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+
+  await page.goto("/");
+  await page.locator("#start-match").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.controls.aiControlled)).toBe(false);
+
+  async function preparePlayerTwoHit() {
+    await page.evaluate(() => {
+      const [first, second] = window.GhoniemyFoundation.match.fighters;
+      first.x = 450;
+      second.x = 500;
+      first.y = 0;
+      second.y = 0;
+      first.vx = 0;
+      second.vx = 0;
+      first.health = first.maxHealth;
+      first.defeated = false;
+      first.hitstun = 0;
+      second.action = "idle";
+      second.actionTime = 0;
+      second.cooldown = 0;
+      second.hitstun = 0;
+      second.blocking = false;
+      second.hitThisAction = false;
+      second.hitCountThisAction = 0;
+      window.GhoniemyFoundation.input.clear();
+      window.GhoniemyFoundation.controls.previous.forEach(keys => keys.clear());
+    });
+    return page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].health);
+  }
+
+  for (const [key, move] of [["k", "Kick"], ["l", "Special Attacks"]]) {
+    const beforeHealth = await preparePlayerTwoHit();
+    await page.keyboard.down(key);
+    await expect.poll(
+      () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].health),
+      { timeout: 1800 }
+    ).toBeLessThan(beforeHealth);
+    await page.keyboard.up(key);
+    await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown(key))).toBe(false);
+    console.log(`Player 2 ${move} resolved a hit`);
+  }
+
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});
