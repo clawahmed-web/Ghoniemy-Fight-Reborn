@@ -80,3 +80,9 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add a dependency-free Node test that parses the production sprite manifest, validates each registered relative source path remains inside the repository, confirms each PNG exists and has a valid PNG signature, checks alpha-capable PNG color encoding, and checks frame-grid dimensions against the decoded PNG header dimensions.
 - [ ] Verify the new manifest integrity test and complete suite with GitHub Actions.
 - [ ] Continue with real-browser smoke testing; this Node preflight is not a substitute for browser QA.
+
+
+## 2027-01-01 sprite clip metadata validation
+- [x] Extend the dependency-free sprite manifest preflight to require integer frame dimensions/count/columns and an explicit boolean loop flag for every registered animation.
+- [ ] Verify the new metadata checks and full suite in GitHub Actions on the latest pushed HEAD.
+- [ ] Continue with real-browser smoke testing; manifest validation is not browser QA.
