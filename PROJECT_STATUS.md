@@ -185,3 +185,10 @@
 - Commits: `ccba969` renderer; `3dbae98` tests.
 - CI status: no workflow run was returned for `3dbae98cbc03662619244d09ee450a38dcde02c5` at the time of this update. Do not mark this patch verified until Actions completes successfully.
 - No combat damage, attack timing, hitboxes, approved art files, or arena rendering were changed.
+
+## 2027-01-01 Patch 304 — final Chromium verification
+- GitHub Actions Tests run #426 completed with conclusion `success` on branch `design/aaa-fighting-ui`, exact HEAD `5124fef574e8a4a813843007e2c721f57469b932`.
+- The `node-tests` job passed `node --check src/main.js`, `npm test`, Chromium installation, and the real-browser gameplay smoke tests.
+- Browser test coverage includes fighter selection and approved sprite previews before match start, match launch, keyboard movement and attack, round completion, replay/reset, plus mobile and desktop layout checks.
+- This verifies the automated Chromium scenarios only; it is not a substitute for human visual QA or a full device/input compatibility review.
+- No new move choreography or artwork was introduced. The branch remains separate; no merge to `main` was performed.
