@@ -101,7 +101,7 @@ test("local Player 2 Kick and Special Attacks both resolve hits", async ({ page 
       { timeout: 1800 }
     ).toBeLessThan(beforeHealth);
     await page.keyboard.up(key);
-    await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown(key))).toBe(false);
+    await expect.poll(() => page.evaluate(pressedKey => window.GhoniemyFoundation.input.isDown(pressedKey), key)).toBe(false);
     console.log(`Player 2 ${move} resolved a hit`);
   }
 
