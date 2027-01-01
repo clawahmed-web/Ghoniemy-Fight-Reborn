@@ -163,3 +163,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Confirm the full workflow succeeds on the final Patch 304 HEAD; earlier setup-node cache failure was fixed by removing cache configuration because no npm lockfile is committed.
 - [x] Preserve the existing arena renderer and neutral line-drawn test dummies; no stage or fighter art was modified.
 - Next smallest task: add desktop/mobile viewport and touch-control browser coverage, then expand AI-mode smoke coverage.
+
+
+## 2027-01-01 Patch 304 — real-browser failure and fix
+- [x] Install and launch real Chromium successfully on Ubuntu 24.04.
+- [x] Confirm the full Node suite passed 123/123 in Actions run #328.
+- [x] Diagnose the first browser failure: select change listeners passed the Event argument as the document parameter to updateFighterSelectionPreview, so preview labels never refreshed.
+- [x] Fix both select listeners to invoke updateFighterSelectionPreview() with no event argument (commit c035621e6d1d9e7a84be804e31e625afa68b74b1).
+- [ ] Verify the fix with the full browser gameplay flow on the latest main HEAD, including match start, movement, punch/hit, both round transitions and replay.
+- [ ] Mark Patch 304 complete only after the latest GitHub Actions run succeeds.
