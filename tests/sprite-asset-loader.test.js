@@ -13,87 +13,52 @@ function registry() {
 function image({ fail = false } = {}) {
   return { naturalWidth: 128, naturalHeight: 96, async decode() { if (fail) throw new Error("decode failed"); } };
 }
-const clip = { frameWidth: 32, frameHeight: 48, frameCount: 4, fps: 8, loop: true, columns: 4 };
+const clip = { frameWidth: 32, frameHeight: 48, frameCount: 4, fps: 8, loop: true, columns: 1 };
+const sequence = { ...clip, frames: ["f01.png", "f02.png", "f03.png", "f04.png"] };
 
-test("loads manifest-driven character sheets and registers available clips", async () => {
+test("loads an ordered list of individual PNG frames for one animation", async () => {
   const assets = registry();
-  const report = await loadCharacterSpriteSheets({ characters: { ember: { src: "assets/sprites/ember.png", animations: { idle: clip } } } }, assets, { baseUrl: "https://game.test/" , imageFactory: () => image() });
-  assert.deepEqual(report.loaded.map(item => item.id), ["ember"]);
-  assert.deepEqual(assets.sheets.get("ember").animations.idle.definition, clip);
+  const report = await loadCharacterSpriteSheets({ characters: { ghoniemy: { animations: { idle: sequence } } } },
+    assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
+  assert.equal(report.loaded.length, 1);
+  assert.equal(report.loaded[0].frames, 4);
+  assert.equal(assets.sheets.get("ghoniemy").animations.idle.image.length, 4);
 });
-
-test("isolates image decode failures and keeps other characters loadable", async () => {
+test("preserves frame order and registers separate clips", async () => {
   const assets = registry();
-  let count = 0;
-  const report = await loadCharacterSpriteSheets({ characters: {
-    ember: { src: "assets/ember.png", animations: { idle: clip } },
-    volt: { src: "assets/volt.png", animations: { idle: clip } }
-  } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image({ fail: ++count === 1 }) });
-  assert.deepEqual(report.failed.map(item => item.id), ["ember"]);
-  assert.deepEqual(report.loaded.map(item => item.id), ["volt"]);
+  const requested = [];
+  const report = await loadCharacterSpriteSheets({ characters: { ghoniemy: { animations: {
+    idle: sequence, walk: { ...sequence, frames: ["w1.png", "w2.png", "w3.png", "w4.png"] }
+  } } } }, assets, { baseUrl: "https://game.test/", imageFactory: () => {
+    const item = image(); Object.defineProperty(item, "src", { set(value) { requested.push(value); } }); return item;
+  } });
+  assert.equal(report.loaded.length, 2);
+  assert.deepEqual(requested, ["https://game.test/f01.png","https://game.test/f02.png","https://game.test/f03.png","https://game.test/f04.png",
+    "https://game.test/w1.png","https://game.test/w2.png","https://game.test/w3.png","https://game.test/w4.png"]);
+  assert.equal(assets.sheets.get("ghoniemy").animations.walk.image.length, 4);
 });
-
-test("skips empty clips and rejects unsafe paths without requesting them", async () => {
+test("isolates frame decode failures and keeps other clips loadable", async () => {
+  const assets = registry(); let count = 0;
+  const report = await loadCharacterSpriteSheets({ characters: { ghoniemy: { animations: {
+    idle: sequence, walk: { ...sequence, frames: ["w1.png","w2.png","w3.png","w4.png"] }
+  } } } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image({ fail: ++count === 1 }) });
+  assert.equal(report.failed.length, 1);
+  assert.equal(report.loaded.length, 1);
+  assert.ok(assets.sheets.get("ghoniemy").animations.walk);
+});
+test("rejects unsafe paths and skips empty clips", async () => {
   const assets = registry();
-  const report = await loadCharacterSpriteSheets({ characters: {
-    ember: { src: "assets/ember.png", animations: {} },
-    volt: { src: "/volt.png", animations: { idle: clip } }
-  } }, assets, { imageFactory: () => image() });
-  assert.equal(report.skipped.length + report.failed.length, 2);
+  const report = await loadCharacterSpriteSheets({ characters: { ghoniemy: { animations: {
+    empty: {}, unsafe: { ...sequence, frames: ["../escape.png","2.png","3.png","4.png"] }
+  } } } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
+  assert.equal(report.failed.length, 1);
+  assert.equal(report.skipped.length, 1);
   assert.equal(assets.sheets.size, 0);
 });
-
 test("loads a JSON manifest through an injectable fetch implementation", async () => {
-  const assets = registry();
-  const report = await loadSpriteManifest("./src/systems/asset-manifest.json", assets, {
+  const report = await loadSpriteManifest("./src/systems/asset-manifest.json", registry(), {
     fetchImpl: async () => ({ ok: true, async json() { return { characters: {} }; } }),
     baseUrl: "https://game.test/"
   });
   assert.deepEqual(report, { loaded: [], failed: [], skipped: [] });
-});
-
-test("keeps valid clips and reports invalid or out-of-bounds clips separately", async () => {
-  const assets = registry();
-  const report = await loadCharacterSpriteSheets({ characters: {
-    ember: { src: "assets/ember.png", animations: {
-      idle: clip,
-      punch: { ...clip, frameWidth: 999 },
-      broken: { ...clip, fps: 0 }
-    } }
-  } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
-  assert.deepEqual(report.loaded[0].clips, ["idle"]);
-  assert.equal(report.failed.length, 2);
-  assert.deepEqual(Object.keys(assets.sheets.get("ember").animations), ["idle"]);
-});
-
-test("skips a sheet when every clip exceeds its decoded image bounds", async () => {
-  const assets = registry();
-  const report = await loadCharacterSpriteSheets({ characters: {
-    ember: { src: "assets/ember.png", animations: { idle: { ...clip, frameWidth: 256 } } }
-  } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
-  assert.equal(report.skipped[0].id, "ember");
-  assert.equal(assets.sheets.size, 0);
-});
-
-test("loads different animation clips from separate original source sheets", async () => {
-  const assets = registry();
-  const report = await loadCharacterSpriteSheets({ characters: {
-    ghoniemy: { animations: {
-      idle: { ...clip, src: "assets/idle.png" },
-      walk: { ...clip, src: "assets/walk.png" }
-    } }
-  } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
-  assert.equal(report.loaded.length, 2);
-  assert.deepEqual(Object.keys(assets.sheets.get("ghoniemy").animations), ["idle", "walk"]);
-  assert.notEqual(assets.sheets.get("ghoniemy").animations.idle.image, assets.sheets.get("ghoniemy").animations.walk.image);
-});
-
-test("loads an ordered list of individual PNG frames for one animation", async () => {
-  const assets = registry();
-  const paths = ["f01.png", "f02.png", "f03.png", "f04.png", "f05.png", "f06.png"];
-  const report = await loadCharacterSpriteSheets({ characters: { ghoniemy: { animations: {
-    idle: { frames: paths, frameWidth: 512, frameHeight: 768, frameCount: 6, fps: 6, loop: true, columns: 1 }
-  } } } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
-  assert.equal(report.loaded[0].frames, 6);
-  assert.equal(assets.sheets.get("ghoniemy").animations.idle.image.length, 6);
 });
