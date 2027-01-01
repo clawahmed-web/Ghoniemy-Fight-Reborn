@@ -1,0 +1,55 @@
+import { test, expect } from "@playwright/test";
+
+test("local Player 2 can Block and land a Punch", async ({ page }) => {
+  const pageErrors = [];
+  const consoleErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+
+  await page.goto("/");
+  await expect(page.locator("#mode-select")).toHaveValue("local");
+  await page.locator("#start-match").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.controls.aiControlled)).toBe(false);
+
+  // Player 2's configured Block key is ArrowDown.
+  await page.locator("#game").focus();
+  await page.keyboard.down("ArrowDown");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].blocking)).toBe(true);
+  await page.keyboard.up("ArrowDown");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].blocking)).toBe(false);
+
+  // Put the fighters inside Player 2's facing/range and confirm a real J-key Punch hit.
+  await page.evaluate(() => {
+    const [first, second] = window.GhoniemyFoundation.match.fighters;
+    first.x = 450;
+    second.x = 500;
+    first.y = 0;
+    second.y = 0;
+    first.vx = 0;
+    second.vx = 0;
+    first.health = first.maxHealth;
+    first.defeated = false;
+    second.action = "idle";
+    second.actionTime = 0;
+    second.cooldown = 0;
+    second.hitstun = 0;
+    second.blocking = false;
+    window.GhoniemyFoundation.input.clear();
+    window.GhoniemyFoundation.controls.previous.forEach(keys => keys.clear());
+  });
+
+  const beforeHealth = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].health);
+  await page.keyboard.down("j");
+  await expect.poll(
+    () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].health),
+    { timeout: 1500 }
+  ).toBeLessThan(beforeHealth);
+  await page.keyboard.up("j");
+
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("j"))).toBe(false);
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});
