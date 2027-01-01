@@ -278,10 +278,10 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add a regression ensuring an AI attack decision cannot bypass the fighter's active recovery cooldown.
 - [x] Assert the fighter remains idle and the cooldown remains active when the selected attack is rejected by the combat controller.
 - [x] Test-only increment; no combat or AI implementation changed.
-- [ ] Verify Node and Chromium workflows on this commit before closing the task.
+- [x] Verify Node and Chromium workflows in Tests run #463 on code-test commit `cbb03866ea3acd63794b5b540d46bc68b5d1e7dc`.
 
 ## 2027-01-02 AI continuity and facing regressions
 - [x] Add a regression ensuring a live AI attack is not replaced by a newly selected action before the current action completes.
 - [x] Add a regression ensuring AI facing tracks the player's side during the reaction-delay window without consuming a decision roll.
-- [ ] Verify syntax, the full Node suite, Chromium installation and browser smoke tests on the resulting HEAD.
+- [x] Verify syntax, the full Node suite, Chromium installation and browser smoke tests in Tests run #463 on `cbb03866ea3acd63794b5b540d46bc68b5d1e7dc`.
 - [ ] Keep this increment test-only; do not change AI difficulty tuning, combat balance, damage, hitboxes or move choreography.
