@@ -106,3 +106,14 @@
 - Preserved the approved sprite-sheet path so user-provided and approved character art can replace the line dummies later.
 - Updated renderer regression tests for the neutral line-dummy presentation and crouch pose scale.
 - GitHub Actions verification is pending for this patch at the time of this status update.
+
+
+## 2027-01-01 Patch 304 — real Chromium gameplay smoke test
+- Added pinned Playwright test tooling and a dedicated test:browser command.
+- Added a minimal local static server used only by the browser test runner; it serves the existing game files without modifying gameplay or stage rendering.
+- Added a Chromium end-to-end smoke test covering initial page load, both fighter selectors and preview labels, match start, Player 1 movement, a real keyboard Punch input and hit resolution, round-one completion, round-two completion, and full-match replay/reset.
+- The test checks browser page errors and console error messages and retains screenshots/traces on failure.
+- GitHub Actions now installs Chromium and runs the browser smoke test after the existing Node test suite; browser diagnostics are uploaded when present.
+- An early workflow attempt failed at actions/setup-node because npm caching was enabled before a lockfile existed. Removed that cache setting; this was a CI setup issue, not a gameplay test result. Verification must be recorded only against the latest workflow run for the final HEAD.
+- No game combat source, character artwork, line-dummy renderer, arena background, floor, stage layers or parallax code was changed.
+- Browser smoke test source: tests/browser/gameplay-smoke.spec.js; config: playwright.config.js; test server: scripts/serve-test-site.mjs.
