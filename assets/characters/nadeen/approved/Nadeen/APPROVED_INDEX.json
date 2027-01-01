@@ -1,0 +1,26 @@
+{
+  "character": "Nadeen",
+  "approved_assets": [
+    "Character Base 001",
+    "001 Idle",
+    "002 Walk",
+    "003 Run"
+  ],
+  "approved_card_count": 7,
+  "idle_card_001": {
+    "frames": 6,
+    "format": "six separate transparent PNG files",
+    "gif": false
+  },
+  "status": "APPROVED",
+  "approved_cards": [
+    "001 Idle",
+    "002 Walk",
+    "003 Run",
+    "004 Khod Box (Mega Punch)",
+    "005 Kick (Silhouette Cut)",
+    "006 Victory",
+    "007 Special Ability — Energy Wave"
+  ],
+  "latest_approved_card": "007 Special Ability — Energy Wave"
+}

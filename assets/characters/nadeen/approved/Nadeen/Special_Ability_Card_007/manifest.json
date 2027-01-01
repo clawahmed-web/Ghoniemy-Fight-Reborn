@@ -1,0 +1,8 @@
+{
+  "character": "Nadeen",
+  "card": "007 Special Ability — Energy Wave",
+  "status": "RECUT_DRAFT_PENDING_APPROVAL",
+  "frames": 6,
+  "format": "individual transparent PNGs; no GIF",
+  "crop": "each frame isolated by connected alpha silhouette/effect; stray neighboring-frame fragments removed"
+}

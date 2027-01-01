@@ -1,0 +1,12 @@
+{
+  "character": "Nadeen",
+  "card": "Walk Card 002",
+  "status": "APPROVED",
+  "frames": 6,
+  "format": "separate transparent PNG",
+  "reference": "Nadeen Character Base 001 approved",
+  "description": "six-frame right-facing walk cycle; poses cropped to character silhouette, no frame labels in exported assets",
+  "gif": false,
+  "approved": true,
+  "approval_note": "User explicitly approved Nadeen Walk Card 002."
+}

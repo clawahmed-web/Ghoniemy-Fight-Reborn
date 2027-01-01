@@ -1,0 +1,25 @@
+{
+  "character": "Nadeen",
+  "arabic_name": "نادين",
+  "asset_id": "NADEEN-BASE-001",
+  "status": "APPROVED",
+  "approved_by_user": true,
+  "design": "single full-body standing character base only; no stats, panels, scene, or action frames",
+  "style": "same bold comic-game illustration style as Ghoniemy, with a subtle pixelated finish",
+  "identity_features": [
+    "cream patterned hijab with soft pink leaf motifs",
+    "black rectangular glasses",
+    "dark denim jacket",
+    "light shirt",
+    "gold jewelry",
+    "black crossbody bag",
+    "olive cargo trousers",
+    "black-and-white sneakers"
+  ],
+  "background": "transparent RGBA",
+  "canvas_px": [
+    1024,
+    1536
+  ],
+  "next_step": "Use this approved base as the sole identity/style reference for Nadeen action frames; do not redesign her."
+}

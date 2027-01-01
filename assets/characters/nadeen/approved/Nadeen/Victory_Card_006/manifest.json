@@ -1,0 +1,22 @@
+{
+  "character": "Nadeen",
+  "card": "006 Victory",
+  "status": "DRAFT_PENDING_USER_APPROVAL",
+  "frames": 6,
+  "format": "six individual transparent PNG files",
+  "reference": "Nadeen Character Base 001 APPROVED",
+  "sequence": [
+    "F01: confident neutral stance",
+    "F02: subtle inhale / eyes closed",
+    "F03: victory anticipation, fists raised",
+    "F04: joyful overhead fist cheer",
+    "F05: chest-level fist pump",
+    "F06: relaxed satisfied stance"
+  ],
+  "notes": [
+    "Same approved Nadeen design and comic-game style.",
+    "Silhouette alpha cut; no square or rectangular background crop.",
+    "PNG only; no GIF.",
+    "Preview checkerboard is for visibility only; individual frame files have transparent backgrounds."
+  ]
+}

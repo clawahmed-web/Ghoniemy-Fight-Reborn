@@ -1,0 +1,9 @@
+{
+  "character": "Nadeen",
+  "card": "005 Kick",
+  "status": "DRAFT_PENDING_APPROVAL",
+  "frames": 6,
+  "format": "individual transparent PNG silhouette cutouts",
+  "crop_method": "tight alpha bounds per pose, with narrow seam bleed removed; no square/rectangular background",
+  "no_gif": true
+}

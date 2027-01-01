@@ -1,0 +1,16 @@
+{
+  "character": "Nadeen",
+  "card": "Run Card 003",
+  "status": "APPROVED",
+  "frames": 6,
+  "format": "six separate transparent PNG files",
+  "reference": "Nadeen Character Base 001 approved",
+  "notes": [
+    "Six running poses generated in the established game character style.",
+    "Each frame is cropped to the character silhouette bounds.",
+    "No GIF included.",
+    "Not added to cumulative approved archive pending user approval."
+  ],
+  "approved": true,
+  "approval_note": "User explicitly approved Nadeen Run Card 003."
+}
