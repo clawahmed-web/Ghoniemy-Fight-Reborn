@@ -238,3 +238,13 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Test actual Special Attacks initiation from a deterministic close-range decision.
 - [x] Test releasing Block on an idle decision.
 - [ ] Verify the full Node and Chromium workflows on the current HEAD before treating AI integration as complete.
+
+
+## 2027-01-02 CI verification — Tests run #424
+- [x] Confirm exact commit `599678c31d6b1e8697dea0ac96c4590576f0276c` has a completed successful GitHub Actions Tests run (#424).
+- [x] Confirm Node syntax check and full `npm test` passed.
+- [x] Confirm Chromium installation and real-browser gameplay smoke tests passed.
+- [x] Confirm browser coverage for CPU difficulty modes, local-mode selector visibility, keyboard/touch ownership, and simultaneous touch pointers.
+- [x] Confirm AI integration unit tests for Block, Special Attacks, and Block release are included in the passing Node suite.
+- [ ] Next: add deterministic browser-level assertions for AI combat decisions (not just approach movement), while keeping difficulty tuning and combat balance unchanged.
+- Branch remains `design/aaa-fighting-ui`; no PR merge and no changes to `main`.
