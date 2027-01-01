@@ -164,3 +164,14 @@
 - Browser QA then failed only at the replay reset assertion: the DOM correctly displayed `Fight in progress`, while the test expected uppercase `FIGHT IN PROGRESS` with case-sensitive matching.
 - Updated the replay status assertion to use a case-insensitive regular expression. This is a test-only correction; gameplay behavior, combat rules, assets and artwork are unchanged.
 - A new Actions run on the updated HEAD is required before claiming the complete browser flow passes.
+
+
+## 2027-01-02 — approved sprite integration into fighter selection
+- Confirmed the current manifest contains approved six-frame Idle clips for Ghoniemy, Nadeen and Yasmin, and verified all 18 referenced Idle PNG paths exist in this branch.
+- Added a live animated portrait canvas for each player in fighter select. Portraits read the existing AssetRegistry and use the approved Idle frames; Player 2 is mirrored to face Player 1.
+- Selection changes update the portraits. The previews refresh after manifest loading and while the page is open.
+- For fighters without registered approved art, the preview explicitly reports that approved art is unavailable rather than drawing an invented character.
+- Added Chromium assertions that Nadeen, Ghoniemy and Yasmin each resolve to an approved sprite in the selection preview.
+- Commits: `33ea968` (HTML), `8f528a6` (CSS), `e55e70e` (sprite preview integration), `c0119a3` (browser assertions).
+- Verification boundary: no Actions run was returned for the latest test commit at the time of this note. Do not mark browser verification complete until CI runs on `c0119a3` and passes.
+- Gameplay combat rules and hitboxes were not changed. This patch connects existing approved idle art to character select; it does not claim the complete roster or all combat animations are finished.
