@@ -127,3 +127,28 @@ test("AI cannot bypass attack recovery cooldown", () => {
   assert.ok(bot.cooldown > 0);
   assert.equal(ai.lastAction, "idle");
 });
+
+test("AI does not replace an attack that is already in progress", () => {
+  const match = createMatch();
+  const [human, bot] = match.fighters;
+  human.x = 500;
+  bot.x = 560;
+  bot.action = "Kick";
+  bot.actionTime = 0.1;
+  const ai = createAIController({ difficulty: "hard", seed: 4448 });
+  updateAI({ match, controller: ai, dt: 0.01, startAction, releaseBlock });
+  assert.equal(bot.action, "Kick");
+  assert.ok(bot.actionTime > 0.1);
+});
+
+test("AI facing tracks the player during its reaction delay", () => {
+  const match = createMatch();
+  const [human, bot] = match.fighters;
+  human.x = 700;
+  bot.x = 500;
+  const ai = createAIController({ difficulty: "normal", seed: 123 });
+  ai.timer = 0.2;
+  updateAI({ match, controller: ai, dt: 0.01, startAction, releaseBlock });
+  assert.equal(bot.facing, 1);
+  assert.equal(ai.seed, 123);
+});
