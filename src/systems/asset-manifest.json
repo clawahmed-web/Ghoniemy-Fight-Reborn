@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "policy": "Original user assets are canonical; preserve source sheets unchanged and never replace them without permission.",
+  "policy": "No production sprite sheets are currently registered. Preserve every newly approved user asset unchanged and register it only after approval.",
   "spriteFormat": {
     "image": "PNG",
     "layout": "row-major grid",
@@ -9,17 +9,7 @@
     "animationFields": ["src", "frameWidth", "frameHeight", "frameCount", "fps", "loop", "columns"]
   },
   "locations": {},
-  "characters": {
-    "ghoniemy": {
-      "animations": {
-        "idle": { "src": "../../assets/characters/ghoniemy/source-sheets/00-idle-source.png", "frameWidth": 362, "frameHeight": 724, "frameCount": 6, "fps": 7, "loop": true, "columns": 6 },
-        "walk": { "src": "../../assets/characters/ghoniemy/source-sheets/01-walk-source.png", "frameWidth": 362, "frameHeight": 724, "frameCount": 6, "fps": 10, "loop": true, "columns": 6 },
-        "jump": { "src": "../../assets/characters/ghoniemy/source-sheets/02-jump-source.png", "frameWidth": 362, "frameHeight": 724, "frameCount": 6, "fps": 10, "loop": false, "columns": 6 },
-        "crouch": { "src": "../../assets/characters/ghoniemy/source-sheets/03-crouch-source.png", "frameWidth": 362, "frameHeight": 724, "frameCount": 6, "fps": 8, "loop": false, "columns": 6 },
-        "block": { "src": "../../assets/characters/ghoniemy/source-sheets/04-block-source.png", "frameWidth": 362, "frameHeight": 724, "frameCount": 6, "fps": 8, "loop": true, "columns": 6 }
-      }
-    }
-  },
+  "characters": {},
   "effects": {},
   "audio": {}
 }
