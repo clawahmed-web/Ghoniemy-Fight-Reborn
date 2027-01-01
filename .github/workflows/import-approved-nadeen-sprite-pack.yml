@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "assets/incoming/Nadeen_FULL_APPROVED_ASSETS_v2.zip"
+      - ".github/workflows/import-approved-nadeen-sprite-pack.yml"
   workflow_dispatch:
     inputs:
       archive_path:
