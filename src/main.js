@@ -33,6 +33,28 @@ const touchControlsCleanup=bindTouchControls(input,$("touch-controls"));
 const comboTracker=createComboTracker();
 const comboHud={p1:$("p1-combo"),p2:$("p2-combo")};
 updateFighterSelectionPreview();
+function renderSelectionPortraits(){
+ const ids=[$("select-p1").value,$("select-p2").value];
+ ids.forEach((id,index)=>{
+  const target=$(`preview-p${index+1}-sprite`),c=target.getContext("2d"),w=target.width,h=target.height;
+  c.clearRect(0,0,w,h);
+  const sprite=assets.getSpriteSheet(id,"idle");
+  if(sprite){
+   const scale=Math.min((w-24)/sprite.definition.frameWidth,(h-12)/sprite.definition.frameHeight);
+   const dw=sprite.definition.frameWidth*scale,dh=sprite.definition.frameHeight*scale;
+   drawSpriteAnimation(c,sprite.image,sprite.definition,performance.now()/1000,(w-dw)/2,(h-dh)/2,dw,dh);
+   target.dataset.assetState="approved-sprite";
+   target.dataset.character=id;
+  }else{
+   c.fillStyle="#aeb9c9";c.textAlign="center";c.font="12px Rajdhani,sans-serif";
+   c.fillText("APPROVED ART NOT AVAILABLE",w/2,h/2);
+   target.dataset.assetState="art-pending";
+   target.dataset.character=id;
+  }
+ });
+}
+renderSelectionPortraits();
+
 
 const gallery=$("character-gallery"),galleryCanvas=$("gallery-canvas"),galleryCtx=galleryCanvas.getContext("2d");
 let galleryCharacter="ghoniemy",galleryAnimation="idle",galleryFrame=0,galleryVisible=false;
@@ -87,11 +109,11 @@ function openGallery(){
 function closeGallery(){galleryVisible=false;gallery.hidden=true;$("setup").hidden=false}
 $("open-gallery").addEventListener("click",openGallery);
 $("gallery-back").addEventListener("click",closeGallery);
-function galleryTick(){if(galleryVisible){galleryFrame+=1/60;renderGalleryFrame()}requestAnimationFrame(galleryTick)}
+function galleryTick(){renderSelectionPortraits();if(galleryVisible){galleryFrame+=1/60;renderGalleryFrame()}requestAnimationFrame(galleryTick)}
 requestAnimationFrame(galleryTick);
 
-$("select-p1").addEventListener("change",()=>updateFighterSelectionPreview());
-$("select-p2").addEventListener("change",()=>updateFighterSelectionPreview());
+$("select-p1").addEventListener("change",()=>{updateFighterSelectionPreview();renderSelectionPortraits()});
+$("select-p2").addEventListener("change",()=>{updateFighterSelectionPreview();renderSelectionPortraits()});
 const hud={round:$("round-label"),status:$("match-status"),p1:$("p1-health"),p2:$("p2-health"),w1:$("p1-wins"),w2:$("p2-wins"),continueButton:$("continue-match"),name1:$("p1-name"),name2:$("p2-name")};
 function selected(id){return getTemporaryFighter(id)}
 function makeMatch(){
@@ -150,5 +172,5 @@ const loop=new GameLoop({
 });
 window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,controls,get updateCount(){return updateCount},get match(){return match},roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch,updateRoundPresentation}),createAIController,updateAI});
 loop.start();
-void loadSpriteManifest("./src/systems/asset-manifest.json",assets).then(report=>{window.GhoniemySpriteLoadReport=report}).catch(error=>{window.GhoniemySpriteLoadReport={loaded:[],failed:[{id:"manifest",reason:error.message}],skipped:[]}});
+void loadSpriteManifest("./src/systems/asset-manifest.json",assets).then(report=>{window.GhoniemySpriteLoadReport=report;renderSelectionPortraits()}).catch(error=>{window.GhoniemySpriteLoadReport={loaded:[],failed:[{id:"manifest",reason:error.message}],skipped:[]};renderSelectionPortraits()});
 window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect();touchControlsCleanup()},{once:true});
