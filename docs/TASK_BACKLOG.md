@@ -303,3 +303,10 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Keep the increment test-only; do not alter image bytes, art approval, gameplay, combat balance, or arena rendering.
 - [ ] Verify syntax and full Node/browser CI on commit `8680405617d28a391c82a9ff8f98fcf7667cbacf` before marking this task complete.
 - Next: inspect any unsupported registered PNG encoding and extend the decoder only with targeted fixtures; do not silently skip transparency checks.
+
+
+## 2027-01-02 PNG native dimensions versus logical frame box
+- [x] Inspect the first decoder CI failure rather than weakening the actual alpha-pixel check.
+- [x] Establish that Nadeen PNG native dimensions (342×512) differ from the manifest logical frame box (512×768) but preserve the same aspect ratio.
+- [x] Correct the test to validate consistent native PNG dimensions within each clip and match the manifest frame aspect ratio, instead of requiring false native-size equality.
+- [ ] Verify corrected test commit `69b7f845f1568642c1a124bbe30a48a6c66dedc7` in full GitHub Actions CI.
