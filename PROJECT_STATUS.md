@@ -164,3 +164,10 @@
 - Browser QA then failed only at the replay reset assertion: the DOM correctly displayed `Fight in progress`, while the test expected uppercase `FIGHT IN PROGRESS` with case-sensitive matching.
 - Updated the replay status assertion to use a case-insensitive regular expression. This is a test-only correction; gameplay behavior, combat rules, assets and artwork are unchanged.
 - A new Actions run on the updated HEAD is required before claiming the complete browser flow passes.
+
+
+## 2027-01-01 mobile touch browser coverage
+- Restored the global `[hidden]` display rule so setup controls honor their HTML hidden state; the current-main Chromium CPU test had exposed this regression.
+- Added a real-browser mobile-viewport smoke test that checks touch-control visibility, pointer press/release accessibility state, and actual fighter movement through the existing touch input bridge.
+- This browser test is pending GitHub Actions verification on the new main HEAD; do not mark mobile QA complete until the workflow passes.
+- Existing user-approved asset and animation branches remain isolated; no pull request was merged.
