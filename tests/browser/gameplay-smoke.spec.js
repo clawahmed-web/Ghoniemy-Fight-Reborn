@@ -12,9 +12,9 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   await expect(page).toHaveTitle("Ghoniemy Fight Reborn");
   await expect(page.locator("#setup")).toBeVisible();
   await expect(page.locator("#fighter-preview")).toBeVisible();
-  await page.locator("#select-p1").selectOption("volt");
+  await page.locator("#select-p1").selectOption("nadeen");
   await page.locator("#select-p2").selectOption("ember");
-  await expect(page.locator("#preview-p1-name")).toHaveText("VOLT");
+  await expect(page.locator("#preview-p1-name")).toHaveText("NADEEN");
   await expect(page.locator("#preview-p2-name")).toHaveText("EMBER");
 
   await page.locator("#start-match").click();
@@ -27,8 +27,12 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   await page.waitForFunction(() => Array.isArray(window.GhoniemySpriteLoadReport?.loaded));
   const spriteReport = await page.evaluate(() => window.GhoniemySpriteLoadReport);
   expect(spriteReport.failed).toEqual([]);
-  expect(spriteReport.loaded).toHaveLength(10);
-  expect(spriteReport.loaded.every(item => item.id === "ghoniemy" && item.frames === 6)).toBe(true);
+  expect(spriteReport.loaded).toHaveLength(17);
+  expect(spriteReport.loaded.every(item => item.frames === 6)).toBe(true);
+  expect(spriteReport.loaded.filter(item => item.id === "ghoniemy")).toHaveLength(10);
+  expect(spriteReport.loaded.filter(item => item.id === "nadeen")).toHaveLength(7);
+  expect(spriteReport.loaded.filter(item => item.id === "nadeen").flatMap(item => item.clips))
+    .toEqual(expect.arrayContaining(["idle", "walk", "run", "khodBox", "kick", "victory", "ability"]));
 
   await page.locator("#back-setup").click();
   await page.locator("#open-gallery").click();
