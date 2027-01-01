@@ -57,3 +57,15 @@ test("cleanup removes listeners and releases active input", () => {
 test("requires an input manager and a queryable root", () => {
   assert.throws(() => bindTouchControls({}, {}), /required/);
 });
+
+test("a different pointer cannot release another pointer's held action", () => {
+  const { button, pressed, input, root } = setup();
+  bindTouchControls(input, root);
+  button.fire("pointerdown", 7);
+  button.fire("pointerup", 8);
+  assert.equal(pressed.has("f"), true);
+  assert.equal(button.attributes["aria-pressed"], "true");
+  button.fire("pointerup", 7);
+  assert.equal(pressed.has("f"), false);
+  assert.equal(button.attributes["aria-pressed"], "false");
+});
