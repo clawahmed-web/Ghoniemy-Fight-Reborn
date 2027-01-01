@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,4 +37,15 @@ test("registered animation sequences contain safe, present transparent PNG frame
     }
     assert.equal(typeof clip.loop, "boolean");
   }
+});
+
+
+test("approved Ghoniemy pack ships six separate idle PNG frames and no idle GIF", () => {
+  const idle = manifest.characters?.ghoniemy?.animations?.idle;
+  assert.ok(idle, "Ghoniemy idle animation must be registered");
+  assert.equal(idle.frameCount, 6);
+  assert.equal(idle.frames.length, 6);
+  assert.ok(idle.frames.every(path => path.endsWith(".png")));
+  const idleCardDirectory = resolve(root, "assets/characters/ghoniemy/approved/Ghoniemy/Idle_Card_008");
+  assert.equal(existsSync(resolve(idleCardDirectory, "ghoniemy_idle_breathing_preview.gif")), false);
 });
