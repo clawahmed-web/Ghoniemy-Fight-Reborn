@@ -32,7 +32,6 @@ This file is the handoff point for future continuation. Work from the existing H
 ## P2 — Character and combat integration
 - [ ] Confirm all existing roster definitions and map approved assets to the correct character IDs.
 - [ ] Ensure health, damage, blocking, hit-stun, knockback, and hit feedback are synchronized with animation state.
-- [x] Ensure round-end victory/defeat states stop normal control and advance their terminal animation clocks; approved terminal artwork remains pending.
 - [ ] Verify player-vs-AI and local two-player modes end-to-end.
 - [ ] Verify keyboard and touch control parity.
 
@@ -68,7 +67,6 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add a regression test for timestamp rollback and state preservation.
 - [ ] Verify the pushed commit with the full GitHub Actions test workflow.
 
-
 ## 2027-01-01 combo maintenance clock validation
 - [x] Reject combo-maintenance updates whose timestamp predates any active entry's last hit; the rejected update leaves entries untouched.
 - [x] Add regression coverage for rollback rejection and subsequent valid maintenance at the original timestamp.
@@ -78,8 +76,7 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Added a regression test proving timestamp rollback is validated across all active combo entries before any expired entry is removed.
 - [ ] Verify the regression with the full GitHub Actions test workflow.
 
-
 ## 2027-01-01 sprite manifest integrity preflight
-- [x] Add a dependency-free Node test that parses the production sprite manifest, validates each registered relative source path remains inside the repository, confirms each PNG exists and has a valid PNG signature, and checks frame-grid dimensions against the decoded PNG header dimensions.
+- [x] Add a dependency-free Node test that parses the production sprite manifest, validates each registered relative source path remains inside the repository, confirms each PNG exists and has a valid PNG signature, checks alpha-capable PNG color encoding, and checks frame-grid dimensions against the decoded PNG header dimensions.
 - [ ] Verify the new manifest integrity test and complete suite with GitHub Actions.
 - [ ] Continue with real-browser smoke testing; this Node preflight is not a substitute for browser QA.

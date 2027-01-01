@@ -14,7 +14,7 @@ test("sprite manifest uses the supported schema and format", () => {
   assert.equal(manifest.spriteFormat.layout, "row-major grid");
 });
 
-test("every registered animation points to a safe, present PNG with enough frames", () => {
+test("every registered animation points to a safe, present RGBA PNG with enough frames", () => {
   const animations = Object.entries(manifest.characters ?? {})
     .flatMap(([characterId, character]) =>
       Object.entries(character.animations ?? {}).map(([clipId, clip]) => ({
@@ -45,6 +45,10 @@ test("every registered animation points to a safe, present PNG with enough frame
 
     const imageWidth = image.readUInt32BE(16);
     const imageHeight = image.readUInt32BE(20);
+    const pngColorType = image[25];
+    assert.ok([4, 6].includes(pngColorType),
+      `${characterId}/${clipId} must use a PNG color type with an alpha channel`);
+
     const requiredRows = Math.ceil(clip.frameCount / clip.columns);
     assert.ok(imageWidth >= clip.frameWidth * clip.columns,
       `${characterId}/${clipId} frame columns exceed the PNG width`);
