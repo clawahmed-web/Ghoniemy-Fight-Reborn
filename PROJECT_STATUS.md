@@ -276,3 +276,11 @@
 - AI regression coverage for recovery cooldown, in-progress attack continuity, and facing during reaction delay was already verified in Tests run #463; run #465 verifies the later manifest-contract test HEAD.
 - No PR was merged and `main` was not modified by this branch handoff.
 - Remaining work: audit asset transparency beyond alpha-capable PNG encoding, complete the approved art inventory only with user-approved source sheets, and continue end-to-end gameplay review without changing unresolved character behavior.
+
+
+## 2027-01-02 PNG pixel transparency validation
+- Added actual PNG pixel-data validation to `tests/asset-manifest-integrity.test.js`: concatenate IDAT chunks, inflate image data, reverse PNG row filters 0–4, and inspect alpha samples.
+- Registered frames must contain both fully transparent pixels (alpha = 0) and visible pixels (alpha > 0); manifest width/height must match the decoded IHDR dimensions.
+- The validator explicitly supports non-interlaced grayscale+alpha or RGBA PNGs at 8-bit and 16-bit depth. Unsupported encodings fail with a clear assertion rather than being incorrectly reported as validated.
+- This is a test-only change. No image bytes, approvals, gameplay code, combat rules, move choreography, or arena rendering were changed.
+- Commit: `8680405617d28a391c82a9ff8f98fcf7667cbacf`. GitHub Actions verification is pending; do not treat this pixel-level check as passed until the workflow succeeds on this exact commit.
