@@ -170,3 +170,8 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - [x] Reject combo-maintenance updates whose timestamp predates any active entry's last hit; the rejected update leaves entries untouched.
 - [x] Add regression coverage for rollback rejection and subsequent valid maintenance at the original timestamp.
 - [ ] Verify the pushed change with the full GitHub Actions test workflow.
+
+## Combo maintenance atomicity regression (2027-01-01)
+- Added a multi-attacker regression test proving that a rejected backwards maintenance timestamp cannot partially expire earlier map entries before a later entry triggers the validation error.
+- The existing implementation validates all timestamps before mutating the map; this change adds explicit regression coverage without changing runtime behavior.
+- GitHub Actions verification is pending for this commit.
