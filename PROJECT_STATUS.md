@@ -171,3 +171,10 @@
 - Added a real-browser mobile-viewport smoke test that checks touch-control visibility, pointer press/release accessibility state, and actual fighter movement through the existing touch input bridge.
 - This browser test is pending GitHub Actions verification on the new main HEAD; do not mark mobile QA complete until the workflow passes.
 - Existing user-approved asset and animation branches remain isolated; no pull request was merged.
+
+
+## 2027-01-01 local two-player browser coverage
+- Added a Chromium smoke test that starts Local Two-Player mode, confirms CPU control is disabled, moves Player 1 with D and Player 2 with ArrowLeft independently, and verifies both keys release cleanly.
+- The test also captures page and console errors. It is a browser regression check for keyboard input separation; it does not claim complete attack/block parity or mobile two-player usability.
+- Existing Tests run #385 passed on main HEAD `e546dae790568f0a2f4cc767d2dd6ea19d0b45be`, including Node tests and the current browser suite before this addition.
+- The new test is pending its own GitHub Actions result.
