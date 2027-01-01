@@ -248,3 +248,13 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Confirm AI integration unit tests for Block, Special Attacks, and Block release are included in the passing Node suite.
 - [ ] Next: add deterministic browser-level assertions for AI combat decisions (not just approach movement), while keeping difficulty tuning and combat balance unchanged.
 - Branch remains `design/aaa-fighting-ui`; no PR merge and no changes to `main`.
+
+
+## 2027-01-02 deterministic AI browser verification
+- [x] Add a real Chromium scenario for the AI entering Block against a close-range attacking player.
+- [x] Add a real Chromium scenario for deterministic Special Attacks initiation at close range.
+- [x] Add a real Chromium scenario confirming the AI releases Block after an idle decision.
+- [x] Verify syntax, the complete Node suite, Chromium installation, and browser smoke tests in GitHub Actions Tests run #452 on exact commit `297605dba533c838cadf898524e70025dcc5f463`.
+- [x] Keep the tests observational: no difficulty tuning, combat balance, damage, hitboxes, move choreography, approved artwork, or arena rendering changed.
+- [ ] Continue with AI decision coverage for retreat/spacing and attack recovery, without changing behavior unless a separately approved bug is demonstrated.
+- Branch remains `design/aaa-fighting-ui`; no merge to `main`.
