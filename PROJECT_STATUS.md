@@ -2,7 +2,7 @@
 
 ## Repository
 - `clawahmed-web/Ghoniemy-Fight-Reborn`
-- Branch: `main`
+- Branch: `design/aaa-fighting-ui`
 
 ## Implemented
 - Responsive browser shell and Canvas arena
@@ -267,3 +267,12 @@
 - The same passing workflow also verifies the previously added attack recovery cooldown regression.
 - This increment is test-only; AI difficulty tuning, combat balance, damage, hitboxes, move choreography, approved artwork, and arena rendering were not changed.
 - Branch remains `design/aaa-fighting-ui`; no PR was merged and `main` was not modified.
+
+
+## 2027-01-02 current branch verification handoff
+- Rechecked the latest branch commits; current verified code/test HEAD is `7d9dbb70b341d41f3d54df92eaeb51ee659b8678`.
+- GitHub Actions Tests run #465 completed successfully on that exact commit. The workflow passed `node --check src/main.js`, `npm test`, Chromium installation, and real-browser gameplay smoke tests.
+- The latest test increment locks the complete sprite and stage manifest contract; no gameplay behavior, combat balance, approved art, or arena rendering was changed in this verification step.
+- AI regression coverage for recovery cooldown, in-progress attack continuity, and facing during reaction delay was already verified in Tests run #463; run #465 verifies the later manifest-contract test HEAD.
+- No PR was merged and `main` was not modified by this branch handoff.
+- Remaining work: audit asset transparency beyond alpha-capable PNG encoding, complete the approved art inventory only with user-approved source sheets, and continue end-to-end gameplay review without changing unresolved character behavior.
