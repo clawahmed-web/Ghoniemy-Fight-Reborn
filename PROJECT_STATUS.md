@@ -199,3 +199,11 @@
 - Fixed animation gallery playback to advance using the requestAnimationFrame timestamp delta rather than assuming exactly 60 callbacks per second. Playback is now independent of 60/120/144 Hz refresh rates, with a delta cap to avoid a large jump after a paused/background tab.
 - This is a playback-timing correction only; it does not change sprite assets, animation frame order, fps metadata, combat timing, hitboxes or move choreography.
 - CI for the gallery playback refinement is pending and must be checked against its exact commit before marking it verified.
+
+
+## 2027-01-02 independent keyboard and touch input ownership
+- [x] Track each held key by input source so releasing a touch button cannot clear the same key while it remains held on the keyboard, and vice versa.
+- [x] Clear only keyboard-owned holds on window blur; preserve active touch ownership until its pointer is released/cancelled or controls are cleaned up.
+- [x] Add regression tests for mixed-source release order, blur behaviour, and full input clearing.
+- [ ] Verify the full Node and Chromium workflow on the resulting branch HEAD; no successful run is claimed yet.
+- No combat values, hitboxes, fighter artwork, move choreography, or arena rendering were changed.
