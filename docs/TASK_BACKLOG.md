@@ -205,3 +205,10 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Update the browser helper to accept the expected terminal status and assert round-over after round one, match-complete after round two.
 - [ ] Verify the corrected browser smoke test on HEAD `33f3e0f5b676709b0e20b8987bfd57305be146dd` or a later descendant; no successful run has been confirmed yet.
 - [ ] Only close Patch 304 after Chromium confirms movement, both round results, replay, and no page/console errors.
+
+
+## 2027-01-01 Chromium replay status assertion follow-up
+- [x] Inspect Tests run #358: Node syntax and full unit suite passed; Chromium installed and verified movement; replay assertion failed only because expected uppercase text did not match the DOM's title-case `Fight in progress`.
+- [x] Make the replay status assertion case-insensitive; no gameplay code or assets changed.
+- [ ] Verify the full Chromium sequence (fighter selection, match start, movement, Punch/hit, both round transitions, replay and zero page/console errors) on the new main HEAD.
+- [ ] Do not mark Browser QA complete until the new workflow is green.
