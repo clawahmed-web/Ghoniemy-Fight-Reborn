@@ -9,11 +9,17 @@ export function bindTouchControls(input, root) {
   for (const button of buttons) {
     const key = button.dataset.gameKey;
     if (!key) continue;
+    const pointers = new Set();
     const down = event => {
       event.preventDefault?.();
-      if (event.pointerId !== undefined) {
-        try { button.setPointerCapture?.(event.pointerId); } catch {}
-        active.set(button, event.pointerId);
+      const pointerId = event.pointerId;
+      if (pointerId !== undefined) {
+        if (pointers.has(pointerId)) return;
+        pointers.add(pointerId);
+        try { button.setPointerCapture?.(pointerId); } catch {}
+        active.set(button, pointers);
+      } else if (pointers.size > 0) {
+        return;
       }
       input.press(key, "touch");
       button.classList?.add("is-pressed");
@@ -21,7 +27,14 @@ export function bindTouchControls(input, root) {
     };
     const up = event => {
       event.preventDefault?.();
-      if (active.has(button) && event.pointerId !== undefined && active.get(button) !== event.pointerId) return;
+      const pointerId = event.pointerId;
+      if (pointerId !== undefined) {
+        if (!pointers.has(pointerId)) return;
+        pointers.delete(pointerId);
+        if (pointers.size > 0) return;
+      } else if (pointers.size > 0) {
+        return;
+      }
       active.delete(button);
       input.release(key, "touch");
       button.classList?.remove("is-pressed");
@@ -36,6 +49,8 @@ export function bindTouchControls(input, root) {
       button.removeEventListener("pointerup", up);
       button.removeEventListener("pointercancel", up);
       button.removeEventListener("lostpointercapture", up);
+      pointers.clear();
+      active.delete(button);
       input.release(key, "touch");
     });
   }
