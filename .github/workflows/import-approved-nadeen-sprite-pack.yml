@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       archive_path:
-        description: "Path to the approved Nadeen ZIP committed to this branch"
+        description: "Path to the fully approved Nadeen ZIP committed to this branch"
         required: true
         default: "assets/incoming/nadeen-approved-pack.zip"
 
@@ -28,7 +28,7 @@ jobs:
           ref: ${{ github.ref_name }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Validate and extract approved Nadeen assets
+      - name: Validate and extract all approved Nadeen assets
         env:
           ARCHIVE_PATH: ${{ github.event.inputs.archive_path || 'assets/incoming/nadeen-approved-pack.zip' }}
         run: |
@@ -48,7 +48,11 @@ jobs:
               "Nadeen/Walk_Card_002/",
               "Nadeen/Run_Card_003/",
               "Nadeen/Khod_Box_Card_004/",
+              "Nadeen/Kick_Card_005_Silhouette/",
+              "Nadeen/Victory_Card_006/",
+              "Nadeen/Special_Ability_Card_007/",
           )
+          allowed_files = {"Nadeen/APPROVED_INDEX.json"}
           allowed_suffixes = {".png", ".json", ".md"}
           destination.mkdir(parents=True, exist_ok=True)
 
@@ -62,8 +66,8 @@ jobs:
                   normalized = rel.as_posix()
                   if rel.is_absolute() or ".." in rel.parts or not rel.parts:
                       raise SystemExit(f"Unsafe archive path: {normalized}")
-                  if not normalized.startswith(allowed_prefixes):
-                      raise SystemExit(f"Unapproved Nadeen asset excluded: {normalized}")
+                  if not (normalized.startswith(allowed_prefixes) or normalized in allowed_files):
+                      raise SystemExit(f"Unrecognized Nadeen asset path: {normalized}")
                   if rel.suffix.lower() not in allowed_suffixes:
                       raise SystemExit(f"Unsupported file type: {normalized}")
                   if normalized in seen:
@@ -102,5 +106,5 @@ jobs:
             echo "No new approved Nadeen assets to import."
             exit 0
           fi
-          git commit -m "Import approved Nadeen sprite assets"
+          git commit -m "Import fully approved Nadeen sprite assets"
           git push origin "HEAD:refs/heads/${{ github.ref_name }}"
