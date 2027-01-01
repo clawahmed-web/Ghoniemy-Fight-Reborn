@@ -14,7 +14,7 @@
   ],
   "approved_card_count": 10,
   "status": "APPROVED",
-  "note": "Victory Card 009 contains six separate transparent PNG frames; no GIF.",
+  "note": "All approved animation cards use six separate transparent PNG frames; no GIF animation files are shipped.",
   "technical_review": "V8: normalized card canvases, removed disconnected fragments, replaced Victory with clean six-frame source, fixed Jump F01 extra pose. In-engine integration still pending.",
   "special_ability_010": {
     "frames": 6,
