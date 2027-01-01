@@ -263,3 +263,10 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Verify the new mobile touch combat test and full Node/Chromium workflow on commit `748a172320936f0247d79cf4121081e8b0d20c99`.
 - [ ] Add two-player touch layout/control ownership coverage after confirming the current single-player touch action set.
 - No gameplay code, damage values, move names, character art, arena backgrounds, or line-dummy rendering changed.
+
+## 2027-01-02 Patch 313 — touch pointer ownership regression
+- [x] Add a regression test ensuring a mismatched pointer ID cannot release an active touch action.
+- [x] Assert the owning pointer still releases the action and clears the pressed accessibility state.
+- [ ] Verify Node tests, syntax check, Chromium installation and the complete browser suite on code commit `54a3b8ce2c30fe60b67f48f6f842571b4795222d`.
+- [ ] Extend touch ownership coverage to simultaneous controls and the local two-player touch layout after the existing mobile single-player action suite is green.
+- No gameplay code, combat values, move names, character definitions, artwork or stage assets changed.
