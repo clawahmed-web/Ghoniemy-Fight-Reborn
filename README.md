@@ -1,62 +1,150 @@
 # Ghoniemy Fight Reborn
 
-A lightweight browser-based 2D fighting game. The current build includes three temporary, selectable full-body vector fighter designs so the combat loop can be exercised before the user's canonical character artwork arrives.
+A lightweight browser-based 2D fighting game built with HTML, CSS, JavaScript and Canvas. The current playable build uses temporary vector-rendered fighters for exercising the combat loop. The canonical nine-character roster and move identities are documented below and in `GAMEPLAY_SPEC.md`; final character art and complete animation integration remain in progress.
 
 ## Run
+
 Use Node.js 20+ for tests and serve the repository root with a local static server:
 
 ```sh
 python -m http.server 8080
 ```
+
 Open http://localhost:8080.
 
 ## Test
+
 ```sh
 npm test
 ```
 
-## Temporary playable roster
-- EMBER — balanced striker
-- VOLT — faster movement, lower health
-- ONYX — slower movement, higher health
+## Canonical roster — nine fighters
 
-These are temporary vector-rendered placeholders and are intended to be replaced when the original character references and assets are supplied.
+The following names, move identities, descriptions and special conditions are the approved design baseline. Damage values and numeric tuning may be adjusted during balancing, but do not rename, replace or silently reinterpret the moves or their conditions. Full details and unresolved values remain in [GAMEPLAY_SPEC.md](GAMEPLAY_SPEC.md).
 
-## Modes
-- Local two-player keyboard match
-- Player versus CPU with Easy, Normal and Hard difficulty
-- First to two round wins
-- Health bars, round score, match winner and restart flow
-- Brief hit/block impact feedback with no external assets or dependencies
-- Validated, depth-sorted parallax stage image layers with full-width tile coverage and removable layers
-- Camera follow smoothing, ordered world bounds, small-world clamping, and input validation
-- Fighter-centered camera tracking across an extended 1,600-unit arena, with screen-space stage rendering and depth-scaled parallax
-- Consecutive-hit combo tracking with a live count and accumulated damage callout
+| Fighter | HP | Armor | Punch | Kick | Special |
+|---|---:|---:|---|---|---|
+| Ghoniemy | 120 | 0.85 | Tissue Box — throws a tissue box (11) | Earthquake (16) | Plastic toy pistol — 3 shots × 8 (24 total) |
+| Mahmoud | 90 | 1.00 | Haaaa (8) | Heeeee (11) | Hoooo (13) |
+| Ali | 112 | 1.00 | 10 | 14 | Hairbrush (31); clay-pot bonus labelled "قدرة" (12) every 6s |
+| Yahya | 98 | 1.00 | Nadine assist (8) | Yasmin assist (12) | Ali assist (26); after 8 hits without being hit, summon Nadine, Yasmin and Ali in sequence for 8 + 8 + 9 = 25 |
+| Menna | 100 | 1.00 | Hair-lock slap (8) | 13 | Hair tornado — 3 locks × 11 (33); red-car bonus (15) every 7s |
+| Nadine | 104 | 1.00 | Khod Box (9) | Finishing kick (13) | Kamehameha — 7 per 0.12s tick while active; biscuit rain slows opponent by 40% for 4s, no damage, every 6s |
+| Yasmin | 80 | 1.15 | 7 | Shoe throw (10) | Lightning — 15 + 7 (22); red-crate bonus (5) every 10s |
+| Evil Yasmin | 102 | 1.00 | Evil laugh (8) | Disable kick (13), disables opponent buttons for 0.7s | Devil laugh — 14 crows × 6 (84 total if all connect) |
+| Dead Mahmoud | 90 | 1.00 | Bite (8) | Flying leg (11) | Deceased Case — 7 zombies × 5 (35 total) |
 
-## Controls
-- Player 1: A/D move, S Block, F Punch, G Kick, H Special Attacks
-- Player 2: Left/Right arrows move, Down Arrow Block, J Punch, K Kick, L Special Attacks
-- Enter: continue after a round or restart after match completion
+### Character-specific conditions
 
-## Confirmed combat actions
-Punch, Kick, Block and Special Attacks.
+- **Ghoniemy:** no falling bonus item. When health falls below 25 while still alive, he wins the current round automatically. A lethal hit is resolved first, so death takes priority.
+- **Mahmoud:** capybara bonus rolls through the full body, dealing 10 damage normally and 15 against Nadine or Yasmin, every 7 seconds.
+- **Ali:** clay pot labelled "قدرة" deals 12 damage every 6 seconds.
+- **Yahya:** never attacks with his own hands. At 8 consecutive hits without receiving a hit, summon Nadine, Yasmin and Ali in sequence for 8 + 8 + 9 = 25 total damage. Reset the streak when Yahya is hit.
+- **Menna:** a large red car enters from behind the opponent and deals 15 damage every 7 seconds.
+- **Nadine:** Kamehameha ticks for 7 damage every 0.12 seconds while active. Total damage depends on active duration and number of ticks. Biscuit rain applies a 40% movement slow for 4 seconds and deals no damage, every 6 seconds.
+- **Yasmin:** shoe throw is the kick. Lightning deals 15 then 7 and briefly leaves the opponent charged. A red crate drops from above and explodes for 5 damage every 10 seconds.
+- **Evil Yasmin:** disable kick locks opponent buttons for 0.7 seconds. Devil laugh sends 14 crows, each dealing 6 damage (84 total if all connect).
+- **Dead Mahmoud:** in solo-vs-CPU only, dies 5 seconds after round one begins and loses that round. During round one, every hit from him removes one-third of the opponent's current health. During round two, his first hit starts a bleed that removes 25 health over 5 seconds. These special rules override ordinary damage for the specified round events.
 
-## Pending final game work
-- Replace temporary fighter designs with the user's original character artwork and animation sheets
-- Sprite-sheet playback infrastructure and manifest-driven loading are implemented; production sprite files and clip metadata remain pending
-- Complete character-select polish and stage-specific artwork
-- Browser/device playtesting and balance tuning
-- Audio integration and final touch-control usability review
+## Current temporary playable roster
 
+- EMBER — balanced striker.
+- VOLT — faster movement, lower health.
+- ONYX — slower movement, higher health.
+
+These three vector-rendered designs are temporary test placeholders. They are not replacements for the canonical nine fighters above.
+
+## Current modes and controls
+
+- Local two-player keyboard match.
+- Player versus CPU with Easy, Normal and Hard difficulty.
+- Standard match: first to two round wins.
+- Health bars, round score, match winner and restart flow.
+- Player 1: A/D move, W Jump, X Crouch, S Block, F Punch, G Kick, H Special.
+- Player 2: Left/Right arrows move, Up Arrow Jump, M Crouch, Down Arrow Block, J Punch, K Kick, L Special.
+- Enter: continue after a round or restart after match completion.
+
+The approved specification also defines tournament, training and online room-code modes. Their implementation status must be verified independently; documenting a mode here does not mean it is already playable.
+
+## Core systems currently present
+
+- Responsive browser shell and Canvas arena.
+- Game loop, scene manager, input routing and viewport scaling.
+- Player movement, jump, crouch, block, punch, kick and special-action handling.
+- CPU opponent controller with Easy, Normal and Hard settings.
+- Match and round controller, health HUD and restart flow.
+- Combat resolution, hit detection, knockback and hit-stun.
+- Combo tracking, chain multiplier, counter-hit and armor-rule modules.
+- Fighter renderer and animation-state routing.
+- Sprite-sheet loader and manifest-driven animation infrastructure.
+- Camera follow, arena bounds and parallax stage-layer support.
+- Impact feedback.
+- Automated tests under `tests/` and GitHub Actions workflow under `.github/workflows/`.
+
+The existence of a module or unit test is not proof of complete browser gameplay or visual integration. Verify each feature end-to-end before marking it complete.
+
+## Full game development target
+
+The following are approved development goals to be evaluated and implemented incrementally. They are not all complete in the current build.
+
+### Gameplay and combat
+- Character-specific attack timing, hitboxes and hurtboxes.
+- Expanded combo chains and readable combo feedback.
+- More responsive blocking, dodging and counterplay.
+- Character-specific hit reactions, knockback, knockdown and recovery.
+- Balanced special-attack timing, cooldowns and ability-meter rules.
+- Finishing-blow slow motion and camera zoom.
+- Training mode with practice controls and combat feedback.
+
+### AI
+- Improved offensive and defensive decision-making.
+- Difficulty-specific reaction time, aggression and defense.
+- Adaptive behavior that responds to repeated player tactics.
+- Better spacing, attack selection and recovery punishment.
+
+### Visuals and animation
+- Complete canonical character art and animation sheets.
+- Consistent scale, anchor, baseline, palette, outline and lighting.
+- Smooth state transitions and character-specific animation timing.
+- Impact flashes, particles, screen shake and special-attack effects.
+- Polished character-select, versus, arena, round-result and match-result screens.
+- Stage-specific artwork and layered environmental animation.
+
+### Audio
+- Character voice and action sounds.
+- Punch, kick, block, hit and special-attack sound effects.
+- Arena music and round/match result cues.
+- Independent music, effects and voice volume settings.
+
+### Game modes and progression
+- Training mode.
+- Arcade mode.
+- Survival mode.
+- Versus mode.
+- Boss fights.
+- Tournament mode.
+- Online room-code multiplayer.
+- Save settings and progression where appropriate.
+
+### Technical quality
+- Desktop and mobile responsive layout.
+- Keyboard/touch input parity and usability.
+- Asset validation for dimensions, alpha transparency, frame count and manifest paths.
+- Automated combat, animation and match regression tests.
+- Browser smoke tests and visual QA.
+- Performance and memory optimization.
+- Reproducible build and CI verification.
 
 ## Sprite asset integration
-The game reads `src/systems/asset-manifest.json` at startup. Character entries can point to local PNG sprite sheets and define per-state clips; successful sheets are registered automatically. A missing or invalid sheet is isolated and the existing procedural fighter renderer remains available. The latest load report is exposed as `window.GhoniemySpriteLoadReport` for diagnostics.
 
-No production sprite sheets are included yet. Add the user's approved artwork under the local assets directory and define its real frame dimensions and clip metadata in the manifest before enabling it.
+The game reads `src/systems/asset-manifest.json` at startup. Character entries can point to local PNG sprite sheets and define per-state clips. Missing or invalid sheets are isolated and the procedural fighter renderer remains available as a fallback. The latest load report is exposed as `window.GhoniemySpriteLoadReport`.
 
-## Camera framing update
-The live camera uses an 18% horizontal dead zone on each side of the viewport: small fighter movements no longer pull the camera continuously, while crossing an inner edge smoothly advances the camera target. The framing remains clamped to the 1,600-unit arena.
+Five original Ghoniemy source sheets are archived unchanged under `assets/characters/ghoniemy/source-sheets/`: idle, walk, jump, crouch and block. These are source references, not a complete production animation set. Punch, kick, special attack, hit reaction, victory and defeat artwork still need to be produced from user-provided references, reviewed and approved.
 
+## Camera
 
-## Approved combat specification
-See [GAMEPLAY_SPEC.md](GAMEPLAY_SPEC.md) for the approved nine-character roster, health, armor, move damage, special abilities, recurring bonuses, match rules, and explicitly unresolved tuning values. `src/systems/combat-rules.js` provides tested multiplicative chain, combo, counter-hit, and incoming armor calculations.
+The live camera uses an 18% horizontal dead zone on each side of the viewport and is clamped to the 1,600-unit arena. Stage rendering supports depth-sorted parallax layers.
+
+## Official gameplay specification
+
+See [GAMEPLAY_SPEC.md](GAMEPLAY_SPEC.md) for the full combat rules, nine-character roster, special conditions, match modes and unresolved tuning values. Preserve each character's move names, identity, descriptions and special conditions when balancing numeric damage values. Do not invent values for unresolved specification items.
