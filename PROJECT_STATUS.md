@@ -156,3 +156,11 @@
 - Tests run #354 passed `node --check src/main.js` and `npm test`, and Chromium confirmed movement from x=360 to x=440.75 with 28 fixed updates. The browser test failed because its second round-win assertion still expected the intermediate `Round over` state even though the second win correctly transitions to `WINS THE MATCH`.
 - Updated the browser smoke test to assert the first round-over state and the second match-complete state separately. This test-only correction is committed as `33f3e0f5b676709b0e20b8987bfd57305be146dd`; no successful browser rerun for this SHA has been observed yet.
 - Do not mark Patch 304 or browser gameplay QA complete until the updated Chromium run passes the complete round/replay sequence.
+
+
+## 2027-01-01 Chromium replay status assertion follow-up
+- Re-audited main HEAD, branches, recent commits, open PRs, latest Actions run, README, GAMEPLAY_SPEC, DEVELOPMENT_ROADMAP and TASK_BACKLOG before this change.
+- Tests run #358 on prior HEAD `00ce36beafed7e64a6cbc5b828aaa51838e6c0ee` passed `node --check src/main.js` and `npm test`, installed Chromium, and verified Player 1 movement (x=360 to x=431.25; 28 updates).
+- Browser QA then failed only at the replay reset assertion: the DOM correctly displayed `Fight in progress`, while the test expected uppercase `FIGHT IN PROGRESS` with case-sensitive matching.
+- Updated the replay status assertion to use a case-insensitive regular expression. This is a test-only correction; gameplay behavior, combat rules, assets and artwork are unchanged.
+- A new Actions run on the updated HEAD is required before claiming the complete browser flow passes.
