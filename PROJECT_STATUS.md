@@ -83,3 +83,10 @@
 - Updated initial HTML preview text so the first render matches the selected default fighters, then updated regression expectations for Ghoniemy and the temporary fighters.
 - No combat values, character identities, move definitions, assets, or artwork changed.
 - GitHub Actions Tests run #292 initially failed because it ran after the source change but before the regression expectations were updated; both failures were stale expected strings, not runtime/syntax errors. Tests run #293 passed after the updated assertions on commit `d95b6978b2ac6cf50b8d4e556e3be6787302338f`; run #294 also passed after the HTML initial-state update on `a36581525bcb84fbdf8fb62c3dae9a55cca6b177`. Run #295 passed after this status entry was added. Run #296 for the subsequent backlog-only handoff was still in progress at the last check.
+
+
+## 2027-01-01 HTML DOM contract regression coverage
+- Added `tests/dom-contract.test.js`, a dependency-free Node test that checks every literal `$("id")` lookup in `src/main.js` exists in `index.html`.
+- Added duplicate-ID detection and required match/mode/difficulty/touch-control hook checks, including both health-bar accessibility labels.
+- GitHub Actions Tests run #301 passed on code-test HEAD `6200193f18aa0c0b1342ba46dfc3c5e03c4b3102`; `node --check src/main.js` and `npm test` both passed.
+- This is a static DOM contract regression test, not a real-browser gameplay test; Browser QA remains outstanding.
