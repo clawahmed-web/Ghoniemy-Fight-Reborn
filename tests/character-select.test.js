@@ -23,17 +23,17 @@ test("updates both selected fighter names, roles and stat bars", () => {
   assert.equal(nodes.get("preview-p2-role").textContent, "Heavy fighter");
   assert.equal(nodes.get("preview-p1-health-value").textContent, "92");
   assert.equal(nodes.get("preview-p2-speed-value").textContent, "215");
-  assert.equal(nodes.get("preview-p1-attacks").textContent, "5 / 8 / 12");
-  assert.equal(nodes.get("preview-p2-attacks").textContent, "7 / 11 / 17");
+  assert.equal(nodes.get("preview-p1-attacks").textContent, "Punch 5 · Kick 8 · Special Attacks 12");
+  assert.equal(nodes.get("preview-p2-attacks").textContent, "Punch 7 · Kick 11 · Special Attacks 17");
   assert.equal(nodes.get("preview-p1-health").style.width, "76.66666666666667%");
   assert.equal(nodes.get("preview-p2-speed").style.width, "71.66666666666667%");
 });
 
-test("shows Ghoniemy's full three-shot Special Attacks damage", () => {
+test("shows Ghoniemy's total three-shot Special Attacks damage with exact move labels", () => {
   const documentRef = createDocument({ "select-p1": "ghoniemy", "select-p2": "ember" });
   updateFighterSelectionPreview(documentRef);
-  assert.equal(documentRef.nodes.get("preview-p1-attacks").textContent, "11 / 16 / 24");
-  assert.equal(documentRef.nodes.get("preview-p2-attacks").textContent, "6 / 9 / 14");
+  assert.equal(documentRef.nodes.get("preview-p1-attacks").textContent, "Punch 11 · Kick 16 · Special Attacks 24");
+  assert.equal(documentRef.nodes.get("preview-p2-attacks").textContent, "Punch 6 · Kick 9 · Special Attacks 14");
 });
 
 test("uses roster defaults when select controls are missing", () => {
