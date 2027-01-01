@@ -66,7 +66,7 @@
 - Updated `src/systems/character-select.js` so a multi-hit attack preview reports `damage × hitCount`; attacks without a positive integer hitCount still display their configured single-hit damage.
 - Updated `tests/character-select.test.js` to verify Ghoniemy's Punch/Kick/Special Attacks preview reads `11 / 16 / 24`, while a single-hit temporary fighter remains `6 / 9 / 14`.
 - No combat damage, attack timing, character identity, or artwork was changed.
-- The new regression and full test suite are pending GitHub Actions verification on the latest HEAD.
+- The new regression and full test suite were verified by GitHub Actions Tests run #288 on `c06206f1b88cf52269008e7d368dbe1c6ff0223b`; the subsequent commits in this handoff are documentation-only.
 
 
 ## 2027-01-01 verification handoff refresh
