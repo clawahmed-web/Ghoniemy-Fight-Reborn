@@ -32,3 +32,12 @@ test("draws only the selected source frame", () => {
   assert.deepEqual(args, [image, 64, 96, 64, 96, 10, 20, 128, 192]);
   assert.equal(frame.index, 4);
 });
+
+test("draws a separate PNG frame while preserving its aspect ratio and ground anchor", () => {
+  let args;
+  const ctx = { drawImage(...values) { args = values; } };
+  const frames = Array.from({ length: 6 }, () => ({ naturalWidth: 256, naturalHeight: 512 }));
+  const frame = drawSpriteAnimation(ctx, frames, { ...clip, columns: 1 }, 0.2, 10, 20, 100, 200);
+  assert.deepEqual(args, [frames[2], 60, 20, 50, 100]);
+  assert.equal(frame.index, 2);
+});
