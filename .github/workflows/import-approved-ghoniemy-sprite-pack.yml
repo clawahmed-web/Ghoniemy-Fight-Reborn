@@ -3,13 +3,14 @@ name: Import Approved Ghoniemy Sprite Pack
 on:
   push:
     paths:
-      - "assets/incoming/ghoniemy-approved-pack.zip"
+      - "Ghoniemy_Fight_Reborn_APPROVED_PRODUCTION_v9.zip"
+      - ".github/workflows/import-approved-ghoniemy-sprite-pack.yml"
   workflow_dispatch:
     inputs:
       archive_path:
         description: "Path to an approved ZIP already committed to the repository"
         required: true
-        default: "assets/incoming/ghoniemy-approved-pack.zip"
+        default: "Ghoniemy_Fight_Reborn_APPROVED_PRODUCTION_v9.zip"
 
 permissions:
   contents: write
@@ -22,15 +23,15 @@ jobs:
   import-approved-pack:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out main
+      - name: Check out uploaded branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Validate and extract approved sprite pack
         env:
-          ARCHIVE_PATH: ${{ github.event.inputs.archive_path || 'assets/incoming/ghoniemy-approved-pack.zip' }}
+          ARCHIVE_PATH: ${{ github.event.inputs.archive_path || 'Ghoniemy_Fight_Reborn_APPROVED_PRODUCTION_v9.zip' }}
         run: |
           set -euo pipefail
           test -f "$ARCHIVE_PATH"
@@ -43,7 +44,7 @@ jobs:
           archive = Path(os.environ["ARCHIVE_PATH"])
           destination = Path("assets/characters/ghoniemy/approved")
           destination.mkdir(parents=True, exist_ok=True)
-          allowed = {".png", ".json", ".md"}
+          allowed = {".png", ".json", ".md", ".jpg", ".jpeg", ".gif", ".txt"}
 
           with zipfile.ZipFile(archive) as z:
               entries = [i for i in z.infolist() if not i.is_dir()]
@@ -82,8 +83,9 @@ jobs:
                   if im.mode not in ("RGBA", "LA") and "transparency" not in im.info:
                       raise SystemExit(f"PNG has no transparency channel: {path}")
           print(f"Validated {len(pngs)} transparent PNG files")
+          PY
 
-      - name: Commit imported assets
+      - name: Commit imported assets to uploaded branch
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -94,4 +96,4 @@ jobs:
             exit 0
           fi
           git commit -m "Import approved Ghoniemy sprite assets"
-          git push origin HEAD:main
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
