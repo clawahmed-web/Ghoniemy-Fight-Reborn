@@ -143,3 +143,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - Tests run #308 failed because the manifest still referenced the removed idle PNG (120 passed, 1 failed).
 - Patch 302 clears stale manifest registrations and tests the empty-manifest procedural fallback.
 - The next roadmap code task remains browser-level smoke coverage for fighter selection and a complete round. Sprite replacements must follow the user-approved reference/animation review process.
+
+
+## 2027-01-01 Patch 303 — neutral test dummies and arena preservation
+- [x] Replace temporary character-like vector placeholders with neutral line-drawn test dummies until the user supplies character art.
+- [x] Keep the existing arena background, floor, stage-layer renderer and parallax support; do not invent final arena themes.
+- [x] Preserve sprite-sheet rendering priority for future approved user assets.
+- [x] Add/update renderer regression coverage for line dummies, action labels, movement and crouch.
+- [ ] Verify the full GitHub Actions test workflow on the latest pushed HEAD.
+- [ ] Add browser-level smoke coverage for character select, match start, movement, attack and round end.
