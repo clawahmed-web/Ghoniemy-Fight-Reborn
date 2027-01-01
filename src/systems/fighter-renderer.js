@@ -107,7 +107,7 @@ function drawFighter(ctx, fighter, index, groundY, time, assets) {
   const action = fighter.defeated ? "Defeat" : fighter.victorious ? "Victory" :
     fighter.hitstun > 0 ? "Hit" : fighter.action || "idle";
   const animationName = action === "Punch" ? "punch" : action === "Kick" ? "kick" :
-    action === "Block" ? "block" : action === "Special Attacks" ? "ability" :
+    action === "Block" ? "block" : action === "Special Attacks" ? "pistol" :
     action === "Hit" ? "hit" : action === "Victory" ? "victory" :
     action === "Defeat" ? "defeat" : fighter.pose === "jump" ? "jump" :
     fighter.pose === "crouch" ? "crouch" : Math.abs(fighter.vx || 0) > 8 ? "walk" : "idle";
