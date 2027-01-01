@@ -70,11 +70,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 ## 2027-01-01 combo maintenance clock validation
 - [x] Reject combo-maintenance updates whose timestamp predates any active entry's last hit; the rejected update leaves entries untouched.
 - [x] Add regression coverage for rollback rejection and subsequent valid maintenance at the original timestamp.
-- [ ] Verify the pushed change with the full GitHub Actions test workflow.
+- [x] Verify the combo timestamp rollback change with GitHub Actions Tests run #288 on HEAD `c06206f1b88cf52269008e7d368dbe1c6ff0223b`.
 
 ## 2027-01-01 combo maintenance atomicity regression
 - [x] Added a regression test proving timestamp rollback is validated across all active combo entries before any expired entry is removed.
-- [ ] Verify the regression with the full GitHub Actions test workflow.
+- [x] Verify the atomicity regression with GitHub Actions Tests run #288 on HEAD `c06206f1b88cf52269008e7d368dbe1c6ff0223b`.
 
 ## 2027-01-01 sprite manifest integrity preflight
 - [x] Add a dependency-free Node test that parses the production sprite manifest, validates each registered relative source path remains inside the repository, confirms each PNG exists and has a valid PNG signature, checks alpha-capable PNG color encoding, and checks frame-grid dimensions against the decoded PNG header dimensions.
@@ -112,5 +112,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 ## 2027-01-01 fighter preview damage totals
 - [x] Display multi-hit Special Attacks using total potential damage (`damage × hitCount`) in character selection; single-hit attacks continue to display their configured damage.
 - [x] Add regression coverage confirming Ghoniemy's 3 × 8 Special Attacks displays 24 total damage without changing combat damage values.
-- [ ] Verify the source and test changes with GitHub Actions on the latest pushed HEAD.
+- [x] Verify the source and regression tests with GitHub Actions Tests run #288 on HEAD `c06206f1b88cf52269008e7d368dbe1c6ff0223b`.
 - [ ] Browser gameplay smoke tests remain outstanding.
+
+
+## 2027-01-01 verified handoff refresh
+- Re-audited current `main` HEAD, branches, recent commits, open PRs, workflow runs, README, PROJECT_STATUS, GAMEPLAY_SPEC and DEVELOPMENT_ROADMAP before this update.
+- Confirmed Tests run #288 passed on the exact pre-documentation HEAD `c06206f1b88cf52269008e7d368dbe1c6ff0223b`; `node --check src/main.js` and `npm test` both passed.
+- No new gameplay behavior or artwork was introduced in this documentation-only increment.
+- Next smallest code task: add browser-level smoke coverage for character selection and a complete round in the existing browser game, without substituting unit tests for real-browser QA.
