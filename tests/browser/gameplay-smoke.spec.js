@@ -25,10 +25,15 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   await expect(page.locator("#p2-name")).toHaveText("EMBER");
 
   await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.loop.running)).toBe(true);
+  await page.locator("#game").click({ position: { x: 20, y: 20 } });
   const beforeMove = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x);
   await page.keyboard.down("d");
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(true);
-  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x), { timeout: 3000 }).toBeGreaterThan(beforeMove);
+  await expect.poll(() => page.evaluate(() => {
+    const game = window.GhoniemyFoundation;
+    return game.match.fighters[0].x > beforeMove;
+  }), { timeout: 3000, message: "Player 1 did not move after D; inspect exposed controller and loop state" }).toBe(true);
   await page.keyboard.up("d");
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(false);
 
@@ -45,7 +50,7 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
       second.defeated = false;
     });
     await page.keyboard.down("f");
-    await page.waitForTimeout(140);
+    await page.waitForTimeout(180);
     await page.keyboard.up("f");
     await expect(page.locator("#match-status")).toContainText("ROUND OVER");
     await expect(page.locator("#continue-match")).toBeVisible();
