@@ -63,4 +63,6 @@
 - The unapproved sprite inbox packager now checks PNG chunk boundaries, per-chunk CRCs, a valid first IHDR with positive dimensions, at least one IDAT, an empty IEND, and no trailing bytes.
 - Replaced the prior signature-only test fixture with a structurally valid 1x1 RGBA PNG and added a truncated-PNG rejection regression.
 - These checks validate PNG container structure, not full pixel decompression, visual quality, or alpha transparency.
-- GitHub Actions verification on the resulting HEAD is pending. Browser gameplay QA remains unconfirmed.
+- Sprite Asset Intake run #10 passed the Python packager regression suite and cumulative ZIP/artifact steps on commit `ed1a7e5`.
+- Main Tests run #275 passed `node --check src/main.js` and `npm test` on commit `7ccf21d`.
+- Browser gameplay QA remains unconfirmed.
