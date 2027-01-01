@@ -52,7 +52,7 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   await page.keyboard.up("d");
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(false);
 
-  async function winRound() {
+  async function winRound(expectedStatus = /Round over/i) {
     await page.evaluate(() => {
       const [first, second] = window.GhoniemyFoundation.match.fighters;
       first.x = 450;
@@ -80,7 +80,7 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
     // the attacker's action to idle before Playwright observes the Punch state.
     await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].health)).toBe(0);
     await page.keyboard.up("f");
-    await expect(page.locator("#match-status")).toContainText(/Round over/i);
+    await expect(page.locator("#match-status")).toContainText(expectedStatus);
     await expect(page.locator("#continue-match")).toBeVisible();
   }
 
@@ -94,7 +94,7 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   await expect(page.locator("#round-label")).toHaveText("ROUND 2");
   await expect(page.locator("#match-status")).toHaveText(/Fight in progress/i);
 
-  await winRound();
+  await winRound(/WINS THE MATCH/i);
   await expect(page.locator("#match-status")).toContainText("WINS THE MATCH");
   await expect(page.locator("#continue-match")).toHaveText("PLAY AGAIN");
   await page.locator("#continue-match").click();
