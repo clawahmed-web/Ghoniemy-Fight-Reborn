@@ -3,13 +3,13 @@ name: Import Approved Nadeen Sprite Pack
 on:
   push:
     paths:
-      - "assets/incoming/nadeen-approved-pack.zip"
+      - "assets/incoming/Nadeen_FULL_APPROVED_ASSETS_v2.zip"
   workflow_dispatch:
     inputs:
       archive_path:
         description: "Path to the fully approved Nadeen ZIP committed to this branch"
         required: true
-        default: "assets/incoming/nadeen-approved-pack.zip"
+        default: "assets/incoming/Nadeen_FULL_APPROVED_ASSETS_v2.zip"
 
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
 
       - name: Validate and extract all approved Nadeen assets
         env:
-          ARCHIVE_PATH: ${{ github.event.inputs.archive_path || 'assets/incoming/nadeen-approved-pack.zip' }}
+          ARCHIVE_PATH: ${{ github.event.inputs.archive_path || 'assets/incoming/Nadeen_FULL_APPROVED_ASSETS_v2.zip' }}
         run: |
           set -euo pipefail
           test -f "$ARCHIVE_PATH"
