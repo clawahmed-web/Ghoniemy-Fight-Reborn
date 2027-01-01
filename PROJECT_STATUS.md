@@ -75,3 +75,11 @@
 - Confirmed Tests run #288 completed with conclusion `success` for that exact HEAD (`push` event).
 - The run covers `node --check src/main.js` and `npm test`; the workflow definition is `.github/workflows/test.yml`.
 - No gameplay source, assets, move definitions, or artwork changed in this handoff refresh.
+
+
+## 2027-01-01 named move preview
+- Updated the character-select attack preview to show the exact move labels `Punch`, `Kick`, and `Special Attacks` alongside each configured damage value.
+- Multi-hit Special Attacks continue to show total potential damage (`damage × hitCount`); Ghoniemy therefore previews `Punch 11 · Kick 16 · Special Attacks 24`.
+- Updated initial HTML preview text so the first render matches the selected default fighters, then updated regression expectations for Ghoniemy and the temporary fighters.
+- No combat values, character identities, move definitions, assets, or artwork changed.
+- CI verification for this increment is pending; do not treat the preceding Tests run #291 as covering these new commits.
