@@ -258,3 +258,10 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Keep the tests observational: no difficulty tuning, combat balance, damage, hitboxes, move choreography, approved artwork, or arena rendering changed.
 - [ ] Continue with AI decision coverage for retreat/spacing and attack recovery, without changing behavior unless a separately approved bug is demonstrated.
 - Branch remains `design/aaa-fighting-ui`; no merge to `main`.
+
+
+## 2027-01-02 AI hitstun and spacing guardrails
+- [x] Add a regression asserting the AI does not start a new decision or alter its movement while hitstun is active.
+- [x] Add a regression asserting the AI approaches when outside its current decision range.
+- [x] Keep this increment test-only; no AI behavior, difficulty values, combat rules, or move timing changed.
+- [ ] Verify the new tests and full Chromium workflow on commit `541c246786a96876380a8020ccfdc91abc9f336e`.
