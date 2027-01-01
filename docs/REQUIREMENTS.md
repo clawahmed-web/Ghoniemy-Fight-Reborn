@@ -3,13 +3,13 @@
 ## Product and continuity
 - Continue the existing repository and preserve existing code, systems, character names, moves, and working behavior. Do not restart or replace the project.
 - Keep the implementation lightweight and browser-based: HTML, CSS, and JavaScript.
-- Preserve the original Ghoniemy pixel-art identity. New art must be based on the approved source references; do not replace it with procedural or unrelated artwork.
+- Approved new-art direction: Modern 2D Hand-Drawn sprite artwork, not Pixel Art. Preserve all existing source sheets and historical artwork unchanged; new production art must follow user-approved references and must not overwrite or delete originals.
 - Maintain the existing project architecture and extend it incrementally.
 
 ## Gameplay modes
 - Player versus AI.
 - Local two-player mode.
-- Character selection using the existing roster and definitions.
+- Character selection target: ten characters, including Grandma Yasmin. Her stats, moves, card details, and reference are pending user input; do not invent them.
 - Core fighting loop: movement, jump, crouch, block, attacks, hit reaction, knockback, health/damage, rounds, victory and defeat.
 - Responsive keyboard and touch controls.
 
@@ -27,7 +27,7 @@
 - Current design context: 1600-unit world; camera dead-zone approximately 18% on each side.
 - Keep stage boundaries and fighter positioning coherent during camera movement.
 
-## Quality requirements
+## Approved visual production rules\n- First-release target: five arenas. Arena concepts and references remain to be defined with the user.\n- Ask the user to define the visual action for each move/animation before creating frames or implementing choreography.\n- Present each proposed animation for review and wait for explicit approval before proceeding to the next move or marking assets approved.\n- Keep drafts separate from approved assets; never delete or overwrite original images, source sheets, or frame files.\n- See [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) for the complete approved planning baseline.\n\n## Quality requirements
 - Unit tests for gameplay systems, animation timing, asset loading, and combat rules.
 - CI must run the test suite on each push.
 - Verify sprite dimensions, transparency, frame count, and manifest paths.
