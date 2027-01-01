@@ -180,3 +180,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Publish the existing match inspection surface before `loop.start()` (commit d0fb3c30c7cb1a14b58070e4c48713d85d84f3fa).
 - [ ] Re-run real Chromium gameplay smoke test and verify full movement, attack, round 1, round 2, and replay sequence.
 - [ ] Only then close Patch 304.
+
+
+## Patch 304 — movement assertion follow-up
+
+- [x] Inspect the failed Chromium run #335 and confirm the exact failure: the D key was captured, but Player 1 x remained 360.
+- [x] Expose the existing player controller on the read-only browser diagnostic object.
+- [x] Focus the visible arena before the movement input and correct the Playwright polling callback to receive the captured x baseline.
+- [ ] Re-run the complete Chromium workflow and inspect its logs before claiming movement, attack, round transitions or replay are verified.
+- Next smallest task: use the exposed controller/loop state in the next browser failure log to isolate the movement update path; do not bypass the live game loop in the test.
