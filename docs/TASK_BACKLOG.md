@@ -129,3 +129,10 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Update the initial HTML preview copy and regression tests for Ghoniemy and temporary test fighters.
 - [x] Verify the source and regression changes with GitHub Actions Tests run #293 on `d95b6978b2ac6cf50b8d4e556e3be6787302338f`; run #294 also passed after the HTML update on `a36581525bcb84fbdf8fb62c3dae9a55cca6b177`.
 - [ ] Real-browser gameplay smoke tests remain outstanding.
+
+
+## 2027-01-01 HTML DOM contract regression coverage
+- [x] Add dependency-free tests that ensure literal browser-entrypoint element lookups resolve to IDs present in `index.html`.
+- [x] Detect duplicate HTML IDs and preserve required match, mode, difficulty, touch-control and health accessibility hooks.
+- [x] Verify with GitHub Actions Tests run #301 on `6200193f18aa0c0b1342ba46dfc3c5e03c4b3102`; syntax check and full `npm test` passed.
+- [ ] Real-browser gameplay smoke tests remain outstanding; static DOM contract coverage is not a substitute.
