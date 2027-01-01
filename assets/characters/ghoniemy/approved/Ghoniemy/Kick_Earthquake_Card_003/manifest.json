@@ -1,0 +1,70 @@
+{
+  "project": "Ghoniemy Fight Reborn",
+  "character": "Ghoniemy",
+  "card_id": "003",
+  "card": "Kick — Earthquake",
+  "status": "APPROVED",
+  "approved": true,
+  "source_spec": "Stomps the ground; a wave comes from his foot and hits both directions. Screen shakes and dust flies. Duration 0.38 s. Damage 16.",
+  "workflow_note": "Six-frame review card per user-approved production workflow. Character appearance follows the approved Ghoniemy design. Ground wave and dust/screen effects remain separate from body frames and are not included in these six character cutouts.",
+  "frames": [
+    {
+      "file": "ghoniemy_kick_earthquake_f01.png",
+      "width": 357,
+      "height": 651,
+      "alpha": "preserved; cropped to connected character silhouette"
+    },
+    {
+      "file": "ghoniemy_kick_earthquake_f02.png",
+      "width": 339,
+      "height": 643,
+      "alpha": "preserved; cropped to connected character silhouette"
+    },
+    {
+      "file": "ghoniemy_kick_earthquake_f03.png",
+      "width": 378,
+      "height": 661,
+      "alpha": "preserved; cropped to connected character silhouette"
+    },
+    {
+      "file": "ghoniemy_kick_earthquake_f04.png",
+      "width": 354,
+      "height": 596,
+      "alpha": "preserved; cropped to connected character silhouette"
+    },
+    {
+      "file": "ghoniemy_kick_earthquake_f05.png",
+      "width": 355,
+      "height": 547,
+      "alpha": "preserved; cropped to connected character silhouette"
+    },
+    {
+      "file": "ghoniemy_kick_earthquake_f06.png",
+      "width": 345,
+      "height": 661,
+      "alpha": "preserved; cropped to connected character silhouette"
+    }
+  ],
+  "preview": "kick_earthquake_card_003_preview.jpg",
+  "source": "kick_earthquake_card_003_source.png",
+  "approval_note": "User explicitly approved Ghoniemy Kick Earthquake Card 003.",
+  "technical_repair_v7": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "alpha": "RGBA transparent background retained",
+    "alignment": "consistent card canvas; ground cards share baseline; airborne/fall cards centered",
+    "cleanup": "removed small disconnected neighboring sprite fragments where detected",
+    "status": "repaired_assets_pending_visual_QA"
+  },
+  "technical_repair_v8": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "alignment": "consistent canvas; ground baseline aligned",
+    "alpha": "transparent RGBA",
+    "cleanup": "disconnected stray components removed"
+  }
+}

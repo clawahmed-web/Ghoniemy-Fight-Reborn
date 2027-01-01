@@ -1,0 +1,74 @@
+{
+  "project": "Ghoniemy Fight Reborn",
+  "character": "Ghoniemy",
+  "card_id": "006",
+  "card": "Jump",
+  "status": "APPROVED",
+  "approved": true,
+  "workflow_note": "Six-frame jump cycle. Character appearance follows the user-approved Ghoniemy design; frames are separated PNG assets with alpha transparency.",
+  "frames": [
+    {
+      "frame": 1,
+      "file": "ghoniemy_jump_f01.png",
+      "width": 669,
+      "height": 616,
+      "alpha": "RGBA with transparent background"
+    },
+    {
+      "frame": 2,
+      "file": "ghoniemy_jump_f02.png",
+      "width": 313,
+      "height": 601,
+      "alpha": "RGBA with transparent background"
+    },
+    {
+      "frame": 3,
+      "file": "ghoniemy_jump_f03.png",
+      "width": 348,
+      "height": 532,
+      "alpha": "RGBA with transparent background"
+    },
+    {
+      "frame": 4,
+      "file": "ghoniemy_jump_f04.png",
+      "width": 332,
+      "height": 462,
+      "alpha": "RGBA with transparent background"
+    },
+    {
+      "frame": 5,
+      "file": "ghoniemy_jump_f05.png",
+      "width": 315,
+      "height": 446,
+      "alpha": "RGBA with transparent background"
+    },
+    {
+      "frame": 6,
+      "file": "ghoniemy_jump_f06.png",
+      "width": 365,
+      "height": 569,
+      "alpha": "RGBA with transparent background"
+    }
+  ],
+  "preview": "jump_card_006_preview.jpg",
+  "source": "jump_card_006_source.png",
+  "technical_repair_v7": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "alpha": "RGBA transparent background retained",
+    "alignment": "consistent card canvas; ground cards share baseline; airborne/fall cards centered",
+    "cleanup": "removed small disconnected neighboring sprite fragments where detected",
+    "status": "repaired_assets_pending_visual_QA"
+  },
+  "technical_repair_v8": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "alignment": "consistent canvas; ground baseline aligned",
+    "alpha": "transparent RGBA",
+    "cleanup": "disconnected stray components removed"
+  }
+}
