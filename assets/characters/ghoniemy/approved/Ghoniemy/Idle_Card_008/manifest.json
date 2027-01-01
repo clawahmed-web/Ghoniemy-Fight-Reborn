@@ -13,6 +13,8 @@
     "ghoniemy_idle_breath_f06.png"
   ],
   "background": "transparent RGBA",
+  "format": "six separate transparent PNG frames; no GIF",
+  "preview": "idle_breathing_card_008_preview.jpg",
   "animation": "subtle 6-frame looping breathing; feet baseline anchored; subtle 0.6% body rise at peak",
   "source_note": "Original spec calls for one standing frame with continuous subtle breathing about 1.6px; these six frames implement that loop without inventing a new action.",
   "technical_repair_v7": {
