@@ -189,3 +189,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Focus the visible arena before the movement input and correct the Playwright polling callback to receive the captured x baseline.
 - [ ] Re-run the complete Chromium workflow and inspect its logs before claiming movement, attack, round transitions or replay are verified.
 - Next smallest task: use the exposed controller/loop state in the next browser failure log to isolate the movement update path; do not bypass the live game loop in the test.
+
+
+## Patch 304 — fixed-step animation scheduling correction
+
+- [x] Diagnose Chromium movement failure: RAF scheduling used an unbound browser method; the loop was marked running but never ticked.
+- [x] Call requestAnimationFrame/cancelAnimationFrame through globalThis in the default GameLoop adapters.
+- [x] Add a Node regression test proving the default request/cancel callbacks preserve the global receiver.
+- [ ] Confirm the full Chromium smoke test passes on the latest HEAD, including movement, Punch/hit, both round transitions and replay.
+- [ ] Only mark Patch 304 complete after the latest Actions run is green.
