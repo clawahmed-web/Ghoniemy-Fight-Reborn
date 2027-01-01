@@ -113,3 +113,17 @@ test("AI approaches only when outside its decision range", () => {
   assert.ok(bot.vx < 0);
   assert.equal(ai.seed, 48271 * 123 % 2147483647);
 });
+
+
+test("AI cannot bypass attack recovery cooldown", () => {
+  const match = createMatch();
+  const [human, bot] = match.fighters;
+  human.x = 500;
+  bot.x = 560;
+  bot.cooldown = 0.5;
+  const ai = createAIController({ difficulty: "hard", seed: 30000 });
+  updateAI({ match, controller: ai, dt: 0.01, startAction, releaseBlock });
+  assert.equal(bot.action, "idle");
+  assert.ok(bot.cooldown > 0);
+  assert.equal(ai.lastAction, "idle");
+});
