@@ -28,7 +28,7 @@ jobs:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Validate and extract approved PNG pack
+      - name: Validate and extract approved sprite pack
         env:
           ARCHIVE_PATH: ${{ github.event.inputs.archive_path || 'assets/incoming/ghoniemy-approved-pack.zip' }}
         run: |
@@ -43,25 +43,34 @@ jobs:
           archive = Path(os.environ["ARCHIVE_PATH"])
           destination = Path("assets/characters/ghoniemy/approved")
           destination.mkdir(parents=True, exist_ok=True)
+          allowed = {".png", ".json", ".md"}
 
           with zipfile.ZipFile(archive) as z:
               entries = [i for i in z.infolist() if not i.is_dir()]
               if not entries:
                   raise SystemExit("Archive is empty")
+              seen = set()
               for item in entries:
-                  p = Path(item.filename)
-                  if p.is_absolute() or ".." in p.parts:
+                  rel = Path(item.filename)
+                  if rel.is_absolute() or ".." in rel.parts or not rel.parts:
                       raise SystemExit(f"Unsafe archive path: {item.filename}")
-                  if p.suffix.lower() != ".png":
-                      raise SystemExit(f"Only PNG files are allowed: {item.filename}")
-              for item in entries:
-                  target = destination / Path(item.filename).name
+                  if rel.suffix.lower() not in allowed:
+                      raise SystemExit(f"Unsupported file type: {item.filename}")
+                  normalized = rel.as_posix()
+                  if normalized in seen:
+                      raise SystemExit(f"Duplicate archive path: {normalized}")
+                  seen.add(normalized)
+                  target = destination / rel
                   if target.exists():
                       raise SystemExit(f"Refusing to overwrite existing asset: {target}")
+              for item in entries:
+                  rel = Path(item.filename)
+                  target = destination / rel
+                  target.parent.mkdir(parents=True, exist_ok=True)
                   with z.open(item) as src, target.open("xb") as out:
                       out.write(src.read())
 
-          pngs = sorted(destination.glob("*.png"))
+          pngs = sorted(destination.rglob("*.png"))
           if not pngs:
               raise SystemExit("No PNG assets extracted")
           for path in pngs:
@@ -73,7 +82,6 @@ jobs:
                   if im.mode not in ("RGBA", "LA") and "transparency" not in im.info:
                       raise SystemExit(f"PNG has no transparency channel: {path}")
           print(f"Validated {len(pngs)} transparent PNG files")
-          PY
 
       - name: Commit imported assets
         run: |
