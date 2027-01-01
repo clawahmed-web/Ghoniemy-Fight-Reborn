@@ -40,8 +40,12 @@ test("every registered animation points to a safe, present RGBA PNG with enough 
       assert.ok(Number.isFinite(clip[field]) && clip[field] > 0,
         `${characterId}/${clipId} needs a positive ${field}`);
     }
-    assert.ok(Number.isInteger(clip.frameCount) && Number.isInteger(clip.columns),
-      `${characterId}/${clipId} frameCount and columns must be integers`);
+    for (const field of ["frameWidth", "frameHeight", "frameCount", "columns"]) {
+      assert.ok(Number.isInteger(clip[field]),
+        `${characterId}/${clipId} ${field} must be an integer`);
+    }
+    assert.equal(typeof clip.loop, "boolean",
+      `${characterId}/${clipId} loop must be explicitly true or false`);
 
     const imageWidth = image.readUInt32BE(16);
     const imageHeight = image.readUInt32BE(20);
