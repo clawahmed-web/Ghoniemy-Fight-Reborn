@@ -36,7 +36,7 @@ updateFighterSelectionPreview();
 
 const gallery=$("character-gallery"),galleryCanvas=$("gallery-canvas"),galleryCtx=galleryCanvas.getContext("2d");
 let galleryCharacter="ghoniemy",galleryAnimation="idle",galleryFrame=0,galleryVisible=false;
-const GALLERY_ANIMATIONS=["idle","walk","punch","kick","block","special","jump","crouch","hit","victory","defeat"];
+const GALLERY_ANIMATIONS=["idle","walk","punch","kick","block","pistol","ability","jump","crouch","hit","victory","defeat"];
 function renderGalleryRoster(){
  const root=$("gallery-roster");root.replaceChildren();
  TEMPORARY_ROSTER.forEach(fighter=>{
