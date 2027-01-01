@@ -13,6 +13,7 @@ import{createMatch,resetRound,resetMatch,updateRoundPresentation}from"./systems/
 import{createPlayerController,updatePlayerCombat}from"./systems/player-controller.js";
 import{getMatchHudState}from"./systems/match-hud.js";
 import{drawFighters}from"./systems/fighter-renderer.js";
+import{drawSpriteAnimation}from"./systems/sprite-animation.js";
 import{TEMPORARY_ROSTER,getTemporaryFighter}from"./systems/temporary-roster.js";
 import{applyCharacterDefinition}from"./systems/character-definition.js";
 import{updateFighterSelectionPreview}from"./systems/character-select.js";
@@ -32,6 +33,63 @@ const touchControlsCleanup=bindTouchControls(input,$("touch-controls"));
 const comboTracker=createComboTracker();
 const comboHud={p1:$("p1-combo"),p2:$("p2-combo")};
 updateFighterSelectionPreview();
+
+const gallery=$("character-gallery"),galleryCanvas=$("gallery-canvas"),galleryCtx=galleryCanvas.getContext("2d");
+let galleryCharacter="ghoniemy",galleryAnimation="idle",galleryFrame=0,galleryVisible=false;
+const GALLERY_ANIMATIONS=["idle","walk","punch","kick","block","special","jump","crouch","hit","victory","defeat"];
+function renderGalleryRoster(){
+ const root=$("gallery-roster");root.replaceChildren();
+ TEMPORARY_ROSTER.forEach(fighter=>{
+  const button=document.createElement("button");button.type="button";button.className="gallery-character"+(fighter.id===galleryCharacter?" is-selected":"");button.dataset.character=fighter.id;
+  const figure=document.createElement("span");figure.className="gallery-avatar "+fighter.id+"-avatar";figure.setAttribute("aria-hidden","true");
+  const name=document.createElement("strong");name.textContent=fighter.name;
+  const role=document.createElement("small");role.textContent=fighter.subtitle;
+  button.append(figure,name,role);button.addEventListener("click",()=>selectGalleryCharacter(fighter.id));root.append(button);
+ });
+}
+function selectGalleryCharacter(id){
+ const fighter=getTemporaryFighter(id);galleryCharacter=fighter.id;galleryAnimation="idle";galleryFrame=0;
+ $("gallery-character-name").textContent=fighter.name;$("gallery-character-role").textContent=fighter.subtitle;
+ renderGalleryRoster();renderGalleryAnimations();renderGalleryFrame();
+}
+function renderGalleryAnimations(){
+ const root=$("gallery-animation-list");root.replaceChildren();
+ GALLERY_ANIMATIONS.forEach(name=>{
+  const button=document.createElement("button");button.type="button";button.className="gallery-animation"+(name===galleryAnimation?" is-active":"");button.textContent=name.toUpperCase();
+  const available=Boolean(assets.getSpriteSheet(galleryCharacter,name));button.disabled=!available;
+  button.title=available?"Preview "+name:"Animation asset not loaded yet";
+  button.addEventListener("click",()=>{galleryAnimation=name;galleryFrame=0;renderGalleryAnimations();renderGalleryFrame()});root.append(button);
+ });
+}
+function renderGalleryFrame(){
+ if(!galleryVisible)return;
+ const w=galleryCanvas.width,h=galleryCanvas.height;
+ galleryCtx.clearRect(0,0,w,h);galleryCtx.fillStyle="#0b1422";galleryCtx.fillRect(0,0,w,h);
+ galleryCtx.strokeStyle="#ffffff12";galleryCtx.lineWidth=1;
+ for(let y=28;y<h;y+=32){galleryCtx.beginPath();galleryCtx.moveTo(0,y);galleryCtx.lineTo(w,y);galleryCtx.stroke()}
+ const sprite=assets.getSpriteSheet(galleryCharacter,galleryAnimation);
+ if(sprite){
+  const d=sprite.definition,scale=Math.min(300/d.frameWidth,350/d.frameHeight),dw=d.frameWidth*scale,dh=d.frameHeight*scale;
+  drawSpriteAnimation(galleryCtx,sprite.image,d,galleryFrame, (w-dw)/2,(h-dh)/2,dw,dh);
+  $("gallery-status").textContent=galleryAnimation.toUpperCase()+" · "+d.frameCount+" FRAMES · "+d.fps+" FPS";
+ }else{
+  const fighter=getTemporaryFighter(galleryCharacter);
+  galleryCtx.fillStyle=fighter.primary;galleryCtx.fillRect(w/2-30,h/2-55,60,105);
+  galleryCtx.fillStyle=fighter.secondary;galleryCtx.beginPath();galleryCtx.arc(w/2,h/2-82,24,0,Math.PI*2);galleryCtx.fill();
+  galleryCtx.fillStyle="#f4f2ed";galleryCtx.textAlign="center";galleryCtx.font="bold 15px system-ui";galleryCtx.fillText(fighter.name,w/2,h/2+95);
+  $("gallery-status").textContent="ANIMATION ASSET NOT LOADED · PLACEHOLDER PREVIEW";
+ }
+}
+function openGallery(){
+ $("setup").hidden=true;$("game-shell").hidden=true;gallery.hidden=false;galleryVisible=true;
+ renderGalleryRoster();selectGalleryCharacter(galleryCharacter);
+}
+function closeGallery(){galleryVisible=false;gallery.hidden=true;$("setup").hidden=false}
+$("open-gallery").addEventListener("click",openGallery);
+$("gallery-back").addEventListener("click",closeGallery);
+function galleryTick(){if(galleryVisible){galleryFrame+=1/60;renderGalleryFrame()}requestAnimationFrame(galleryTick)}
+requestAnimationFrame(galleryTick);
+
 $("select-p1").addEventListener("change",()=>updateFighterSelectionPreview());
 $("select-p2").addEventListener("change",()=>updateFighterSelectionPreview());
 const hud={round:$("round-label"),status:$("match-status"),p1:$("p1-health"),p2:$("p2-health"),w1:$("p1-wins"),w2:$("p2-wins"),continueButton:$("continue-match"),name1:$("p1-name"),name2:$("p2-name")};
