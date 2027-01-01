@@ -52,3 +52,17 @@ test("uses neutral line-dummy placeholders with readable labels until approved a
   assert.ok(c.calls.includes("KICK"));
   assert.ok(c.points.length > 10, "line figures should be drawn from skeletal strokes");
 });
+
+
+test("routes Nadeen's approved Khod Box, Kick, Energy Wave and Victory clips", () => {
+ const names = [], c = context(); c.drawImage = () => {};
+ const assets = { getSpriteSheet(key, name) { names.push(name); return { image: {}, definition: { frameWidth: 512, frameHeight: 768, frameCount: 6, fps: 12, loop: false, columns: 1 } }; } };
+ const fighters = [
+  { characterId: "nadeen", x: 100, action: "Punch", actionTime: 0.1 },
+  { characterId: "nadeen", x: 200, action: "Kick", actionTime: 0.1 },
+  { characterId: "nadeen", x: 300, action: "Special Attacks", actionTime: 0.2 },
+  { characterId: "nadeen", x: 400, action: "idle", victorious: true, actionTime: 0.2 }
+ ];
+ drawFighters(c, fighters, { assets, time: 1 });
+ assert.deepEqual(names, ["khodBox", "kick", "ability", "victory"]);
+});
