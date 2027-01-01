@@ -60,6 +60,8 @@ export async function loadSpriteManifest(url, registry, options = {}) {
   const response = await fetchImpl(url);
   if (!response.ok) throw new Error(`Sprite manifest request failed: ${response.status}`);
   const manifest = await response.json();
-  const baseUrl = options.baseUrl ?? new URL(".", new URL(url, globalThis.location?.href ?? "http://localhost/")).href;
+  const manifestUrl = new URL(url, globalThis.location?.href ?? "http://localhost/");
+  // Frame paths in the manifest are repository-root-relative, not relative to src/systems/.
+  const baseUrl = options.baseUrl ?? new URL("../../", manifestUrl).href;
   return loadCharacterSpriteSheets(manifest, registry, { ...options, baseUrl });
 }
