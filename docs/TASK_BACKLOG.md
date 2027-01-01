@@ -285,3 +285,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add a regression ensuring AI facing tracks the player's side during the reaction-delay window without consuming a decision roll.
 - [x] Verify syntax, the full Node suite, Chromium installation and browser smoke tests in Tests run #463 on `cbb03866ea3acd63794b5b540d46bc68b5d1e7dc`.
 - [ ] Keep this increment test-only; do not change AI difficulty tuning, combat balance, damage, hitboxes or move choreography.
+
+
+## 2027-01-02 current HEAD verification refresh
+- [x] Confirm latest code/test HEAD `7d9dbb70b341d41f3d54df92eaeb51ee659b8678` on `design/aaa-fighting-ui`.
+- [x] Confirm GitHub Actions Tests run #465 passed on that exact commit, including syntax, full Node tests, Chromium install, and real-browser gameplay smoke tests.
+- [x] Record that manifest-contract coverage and AI regressions are test-only; no combat balance, move choreography, approved art, or arena rendering changed.
+- [x] Keep work on `design/aaa-fighting-ui`; no PR merge and no `main` modification.
+- [ ] Next: strengthen asset validation only where the PNG format checks can be proven correct; distinguish alpha-capable encoding from actual transparent pixel content. Do not label PNGs visually approved based on structural checks alone.
