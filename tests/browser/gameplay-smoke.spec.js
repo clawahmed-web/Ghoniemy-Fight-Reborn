@@ -106,3 +106,23 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });
+
+test("starts CPU matches and verifies movement for Easy, Normal and Hard", async ({ page }) => {
+  for (const difficulty of ["easy", "normal", "hard"]) {
+    await page.goto("/");
+    await expect(page.locator("#difficulty-wrap")).toBeHidden();
+    await page.locator("#mode-select").selectOption("ai");
+    await expect(page.locator("#difficulty-wrap")).toBeVisible();
+    await page.locator("#difficulty").selectOption(difficulty);
+    await expect(page.locator("#difficulty")).toHaveValue(difficulty);
+    await page.locator("#start-match").click();
+
+    await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+    await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.controls.aiControlled)).toBe(true);
+    const initialCpuX = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].x);
+    await expect.poll(
+      () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].x),
+      { timeout: 2500 }
+    ).toBeLessThan(initialCpuX);
+  }
+});
