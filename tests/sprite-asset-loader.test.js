@@ -46,11 +46,12 @@ test("isolates frame decode failures and keeps other clips loadable", async () =
   assert.equal(report.loaded.length, 1);
   assert.ok(assets.sheets.get("ghoniemy").animations.walk);
 });
-test("rejects unsafe paths and skips empty clips", async () => {
+test("rejects unsafe paths and skips characters with no clips", async () => {
   const assets = registry();
-  const report = await loadCharacterSpriteSheets({ characters: { ghoniemy: { animations: {
-    empty: {}, unsafe: { ...sequence, frames: ["../escape.png","2.png","3.png","4.png"] }
-  } } } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
+  const report = await loadCharacterSpriteSheets({ characters: {
+    ghoniemy: { animations: { unsafe: { ...sequence, frames: ["../escape.png","2.png","3.png","4.png"] } } },
+    empty: { animations: {} }
+  } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
   assert.equal(report.failed.length, 1);
   assert.equal(report.skipped.length, 1);
   assert.equal(assets.sheets.size, 0);
