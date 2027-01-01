@@ -106,8 +106,8 @@ function drawFighter(ctx, fighter, index, groundY, time, assets) {
   const style = getTemporaryFighter(fighter.characterId);
   const action = fighter.defeated ? "Defeat" : fighter.victorious ? "Victory" :
     fighter.hitstun > 0 ? "Hit" : fighter.action || "idle";
-  const animationName = action === "Punch" ? "punch" : action === "Kick" ? "kick" :
-    action === "Block" ? "block" : action === "Special Attacks" ? "pistol" :
+  const animationName = action === "Punch" ? (fighter.characterId === "nadeen" ? "khodBox" : "punch") : action === "Kick" ? "kick" :
+    action === "Block" ? "block" : action === "Special Attacks" ? (fighter.characterId === "nadeen" ? "ability" : "pistol") :
     action === "Hit" ? "hit" : action === "Victory" ? "victory" :
     action === "Defeat" ? "defeat" : fighter.pose === "jump" ? "jump" :
     fighter.pose === "crouch" ? "crouch" : Math.abs(fighter.vx || 0) > 8 ? "walk" : "idle";

@@ -182,6 +182,123 @@
           "columns": 1
         }
       }
+    },
+    "nadeen": {
+      "name": "Nadeen",
+      "animations": {
+        "idle": {
+          "frames": [
+            "assets/characters/nadeen/approved/Nadeen/Idle_Card_001/frames/Nadeen_Idle_01.png",
+            "assets/characters/nadeen/approved/Nadeen/Idle_Card_001/frames/Nadeen_Idle_02.png",
+            "assets/characters/nadeen/approved/Nadeen/Idle_Card_001/frames/Nadeen_Idle_03.png",
+            "assets/characters/nadeen/approved/Nadeen/Idle_Card_001/frames/Nadeen_Idle_04.png",
+            "assets/characters/nadeen/approved/Nadeen/Idle_Card_001/frames/Nadeen_Idle_05.png",
+            "assets/characters/nadeen/approved/Nadeen/Idle_Card_001/frames/Nadeen_Idle_06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 6,
+          "loop": true,
+          "columns": 1
+        },
+        "walk": {
+          "frames": [
+            "assets/characters/nadeen/approved/Nadeen/Walk_Card_002/frames/Nadeen_Walk_01.png",
+            "assets/characters/nadeen/approved/Nadeen/Walk_Card_002/frames/Nadeen_Walk_02.png",
+            "assets/characters/nadeen/approved/Nadeen/Walk_Card_002/frames/Nadeen_Walk_03.png",
+            "assets/characters/nadeen/approved/Nadeen/Walk_Card_002/frames/Nadeen_Walk_04.png",
+            "assets/characters/nadeen/approved/Nadeen/Walk_Card_002/frames/Nadeen_Walk_05.png",
+            "assets/characters/nadeen/approved/Nadeen/Walk_Card_002/frames/Nadeen_Walk_06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 10,
+          "loop": true,
+          "columns": 1
+        },
+        "run": {
+          "frames": [
+            "assets/characters/nadeen/approved/Nadeen/Run_Card_003/frames/Nadeen_Run_01.png",
+            "assets/characters/nadeen/approved/Nadeen/Run_Card_003/frames/Nadeen_Run_02.png",
+            "assets/characters/nadeen/approved/Nadeen/Run_Card_003/frames/Nadeen_Run_03.png",
+            "assets/characters/nadeen/approved/Nadeen/Run_Card_003/frames/Nadeen_Run_04.png",
+            "assets/characters/nadeen/approved/Nadeen/Run_Card_003/frames/Nadeen_Run_05.png",
+            "assets/characters/nadeen/approved/Nadeen/Run_Card_003/frames/Nadeen_Run_06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 14,
+          "loop": true,
+          "columns": 1
+        },
+        "khodBox": {
+          "frames": [
+            "assets/characters/nadeen/approved/Nadeen/Khod_Box_Card_004/frames/Nadeen_Khod_Box_F01.png",
+            "assets/characters/nadeen/approved/Nadeen/Khod_Box_Card_004/frames/Nadeen_Khod_Box_F02.png",
+            "assets/characters/nadeen/approved/Nadeen/Khod_Box_Card_004/frames/Nadeen_Khod_Box_F03.png",
+            "assets/characters/nadeen/approved/Nadeen/Khod_Box_Card_004/frames/Nadeen_Khod_Box_F04.png",
+            "assets/characters/nadeen/approved/Nadeen/Khod_Box_Card_004/frames/Nadeen_Khod_Box_F05.png",
+            "assets/characters/nadeen/approved/Nadeen/Khod_Box_Card_004/frames/Nadeen_Khod_Box_F06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "columns": 1
+        },
+        "kick": {
+          "frames": [
+            "assets/characters/nadeen/approved/Nadeen/Kick_Card_005_Silhouette/frames/Nadeen_Kick_F01.png",
+            "assets/characters/nadeen/approved/Nadeen/Kick_Card_005_Silhouette/frames/Nadeen_Kick_F02.png",
+            "assets/characters/nadeen/approved/Nadeen/Kick_Card_005_Silhouette/frames/Nadeen_Kick_F03.png",
+            "assets/characters/nadeen/approved/Nadeen/Kick_Card_005_Silhouette/frames/Nadeen_Kick_F04.png",
+            "assets/characters/nadeen/approved/Nadeen/Kick_Card_005_Silhouette/frames/Nadeen_Kick_F05.png",
+            "assets/characters/nadeen/approved/Nadeen/Kick_Card_005_Silhouette/frames/Nadeen_Kick_F06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 14,
+          "loop": false,
+          "columns": 1
+        },
+        "victory": {
+          "frames": [
+            "assets/characters/nadeen/approved/Nadeen/Victory_Card_006/frames/Nadeen_Victory_F01.png",
+            "assets/characters/nadeen/approved/Nadeen/Victory_Card_006/frames/Nadeen_Victory_F02.png",
+            "assets/characters/nadeen/approved/Nadeen/Victory_Card_006/frames/Nadeen_Victory_F03.png",
+            "assets/characters/nadeen/approved/Nadeen/Victory_Card_006/frames/Nadeen_Victory_F04.png",
+            "assets/characters/nadeen/approved/Nadeen/Victory_Card_006/frames/Nadeen_Victory_F05.png",
+            "assets/characters/nadeen/approved/Nadeen/Victory_Card_006/frames/Nadeen_Victory_F06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 8,
+          "loop": true,
+          "columns": 1
+        },
+        "ability": {
+          "frames": [
+            "assets/characters/nadeen/approved/Nadeen/Special_Ability_Card_007/Nadeen_Special_Ability_F01.png",
+            "assets/characters/nadeen/approved/Nadeen/Special_Ability_Card_007/Nadeen_Special_Ability_F02.png",
+            "assets/characters/nadeen/approved/Nadeen/Special_Ability_Card_007/Nadeen_Special_Ability_F03.png",
+            "assets/characters/nadeen/approved/Nadeen/Special_Ability_Card_007/Nadeen_Special_Ability_F04.png",
+            "assets/characters/nadeen/approved/Nadeen/Special_Ability_Card_007/Nadeen_Special_Ability_F05.png",
+            "assets/characters/nadeen/approved/Nadeen/Special_Ability_Card_007/Nadeen_Special_Ability_F06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "columns": 1
+        }
+      }
     }
   },
   "effects": {},

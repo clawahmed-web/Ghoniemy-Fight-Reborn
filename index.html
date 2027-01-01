@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>Ghoniemy Fight Reborn</title><link rel="stylesheet" href="./src/styles.css"></head>
 <body><main class="shell">
-<header><div class="mark">GF</div><div><h1>GHONIEMY <b>FIGHT</b></h1><small>REBORN · 2D ARCADE FIGHTER</small></div><span class="build">TEMP ROSTER · 4 FIGHTERS</span></header>
+<header><div class="mark">GF</div><div><h1>GHONIEMY <b>FIGHT</b></h1><small>REBORN · 2D ARCADE FIGHTER</small></div><span class="build">APPROVED ROSTER · 5 FIGHTERS</span></header>
 <section id="setup" class="setup">
-<div class="setup-title"><span>FIGHTER SELECT</span><h2>Choose your fighters</h2><p>Ghoniemy is playable alongside three temporary test fighters.</p></div>
+<div class="setup-title"><span>FIGHTER SELECT</span><h2>Choose your fighters</h2><p>Ghoniemy and Nadeen are playable alongside three temporary test fighters.</p></div>
 <div class="select-grid">
-<label>PLAYER 1<select id="select-p1"><option value="ghoniemy">GHONIEMY — Armored</option><option value="ember">EMBER — Balanced</option><option value="volt">VOLT — Fast</option><option value="onyx">ONYX — Heavy</option></select></label>
-<label>PLAYER 2 / CPU<select id="select-p2"><option value="onyx">ONYX — Heavy</option><option value="ghoniemy">GHONIEMY — Armored</option><option value="ember">EMBER — Balanced</option><option value="volt">VOLT — Fast</option></select></label>
+<label>PLAYER 1<select id="select-p1"><option value="ghoniemy">GHONIEMY — Armored</option><option value="nadeen">NADEEN — Energy Wave</option><option value="ember">EMBER — Balanced</option><option value="volt">VOLT — Fast</option><option value="onyx">ONYX — Heavy</option></select></label>
+<label>PLAYER 2 / CPU<select id="select-p2"><option value="onyx">ONYX — Heavy</option><option value="ghoniemy">GHONIEMY — Armored</option><option value="nadeen">NADEEN — Energy Wave</option><option value="ember">EMBER — Balanced</option><option value="volt">VOLT — Fast</option></select></label>
 </div>
 <div id="fighter-preview" class="fighter-preview" aria-live="polite">
   <div class="preview-side"><span class="preview-label">PLAYER 1</span><strong id="preview-p1-name">GHONIEMY</strong><span id="preview-p1-role">Armored pistol fighter</span><div class="stat-row"><span>HEALTH</span><div class="stat-track"><i id="preview-p1-health"></i></div><b id="preview-p1-health-value">120</b></div><div class="stat-row"><span>SPEED</span><div class="stat-track"><i id="preview-p1-speed"></i></div><b id="preview-p1-speed-value">245</b></div><div class="attack-preview"><span>ATTACK POWER</span><b id="preview-p1-attacks">Punch 11 · Kick 16 · Special Attacks 24</b></div></div>
@@ -18,6 +18,7 @@
 <button id="open-gallery" class="secondary gallery-open" type="button">OPEN CHARACTER ANIMATION GALLERY</button>
 <div class="roster">
 <article class="fighter-card ghoniemy-card"><div class="mini-fighter ghoniemy-mini"></div><b>GHONIEMY</b><span>Armored pistol fighter</span><small>120 HEALTH · 0.85 ARMOR</small></article>
+<article class="fighter-card nadeen-card"><div class="mini-fighter nadeen-mini"></div><b>NADEEN</b><span>Energy-wave fighter</span><small>105 HEALTH · 252 SPEED</small></article>
 <article class="fighter-card ember-card"><div class="mini-fighter ember-mini"></div><b>EMBER</b><span>Balanced striker</span><small>100 HEALTH · 250 SPEED</small></article>
 <article class="fighter-card volt-card"><div class="mini-fighter volt-mini"></div><b>VOLT</b><span>Quick movement</span><small>92 HEALTH · 285 SPEED</small></article>
 <article class="fighter-card onyx-card"><div class="mini-fighter onyx-mini"></div><b>ONYX</b><span>Heavy fighter</span><small>112 HEALTH · 215 SPEED</small></article>

@@ -1,0 +1,17 @@
+{
+  "character": "Nadeen",
+  "card": "004 Khod Box (Mega Punch)",
+  "status": "APPROVED",
+  "approved": true,
+  "frames": 6,
+  "format": "six individual transparent PNG frames",
+  "sequence": [
+    "Guard stance",
+    "Pull fist back",
+    "Fist begins enlarging",
+    "Oversized mega punch impact",
+    "Fist retracts and returns to normal size",
+    "Return to guard stance"
+  ],
+  "approval_note": "User approved Nadeen Mega Box / Khod Box Card 004."
+}

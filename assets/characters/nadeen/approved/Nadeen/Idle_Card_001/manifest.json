@@ -1,0 +1,17 @@
+{
+  "character": "Nadeen",
+  "card": "Idle Card 001",
+  "status": "APPROVED",
+  "frames": 6,
+  "format": "six separate transparent PNG files",
+  "animation": "subtle idle breathing and blink",
+  "reference": "Nadeen_Character_Base_001_APPROVED.png",
+  "notes": [
+    "Generated using the approved Nadeen character base as the visual reference.",
+    "No GIF included.",
+    "Frame files are individually cropped to the character silhouette bounds with transparent background.",
+    "This draft is not added to the cumulative approved archive until user approval."
+  ],
+  "approved": true,
+  "approval_note": "User explicitly approved Nadeen Idle Card 001."
+}

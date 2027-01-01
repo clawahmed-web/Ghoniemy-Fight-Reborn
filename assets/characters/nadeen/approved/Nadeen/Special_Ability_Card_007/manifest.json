@@ -1,0 +1,10 @@
+{
+  "character": "Nadeen",
+  "card": "007 Special Ability — Energy Wave",
+  "status": "APPROVED",
+  "approved": true,
+  "frames": 6,
+  "format": "six individual transparent PNG files; no GIF",
+  "crop": "each frame isolated by connected alpha silhouette/effect; stray neighboring-frame fragments removed",
+  "approval_note": "User explicitly approved all seven Nadeen cards."
+}

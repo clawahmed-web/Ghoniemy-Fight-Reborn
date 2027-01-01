@@ -1,0 +1,11 @@
+{
+  "character": "Nadeen",
+  "card": "005 Kick",
+  "status": "APPROVED",
+  "approved": true,
+  "frames": 6,
+  "format": "six individual transparent PNG silhouette cutouts",
+  "crop_method": "tight alpha bounds per pose; no square or rectangular background",
+  "gif": false,
+  "approval_note": "User explicitly approved all seven Nadeen cards."
+}

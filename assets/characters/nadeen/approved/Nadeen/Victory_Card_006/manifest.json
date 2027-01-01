@@ -1,0 +1,19 @@
+{
+  "character": "Nadeen",
+  "card": "006 Victory",
+  "status": "APPROVED",
+  "approved": true,
+  "frames": 6,
+  "format": "six individual transparent PNG files",
+  "reference": "Nadeen Character Base 001 APPROVED",
+  "sequence": [
+    "F01: confident neutral stance",
+    "F02: subtle inhale / eyes closed",
+    "F03: victory anticipation, fists raised",
+    "F04: joyful overhead fist cheer",
+    "F05: chest-level fist pump",
+    "F06: relaxed satisfied stance"
+  ],
+  "gif": false,
+  "approval_note": "User explicitly approved all seven Nadeen cards."
+}
