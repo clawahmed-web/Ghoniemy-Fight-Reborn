@@ -293,3 +293,13 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Record that manifest-contract coverage and AI regressions are test-only; no combat balance, move choreography, approved art, or arena rendering changed.
 - [x] Keep work on `design/aaa-fighting-ui`; no PR merge and no `main` modification.
 - [ ] Next: strengthen asset validation only where the PNG format checks can be proven correct; distinguish alpha-capable encoding from actual transparent pixel content. Do not label PNGs visually approved based on structural checks alone.
+
+
+## 2027-01-02 actual PNG transparency pixel validation
+- [x] Replace alpha-channel-presence-only checks with decompression of PNG IDAT pixel data.
+- [x] Reverse PNG filters 0–4 and verify every registered frame contains at least one alpha-zero pixel and at least one visible pixel.
+- [x] Check decoded IHDR width/height against the manifest frame dimensions.
+- [x] Explicitly scope support to non-interlaced grayscale+alpha/RGBA PNGs at 8-bit or 16-bit depth; unsupported formats fail clearly rather than passing a weaker check.
+- [x] Keep the increment test-only; do not alter image bytes, art approval, gameplay, combat balance, or arena rendering.
+- [ ] Verify syntax and full Node/browser CI on commit `8680405617d28a391c82a9ff8f98fcf7667cbacf` before marking this task complete.
+- Next: inspect any unsupported registered PNG encoding and extend the decoder only with targeted fixtures; do not silently skip transparency checks.
