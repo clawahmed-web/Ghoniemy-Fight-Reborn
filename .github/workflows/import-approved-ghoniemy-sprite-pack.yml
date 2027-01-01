@@ -80,9 +80,9 @@ jobs:
               with Image.open(path) as im:
                   if im.format != "PNG":
                       raise SystemExit(f"Not a PNG: {path}")
-                  if im.mode not in ("RGBA", "LA") and "transparency" not in im.info:
-                      raise SystemExit(f"PNG has no transparency channel: {path}")
-          print(f"Validated {len(pngs)} transparent PNG files")
+                  # Source sheets and preview images may be opaque; only decoded PNG
+                  # integrity is required here. Runtime frame assets are checked separately.
+          print(f"Validated {len(pngs)} readable PNG files")
           PY
 
       - name: Commit imported assets to uploaded branch
