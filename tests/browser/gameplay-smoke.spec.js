@@ -232,3 +232,59 @@ test("touch and keyboard ownership coexist, including two simultaneous touch poi
   })));
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("f"))).toBe(false);
 });
+
+
+test("CPU makes deterministic Block and Special Attacks decisions and releases Block", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#mode-select").selectOption("ai");
+  await page.locator("#difficulty").selectOption("hard");
+  await page.locator("#start-match").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match && window.GhoniemyFoundation?.ai));
+
+  // Put the fighters in close range and force a seeded decision through the real game loop.
+  await page.evaluate(() => {
+    const game = window.GhoniemyFoundation;
+    const [human, bot] = game.match.fighters;
+    human.x = 500;
+    bot.x = 560;
+    human.action = "Punch";
+    human.actionTime = 0.2;
+    human.cooldown = 0;
+    bot.action = "idle";
+    bot.actionTime = 0;
+    bot.cooldown = 0;
+    game.ai.seed = 1;
+    game.ai.timer = 0;
+  });
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].action)).toBe("Block");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].blocking)).toBe(true);
+
+  await page.evaluate(() => {
+    const game = window.GhoniemyFoundation;
+    const [human, bot] = game.match.fighters;
+    human.x = 500;
+    human.action = "idle";
+    human.actionTime = 0;
+    bot.x = 620;
+    bot.action = "idle";
+    bot.actionTime = 0;
+    bot.cooldown = 0;
+    bot.blocking = false;
+    game.ai.seed = 4448;
+    game.ai.timer = 0;
+  });
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].action)).toBe("Special Attacks");
+
+  await page.evaluate(() => {
+    const game = window.GhoniemyFoundation;
+    const bot = game.match.fighters[1];
+    bot.action = "Block";
+    bot.actionTime = 0;
+    bot.cooldown = 0;
+    bot.blocking = true;
+    game.ai.seed = 42000;
+    game.ai.timer = 0;
+  });
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].action)).toBe("idle");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].blocking)).toBe(false);
+});
