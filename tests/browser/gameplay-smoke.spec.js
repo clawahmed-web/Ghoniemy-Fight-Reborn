@@ -32,8 +32,8 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(true);
   await expect.poll(() => page.evaluate(() => {
     const game = window.GhoniemyFoundation;
-    return game.match.fighters[0].x > beforeMove;
-  }), { timeout: 3000, message: "Player 1 did not move after D; inspect exposed controller and loop state" }).toBe(true);
+    return game.match.fighters[0].x > before;
+  }, beforeMove), { timeout: 3000, message: "Player 1 did not move after D; inspect exposed controller and loop state" }).toBe(true);
   await page.keyboard.up("d");
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(false);
 
