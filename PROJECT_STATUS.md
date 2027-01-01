@@ -125,3 +125,9 @@
 - Fixed both select listeners in src/main.js to call updateFighterSelectionPreview() without forwarding the Event.
 - The correction is committed as c035621e6d1d9e7a84be804e31e625afa68b74b1. Its browser and full-suite verification is pending a fresh Actions run; Patch 304 is not marked complete until that run passes.
 - No arena/stage code, backgrounds, line-dummy rendering, character art or combat definitions were changed.
+
+
+## Patch 304 follow-up — match API timing correction
+- Actions runs #329 and #330 both passed the Node suite (123 tests) and Chromium installation, but the browser smoke test timed out waiting for `window.GhoniemyFoundation.match` after starting a match.
+- Moved the existing `window.GhoniemyFoundation` diagnostic/test surface to immediately before `loop.start()` so it is published before the animation loop begins. This is commit d0fb3c30c7cb1a14b58070e4c48713d85d84f3fa.
+- This is a test-observability ordering fix; gameplay rules and arena/dummy rendering remain unchanged. A fresh Chromium run is required before Patch 304 can be marked complete.
