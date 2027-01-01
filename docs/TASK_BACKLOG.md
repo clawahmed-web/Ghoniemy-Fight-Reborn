@@ -220,3 +220,9 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add unit tests for simultaneous pointers, duplicate/unknown pointer events, cancellation, and cleanup.
 - [ ] Verify Node and Chromium workflows on the resulting HEAD; no successful Actions run has been returned yet.
 - Next: add a browser-level CPU-mode smoke test for Easy/Normal/Hard, and then verify the full CI workflow. Keep the branch unmerged.
+
+## 2027-01-02 CPU mode browser coverage
+- [x] Add real-browser checks for the CPU mode selector and Easy/Normal/Hard options.
+- [x] Start a match at each difficulty and verify that the CPU-controlled opponent advances toward Player 1.
+- [x] Verify that Local Two Players hides the CPU difficulty selector.
+- [ ] Wait for CI on the resulting branch HEAD before marking this scenario verified.
