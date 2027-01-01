@@ -36,8 +36,7 @@ test("Grandma Yasmin remains in the ten-character roster without invented gamepl
   assert.doesNotMatch(rosterSection, /\| Grandma Yasmin \|/);
 });
 
-test("canonical attack labels remain unchanged in the gameplay specification", () => {
-  assert.match(spec, /Punch and kick base damage are character-specific/i);
-  assert.match(spec, /Punch \+ Punch \+ Kick OR Punch \+ Kick \+ Punch/);
-  assert.match(spec, /Punch, Kick, and Special Attacks/);
+test("canonical attack columns remain Punch, Kick and Special", () => {
+  const rosterSection = spec.split("## Official roster")[1]?.split("## Character-specific rules")[0];
+  assert.match(rosterSection, /\| Character \| Health \| Armor \| Punch \| Kick \| Special \|/);
 });
