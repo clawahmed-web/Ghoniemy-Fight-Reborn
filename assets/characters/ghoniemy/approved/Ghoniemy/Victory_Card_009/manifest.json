@@ -1,0 +1,37 @@
+{
+  "character": "Ghoniemy",
+  "card": "Victory Loop",
+  "card_number": 9,
+  "status": "APPROVED",
+  "frame_count": 6,
+  "frames": [
+    "ghoniemy_victory_f01.png",
+    "ghoniemy_victory_f02.png",
+    "ghoniemy_victory_f03.png",
+    "ghoniemy_victory_f04.png",
+    "ghoniemy_victory_f05.png",
+    "ghoniemy_victory_f06.png"
+  ],
+  "background": "transparent RGBA",
+  "crop": "alpha silhouette; frame number labels excluded",
+  "format_note": "Six separate PNG frames; no GIF.",
+  "approval_note": "User explicitly approved Victory Card 009.",
+  "technical_repair_v7": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "six_separate_png_frames": true,
+    "gif_included": false,
+    "status": "approved_design_repaired_assets_pending_visual_QA"
+  },
+  "technical_repair_v8": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "source": "regenerated six-pose sheet with full margins",
+    "all_six_frames_present": true,
+    "format": "six separate PNG; no GIF"
+  }
+}

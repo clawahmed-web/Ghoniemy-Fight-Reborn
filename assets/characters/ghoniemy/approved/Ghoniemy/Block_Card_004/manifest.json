@@ -1,0 +1,75 @@
+{
+  "project": "Ghoniemy Fight Reborn",
+  "character": "Ghoniemy",
+  "card_id": "004",
+  "card": "Block",
+  "status": "APPROVED",
+  "approved": true,
+  "source_spec": "Hides behind his arm while the button is held. Blocks 85%; a block raised during the final 0.16 s blocks the entire hit.",
+  "workflow_note": "Six-frame review card per user-approved production workflow. Character identity and outfit follow approved Ghoniemy character design.",
+  "frames": [
+    {
+      "frame": 1,
+      "file": "ghoniemy_block_f01.png",
+      "width": 354,
+      "height": 682,
+      "alpha": "background flood-removed; tight connected silhouette bounds"
+    },
+    {
+      "frame": 2,
+      "file": "ghoniemy_block_f02.png",
+      "width": 362,
+      "height": 664,
+      "alpha": "background flood-removed; tight connected silhouette bounds"
+    },
+    {
+      "frame": 3,
+      "file": "ghoniemy_block_f03.png",
+      "width": 347,
+      "height": 657,
+      "alpha": "background flood-removed; tight connected silhouette bounds"
+    },
+    {
+      "frame": 4,
+      "file": "ghoniemy_block_f04.png",
+      "width": 355,
+      "height": 641,
+      "alpha": "background flood-removed; tight connected silhouette bounds"
+    },
+    {
+      "frame": 5,
+      "file": "ghoniemy_block_f05.png",
+      "width": 360,
+      "height": 616,
+      "alpha": "background flood-removed; tight connected silhouette bounds"
+    },
+    {
+      "frame": 6,
+      "file": "ghoniemy_block_f06.png",
+      "width": 342,
+      "height": 618,
+      "alpha": "background flood-removed; tight connected silhouette bounds"
+    }
+  ],
+  "preview": "block_card_004_preview.jpg",
+  "source": "block_card_004_source.png",
+  "technical_repair_v7": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "alpha": "RGBA transparent background retained",
+    "alignment": "consistent card canvas; ground cards share baseline; airborne/fall cards centered",
+    "cleanup": "removed small disconnected neighboring sprite fragments where detected",
+    "status": "repaired_assets_pending_visual_QA"
+  },
+  "technical_repair_v8": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "alignment": "consistent canvas; ground baseline aligned",
+    "alpha": "transparent RGBA",
+    "cleanup": "disconnected stray components removed"
+  }
+}
