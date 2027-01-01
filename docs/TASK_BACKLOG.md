@@ -81,17 +81,14 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Verify the new manifest integrity test and complete suite with GitHub Actions.
 - [ ] Continue with real-browser smoke testing; this Node preflight is not a substitute for browser QA.
 
-
 ## 2027-01-01 sprite clip metadata validation
 - [x] Extend the dependency-free sprite manifest preflight to require integer frame dimensions/count/columns and an explicit boolean loop flag for every registered animation.
 - [ ] Verify the new metadata checks and full suite in GitHub Actions on the latest pushed HEAD.
 - [ ] Continue with real-browser smoke testing; manifest validation is not browser QA.
 
-
 ## 2027-01-01 sprite intake workflow trigger coverage
 - [x] Include `tests/test_asset_queue.py` in the Sprite Asset Intake workflow push-path filter so changes to the packager regression tests execute the workflow that runs them.
 - [ ] Verify the workflow on the latest pushed HEAD; confirm both the intake packaging job and Python regression tests succeed.
-
 
 ## 2027-01-01 PNG intake structure validation
 - [x] Replace signature-only PNG acceptance in the unapproved sprite inbox packager with chunk-boundary, CRC, IHDR dimensions, IDAT, IEND and exact-EOF checks.
@@ -99,8 +96,15 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Verify Python asset-queue tests in Sprite Asset Intake run #10 and the main Node suite in Tests run #275; both completed successfully.
 - [ ] Continue real-browser smoke testing separately; asset intake validation does not establish gameplay QA.
 
-
 ## 2027-01-01 PNG intake verification
 - [x] Sprite Asset Intake run #10 passed the Python asset-queue regression suite and cumulative archive/artifact steps on commit `ed1a7e5`.
 - [x] Main Tests run #275 passed `node --check src/main.js` and `npm test` on commit `7ccf21d`.
+- [ ] Browser gameplay smoke tests remain outstanding.
+
+## 2027-01-01 PNG IDAT ordering
+- [x] Reject PNG files whose IDAT data chunks are interrupted by another chunk; PNG IDAT chunks must be consecutive.
+- [x] Preserve valid PNG files that split compressed image data across adjacent IDAT chunks.
+- [x] Add Python regression coverage for both accepted adjacent-IDAT and rejected non-contiguous-IDAT cases.
+- [ ] Verify the updated asset intake workflow and Python regression suite on the latest pushed HEAD.
+- [ ] Full pixel decompression and actual transparent-pixel verification remain out of scope for this increment.
 - [ ] Browser gameplay smoke tests remain outstanding.
