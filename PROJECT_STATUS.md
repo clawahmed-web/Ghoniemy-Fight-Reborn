@@ -117,3 +117,11 @@
 - An early workflow attempt failed at actions/setup-node because npm caching was enabled before a lockfile existed. Removed that cache setting; this was a CI setup issue, not a gameplay test result. Verification must be recorded only against the latest workflow run for the final HEAD.
 - No game combat source, character artwork, line-dummy renderer, arena background, floor, stage layers or parallax code was changed.
 - Browser smoke test source: tests/browser/gameplay-smoke.spec.js; config: playwright.config.js; test server: scripts/serve-test-site.mjs.
+
+
+## 2027-01-01 Patch 304 — browser failure diagnosis and correction
+- Chromium installation succeeded on Ubuntu 24.04 and the existing Node suite passed (123/123) in Actions run #328.
+- The first real-browser run exposed a genuine fighter-preview bug: the select change listeners passed the browser Event object into updateFighterSelectionPreview, whose optional argument is a document reference. The preview therefore stayed on the initial fighter.
+- Fixed both select listeners in src/main.js to call updateFighterSelectionPreview() without forwarding the Event.
+- The correction is committed as c035621e6d1d9e7a84be804e31e625afa68b74b1. Its browser and full-suite verification is pending a fresh Actions run; Patch 304 is not marked complete until that run passes.
+- No arena/stage code, backgrounds, line-dummy rendering, character art or combat definitions were changed.
