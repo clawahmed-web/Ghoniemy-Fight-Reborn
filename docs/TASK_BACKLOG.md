@@ -127,5 +127,5 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Show the exact established move labels `Punch`, `Kick`, and `Special Attacks` in both fighter attack previews.
 - [x] Keep multi-hit preview totals based on `damage × hitCount` without changing combat damage.
 - [x] Update the initial HTML preview copy and regression tests for Ghoniemy and temporary test fighters.
-- [ ] Verify the source and regression changes with GitHub Actions on the latest pushed HEAD.
+- [x] Verify the source and regression changes with GitHub Actions Tests run #293 on `d95b6978b2ac6cf50b8d4e556e3be6787302338f`; run #294 also passed after the HTML update on `a36581525bcb84fbdf8fb62c3dae9a55cca6b177`.
 - [ ] Real-browser gameplay smoke tests remain outstanding.
