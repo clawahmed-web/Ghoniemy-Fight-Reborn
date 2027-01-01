@@ -1,0 +1,44 @@
+name: Sprite Asset Intake
+
+on:
+  push:
+    paths:
+      - "assets/inbox/**"
+      - "scripts/build_asset_queue.py"
+      - ".github/workflows/sprite-asset-intake.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sprite-asset-intake
+  cancel-in-progress: false
+
+jobs:
+  package-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout complete asset inbox
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build cumulative archive and validate images
+        run: python3 scripts/build_asset_queue.py --root . --output dist/ghoniemy-asset-queue.zip
+      - name: Upload cumulative asset queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghoniemy-asset-queue-${{ github.run_number }}
+          path: |
+            dist/ghoniemy-asset-queue.zip
+            dist/ghoniemy-asset-queue.sha256
+            dist/ghoniemy-asset-queue.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Publish intake summary
+        if: always()
+        run: |
+          echo "Sprite asset intake run ${{ github.run_id }} for commit ${{ github.sha }}" >> "$GITHUB_STEP_SUMMARY"
