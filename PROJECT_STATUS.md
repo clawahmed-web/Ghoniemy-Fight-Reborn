@@ -259,3 +259,11 @@
 - The hitstun test explicitly allows the combat system's normal friction to reduce velocity; it verifies the AI does not consume a decision roll or initiate an action during hitstun.
 - No gameplay implementation, AI tuning, combat values, hitboxes, artwork, or arena rendering changed in this test increment.
 - Automated CI does not replace manual visual QA or physical-device testing.
+
+## 2027-01-02 AI attack recovery, continuity and facing verification
+- GitHub Actions Tests run #463 completed successfully on code-test commit `cbb03866ea3acd63794b5b540d46bc68b5d1e7dc`.
+- The workflow passed `node --check src/main.js`, the full `npm test` suite, Chromium installation, and real-browser gameplay smoke tests.
+- The Node suite includes regressions confirming the AI does not replace an in-progress Kick and updates its facing toward the player during the reaction-delay window without consuming a decision roll.
+- The same passing workflow also verifies the previously added attack recovery cooldown regression.
+- This increment is test-only; AI difficulty tuning, combat balance, damage, hitboxes, move choreography, approved artwork, and arena rendering were not changed.
+- Branch remains `design/aaa-fighting-ui`; no PR was merged and `main` was not modified.
