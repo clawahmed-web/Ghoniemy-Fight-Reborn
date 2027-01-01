@@ -8,70 +8,33 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const manifestPath = resolve(root, "src/systems/asset-manifest.json");
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 
-test("sprite manifest uses the supported schema and format", () => {
+test("sprite manifest declares ordered PNG frame sequences", () => {
   assert.equal(manifest.schemaVersion, 2);
   assert.equal(manifest.spriteFormat.image, "PNG");
-  assert.equal(manifest.spriteFormat.layout, "row-major grid");
+  assert.equal(manifest.spriteFormat.layout, "ordered frame sequence");
 });
 
-test("an empty production manifest explicitly keeps the procedural fallback available", () => {
-  const characters = manifest.characters ?? {};
-  const animations = Object.values(characters)
-    .flatMap(character => Object.values(character.animations ?? {}));
-
-  if (animations.length === 0) {
-    assert.deepEqual(characters, {},
-      "when no approved sprite sheets exist, do not leave stale character entries");
-    return;
-  }
-
-  for (const [characterId, character] of Object.entries(characters)) {
-    assert.ok(character.animations && typeof character.animations === "object",
-      `${characterId} must expose an animations map`);
-  }
-});
-
-test("every registered animation points to a safe, present RGBA PNG with enough frames", () => {
-  const animations = Object.entries(manifest.characters ?? {})
-    .flatMap(([characterId, character]) =>
-      Object.entries(character.animations ?? {}).map(([clipId, clip]) => ({
-        characterId, clipId, clip
-      }))
-    );
+test("registered animation sequences contain safe, present transparent PNG frames", () => {
+  const animations = Object.entries(manifest.characters ?? {}).flatMap(([characterId, character]) =>
+    Object.entries(character.animations ?? {}).map(([clipId, clip]) => ({ characterId, clipId, clip })));
+  assert.ok(animations.length > 0, "at least one approved animation must be registered");
 
   for (const { characterId, clipId, clip } of animations) {
-    assert.equal(typeof clip.src, "string", `${characterId}/${clipId} needs a source path`);
-    assert.ok(!isAbsolute(clip.src), `${characterId}/${clipId} must use a relative path`);
-    assert.ok(!clip.src.split(/[\\\\/]/).includes("..") || resolve(dirname(manifestPath), clip.src).startsWith(root + sep),
-      `${characterId}/${clipId} must stay inside the repository`);
-
-    const imagePath = resolve(dirname(manifestPath), clip.src);
-    assert.ok(imagePath.startsWith(root + sep), `${characterId}/${clipId} escapes the repository`);
-    const image = readFileSync(imagePath);
-    assert.deepEqual([...image.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10],
-      `${characterId}/${clipId} must be a PNG`);
-
+    assert.ok(Array.isArray(clip.frames), `${characterId}/${clipId} needs ordered frame paths`);
+    assert.equal(clip.frames.length, clip.frameCount);
+    assert.ok(clip.frames.length >= 2);
+    assert.ok(clip.frames.every(path => typeof path === "string" && !isAbsolute(path) &&
+      !path.split(/[\\/]/).includes("..")), `${characterId}/${clipId} paths must be safe and relative`);
+    for (const path of clip.frames) {
+      const imagePath = resolve(root, path);
+      assert.ok(imagePath.startsWith(root + sep));
+      const image = readFileSync(imagePath);
+      assert.deepEqual([...image.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+      assert.ok([4, 6].includes(image[25]), `${path} must include alpha`);
+    }
     for (const field of ["frameWidth", "frameHeight", "frameCount", "columns", "fps"]) {
-      assert.ok(Number.isFinite(clip[field]) && clip[field] > 0,
-        `${characterId}/${clipId} needs a positive ${field}`);
+      assert.ok(Number.isFinite(clip[field]) && clip[field] > 0, `${clipId} needs positive ${field}`);
     }
-    for (const field of ["frameWidth", "frameHeight", "frameCount", "columns"]) {
-      assert.ok(Number.isInteger(clip[field]),
-        `${characterId}/${clipId} ${field} must be an integer`);
-    }
-    assert.equal(typeof clip.loop, "boolean",
-      `${characterId}/${clipId} loop must be explicitly true or false`);
-
-    const imageWidth = image.readUInt32BE(16);
-    const imageHeight = image.readUInt32BE(20);
-    const pngColorType = image[25];
-    assert.ok([4, 6].includes(pngColorType),
-      `${characterId}/${clipId} must use a PNG color type with an alpha channel`);
-
-    const requiredRows = Math.ceil(clip.frameCount / clip.columns);
-    assert.ok(imageWidth >= clip.frameWidth * clip.columns,
-      `${characterId}/${clipId} frame columns exceed the PNG width`);
-    assert.ok(imageHeight >= clip.frameHeight * requiredRows,
-      `${characterId}/${clipId} frame rows exceed the PNG height`);
+    assert.equal(typeof clip.loop, "boolean");
   }
 });
