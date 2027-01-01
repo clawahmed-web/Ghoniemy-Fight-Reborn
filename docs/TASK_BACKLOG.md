@@ -232,3 +232,9 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add Chromium coverage for two pointer IDs on one touch control, ensuring the action remains held until the final release.
 - [ ] Confirm Node and Chromium workflow on current branch HEAD before marking input hardening verified.
 - [ ] Next gameplay task after CI: review AI difficulty behavior beyond approach movement, then test attacks/block decisions without changing combat balance unless separately approved.
+
+## 2027-01-02 AI combat decision integration tests
+- [x] Test the AI controller's actual Block transition against an attacking player.
+- [x] Test actual Special Attacks initiation from a deterministic close-range decision.
+- [x] Test releasing Block on an idle decision.
+- [ ] Verify the full Node and Chromium workflows on the current HEAD before treating AI integration as complete.
