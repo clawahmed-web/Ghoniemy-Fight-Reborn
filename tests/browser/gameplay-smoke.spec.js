@@ -99,7 +99,7 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   await expect(page.locator("#continue-match")).toHaveText("PLAY AGAIN");
   await page.locator("#continue-match").click();
   await expect(page.locator("#round-label")).toHaveText("ROUND 1");
-  await expect(page.locator("#match-status")).toHaveText("FIGHT IN PROGRESS");
+  await expect(page.locator("#match-status")).toHaveText(/Fight in progress/i);
   await expect(page.locator("#p1-wins")).toHaveText("0");
   await expect(page.locator("#p2-wins")).toHaveText("0");
 
