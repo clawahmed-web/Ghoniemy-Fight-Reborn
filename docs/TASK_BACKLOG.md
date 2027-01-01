@@ -265,3 +265,10 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add a regression asserting the AI approaches when outside its current decision range.
 - [x] Keep this increment test-only; no AI behavior, difficulty values, combat rules, or move timing changed.
 - [ ] Verify the new tests and full Chromium workflow on commit `541c246786a96876380a8020ccfdc91abc9f336e`.
+
+
+## 2027-01-02 AI hitstun test correction
+- Actions run #456 exposed an overstrict test expectation: the combat update correctly applies friction to velocity during hitstun, even though the AI controller returns without issuing a new decision.
+- Updated the assertion to verify velocity remains positive and is reduced by normal friction, while the AI seed remains unchanged and no action starts.
+- This is a test correction; gameplay code and AI behavior are unchanged.
+- [ ] Verify the corrected test and full browser workflow on commit `7b5faad960c12db3584b3aba9dcba415d4cddd27`.
