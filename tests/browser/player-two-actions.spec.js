@@ -41,12 +41,19 @@ test("local Player 2 can Block and land a Punch", async ({ page }) => {
     window.GhoniemyFoundation.controls.previous.forEach(keys => keys.clear());
   });
 
-  const beforeHealth = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].health);
+  const beforeState = await page.evaluate(() => ({
+    health: window.GhoniemyFoundation.match.fighters[0].health,
+    x: window.GhoniemyFoundation.match.fighters[0].x
+  }));
   await page.keyboard.down("j");
   await expect.poll(
     () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].health),
     { timeout: 1500 }
-  ).toBeLessThan(beforeHealth);
+  ).toBeLessThan(beforeState.health);
+  await expect.poll(
+    () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x),
+    { timeout: 1500 }
+  ).toBeLessThan(beforeState.x);
   await page.keyboard.up("j");
 
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("j"))).toBe(false);
@@ -90,16 +97,23 @@ test("local Player 2 Kick and Special Attacks both resolve hits", async ({ page 
       window.GhoniemyFoundation.input.clear();
       window.GhoniemyFoundation.controls.previous.forEach(keys => keys.clear());
     });
-    return page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].health);
+    return page.evaluate(() => ({
+      health: window.GhoniemyFoundation.match.fighters[0].health,
+      x: window.GhoniemyFoundation.match.fighters[0].x
+    }));
   }
 
   for (const [key, move] of [["k", "Kick"], ["l", "Special Attacks"]]) {
-    const beforeHealth = await preparePlayerTwoHit();
+    const beforeState = await preparePlayerTwoHit();
     await page.keyboard.down(key);
     await expect.poll(
       () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].health),
       { timeout: 1800 }
-    ).toBeLessThan(beforeHealth);
+    ).toBeLessThan(beforeState.health);
+    await expect.poll(
+      () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x),
+      { timeout: 1800 }
+    ).toBeLessThan(beforeState.x);
     await page.keyboard.up(key);
     await expect.poll(() => page.evaluate(pressedKey => window.GhoniemyFoundation.input.isDown(pressedKey), key)).toBe(false);
     console.log(`Player 2 ${move} resolved a hit`);
