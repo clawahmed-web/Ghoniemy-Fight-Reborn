@@ -108,3 +108,9 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Verify the updated asset intake workflow and Python regression suite on the latest pushed HEAD.
 - [ ] Full pixel decompression and actual transparent-pixel verification remain out of scope for this increment.
 - [ ] Browser gameplay smoke tests remain outstanding.
+
+## 2027-01-01 fighter preview damage totals
+- [x] Display multi-hit Special Attacks using total potential damage (`damage × hitCount`) in character selection; single-hit attacks continue to display their configured damage.
+- [x] Add regression coverage confirming Ghoniemy's 3 × 8 Special Attacks displays 24 total damage without changing combat damage values.
+- [ ] Verify the source and test changes with GitHub Actions on the latest pushed HEAD.
+- [ ] Browser gameplay smoke tests remain outstanding.
