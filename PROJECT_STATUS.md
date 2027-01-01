@@ -6,7 +6,7 @@
 
 ## Implemented
 - Responsive browser shell and Canvas arena
-- Three selectable temporary full-body vector fighters: EMBER, VOLT and ONYX
+- Three selectable neutral line-drawn test dummies: EMBER, VOLT and ONYX; they are temporary collision/pose placeholders, not character artwork
 - Different temporary fighter health and movement profiles
 - Character selection for both sides
 - Local two-player mode
@@ -38,7 +38,8 @@
 - Enter: continue/restart
 
 ## Temporary roster
-- EMBER, VOLT and ONYX remain temporary vector-rendered test fighters, not canonical legacy characters or final art.
+- EMBER, VOLT and ONYX remain neutral line-drawn test dummies used only to exercise movement, hitboxes and combat states; they are not canonical characters or final art.
+- The procedural arena background and existing stage-layer/parallax renderer remain in place. No arena image or stage code was removed in the source-sheet cleanup.
 - Ghoniemy is available as a selectable fighter with the approved combat definition; sprite art currently falls back to procedural rendering because the original source sheets were deleted at the user's request.
 
 ## Verification boundary
@@ -97,3 +98,11 @@
 - The deletion left stale manifest entries and caused Tests run #308 to fail: 120 passed, 1 failed because the integrity test attempted to read the deleted idle PNG.
 - Recovery patch clears the stale sprite registrations and updates integrity coverage to explicitly permit an empty manifest while procedural fighter rendering remains the fallback.
 - New approved sprite sheets must be added only after review and explicit approval; no art is claimed complete.
+
+
+## 2027-01-01 Patch 303 — neutral fighter placeholders
+- Replaced the temporary full-body vector fighter drawings with simple line-drawn test dummies. Their only purpose is exercising movement, pose changes and combat; they do not define any character's appearance.
+- Kept the existing procedural arena background, floor, stage layer renderer and parallax support unchanged. No arena art was deleted in the character source-sheet cleanup.
+- Preserved the approved sprite-sheet path so user-provided and approved character art can replace the line dummies later.
+- Updated renderer regression tests for the neutral line-dummy presentation and crouch pose scale.
+- GitHub Actions verification is pending for this patch at the time of this status update.
