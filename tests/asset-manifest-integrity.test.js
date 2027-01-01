@@ -1,0 +1,54 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, isAbsolute, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const manifestPath = resolve(root, "src/systems/asset-manifest.json");
+const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+
+test("sprite manifest uses the supported schema and format", () => {
+  assert.equal(manifest.schemaVersion, 2);
+  assert.equal(manifest.spriteFormat.image, "PNG");
+  assert.equal(manifest.spriteFormat.layout, "row-major grid");
+});
+
+test("every registered animation points to a safe, present PNG with enough frames", () => {
+  const animations = Object.entries(manifest.characters ?? {})
+    .flatMap(([characterId, character]) =>
+      Object.entries(character.animations ?? {}).map(([clipId, clip]) => ({
+        characterId, clipId, clip
+      }))
+    );
+
+  assert.ok(animations.length > 0, "the manifest should register at least one approved animation");
+
+  for (const { characterId, clipId, clip } of animations) {
+    assert.equal(typeof clip.src, "string", `${characterId}/${clipId} needs a source path`);
+    assert.ok(!isAbsolute(clip.src), `${characterId}/${clipId} must use a relative path`);
+    assert.ok(!clip.src.split(/[\\/]/).includes("..") || resolve(dirname(manifestPath), clip.src).startsWith(root + sep),
+      `${characterId}/${clipId} must stay inside the repository`);
+
+    const imagePath = resolve(dirname(manifestPath), clip.src);
+    assert.ok(imagePath.startsWith(root + sep), `${characterId}/${clipId} escapes the repository`);
+    const image = readFileSync(imagePath);
+    assert.deepEqual([...image.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10],
+      `${characterId}/${clipId} must be a PNG`);
+
+    for (const field of ["frameWidth", "frameHeight", "frameCount", "columns", "fps"]) {
+      assert.ok(Number.isFinite(clip[field]) && clip[field] > 0,
+        `${characterId}/${clipId} needs a positive ${field}`);
+    }
+    assert.ok(Number.isInteger(clip.frameCount) && Number.isInteger(clip.columns),
+      `${characterId}/${clipId} frameCount and columns must be integers`);
+
+    const imageWidth = image.readUInt32BE(16);
+    const imageHeight = image.readUInt32BE(20);
+    const requiredRows = Math.ceil(clip.frameCount / clip.columns);
+    assert.ok(imageWidth >= clip.frameWidth * clip.columns,
+      `${characterId}/${clipId} frame columns exceed the PNG width`);
+    assert.ok(imageHeight >= clip.frameHeight * requiredRows,
+      `${characterId}/${clipId} frame rows exceed the PNG height`);
+  }
+});
