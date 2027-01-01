@@ -10,6 +10,8 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
 
   await page.goto("/");
   await expect(page).toHaveTitle("Ghoniemy Fight Reborn");
+  await expect(page.locator("#main-menu")).toBeVisible();
+  await page.locator("#menu-character-select").click();
   await expect(page.locator("#setup")).toBeVisible();
   await expect(page.locator("#fighter-preview")).toBeVisible();
   await page.locator("#select-p1").selectOption("volt");
@@ -110,6 +112,7 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
 test("starts CPU matches and verifies movement for Easy, Normal and Hard", async ({ page }) => {
   for (const difficulty of ["easy", "normal", "hard"]) {
     await page.goto("/");
+    await page.locator("#menu-character-select").click();
     await expect(page.locator("#difficulty-wrap")).toBeHidden();
     await page.locator("#mode-select").selectOption("ai");
     await expect(page.locator("#difficulty-wrap")).toBeVisible();
@@ -138,7 +141,7 @@ test("mobile viewport exposes and operates touch controls", async ({ page }) => 
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.locator("#start-match").click();
+  await page.locator("#menu-quick-fight").click();
   await expect(page.locator("#game-shell")).toBeVisible();
 
   const controls = page.locator("#touch-controls");

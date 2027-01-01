@@ -2,7 +2,21 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>Ghoniemy Fight Reborn</title><link rel="stylesheet" href="./src/styles.css"></head>
 <body><main class="shell">
 <header><div class="mark">GF</div><div><h1>GHONIEMY <b>FIGHT</b></h1><small>REBORN · 2D ARCADE FIGHTER</small></div><span class="build">TEMP ROSTER · 4 FIGHTERS</span></header>
-<section id="setup" class="setup">
+<section id="main-menu" class="main-menu" aria-labelledby="menu-title">
+  <div class="menu-backdrop" aria-hidden="true"><span class="menu-orbit orbit-one"></span><span class="menu-orbit orbit-two"></span><span class="menu-crosshair"></span></div>
+  <div class="menu-copy">
+    <span class="menu-kicker">THE FIGHT IS NOT OVER</span>
+    <h2 id="menu-title">GHONIEMY <em>FIGHT</em><br><span>REBORN</span></h2>
+    <p>Choose your fighter. Own the arena.</p>
+    <div class="menu-actions">
+      <button id="menu-quick-fight" class="menu-primary" type="button">QUICK FIGHT <span aria-hidden="true">↗</span></button>
+      <button id="menu-character-select" class="menu-secondary" type="button">CHARACTER SELECT</button>
+    </div>
+    <div class="menu-meta"><span>2D ARENA COMBAT</span><i></i><span>LOCAL · CPU</span><i></i><span>REBORN BUILD</span></div>
+  </div>
+  <div class="menu-emblem" aria-hidden="true"><div class="emblem-ring"><b>GF</b><span>FIGHT</span></div><div class="emblem-side">EST. REBORN</div></div>
+</section>
+<section id="setup" class="setup" hidden>
 <div class="setup-title"><span>FIGHTER SELECT</span><h2>Choose your fighters</h2><p>Ghoniemy is playable alongside three temporary test fighters.</p></div>
 <div class="select-grid">
 <label>PLAYER 1<select id="select-p1"><option value="ghoniemy">GHONIEMY — Armored</option><option value="ember">EMBER — Balanced</option><option value="volt">VOLT — Fast</option><option value="onyx">ONYX — Heavy</option></select></label>

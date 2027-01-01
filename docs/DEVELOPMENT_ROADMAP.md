@@ -122,3 +122,25 @@ Existing mode goals in the gameplay specification and README remain targets, not
 7. Complete browser/mobile QA and release checks.
 
 This document is the planning baseline, not authorization to invent missing designs or begin unapproved artwork.
+
+
+## 10. Approved UI redesign sequence — 2027-01-02
+
+The user explicitly approved a complete interface redesign with the Hybrid direction: AAA cinematic presentation combined with the identity and readability of an arcade fighting game. The approved execution sequence is tracked in docs/TASK_BACKLOG.md and is staged on the ui/hybrid-redesign branch. Approval covers implementation of the roadmap, but does not authorize merging any pull request into main.
+
+1. Patch 313 — Main Menu: cinematic entry screen, Quick Fight and Character Select navigation.
+2. Patch 314 — Character Selection: redesigned roster cards, player slots and fighter information.
+3. Patch 315 — Versus Screen: pre-match presentation and round transition.
+4. Patch 316 — In-Game HUD: health, rounds, wins, combo and match status.
+5. Patch 317 — Mobile Controls UI: touch layout and multi-touch usability.
+6. Patch 318 — Results Screen: victory/defeat, rematch and return navigation.
+7. Patch 319 — Settings Screen: audio, controls and display settings, limited to supported functions.
+8. Patch 320 — Screen transitions and motion polish.
+9. Patch 321 — Fighter cards and character preview refinement.
+10. Patch 322 — Arena presentation using existing stage assets and backgrounds; no unapproved arena themes.
+11. Patch 323 — HUD and combo visual feedback.
+12. Patch 324 — Unified typography, colors, icons and component treatment.
+13. Patch 325 — Responsive desktop/mobile refinement.
+14. Patches 326–331 — Desktop, mobile, gameplay, regression, performance and final visual QA.
+
+Preserve the current combat rules, approved character identities/art, arena backgrounds, and temporary line dummies. Do not fabricate character art, move choreography, stats, or arena concepts. Each patch must be tested and recorded before proceeding.

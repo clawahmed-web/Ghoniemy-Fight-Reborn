@@ -9,8 +9,8 @@ test("local Player 2 can Block and land a Punch", async ({ page }) => {
   });
 
   await page.goto("/");
-  await expect(page.locator("#mode-select")).toHaveValue("local");
-  await page.locator("#start-match").click();
+  await page.locator("#menu-quick-fight").click();
+  await expect(page.locator("#mode-select")).not.toBeVisible();
   await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.controls.aiControlled)).toBe(false);
 
@@ -71,7 +71,7 @@ test("local Player 2 Kick and Special Attacks both resolve hits", async ({ page 
   });
 
   await page.goto("/");
-  await page.locator("#start-match").click();
+  await page.locator("#menu-quick-fight").click();
   await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.controls.aiControlled)).toBe(false);
 
