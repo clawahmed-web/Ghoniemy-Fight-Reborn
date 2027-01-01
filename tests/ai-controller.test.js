@@ -84,3 +84,30 @@ test("AI releases Block when its next decision is idle", () => {
   assert.equal(bot.action, "idle");
   assert.equal(bot.blocking, false);
 });
+
+
+test("AI does not make a new decision or move while in hitstun", () => {
+  const match = createMatch();
+  const [human, bot] = match.fighters;
+  human.x = 200;
+  bot.x = 800;
+  bot.hitstun = 0.5;
+  bot.vx = 37;
+  const ai = createAIController({ difficulty: "hard", seed: 123 });
+  const initialSeed = ai.seed;
+  updateAI({ match, controller: ai, dt: 0.01, startAction, releaseBlock });
+  assert.equal(bot.vx, 37);
+  assert.equal(bot.action, "idle");
+  assert.equal(ai.seed, initialSeed);
+});
+
+test("AI approaches only when outside its decision range", () => {
+  const match = createMatch();
+  const [human, bot] = match.fighters;
+  human.x = 300;
+  bot.x = 500;
+  const ai = createAIController({ difficulty: "normal", seed: 123 });
+  updateAI({ match, controller: ai, dt: 0.01, startAction, releaseBlock });
+  assert.ok(bot.vx < 0);
+  assert.equal(ai.seed, 48271 * 123 % 2147483647);
+});
