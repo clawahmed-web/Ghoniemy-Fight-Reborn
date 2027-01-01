@@ -204,3 +204,10 @@
 - Commit: `748a172320936f0247d79cf4121081e8b0d20c99`.
 - Full GitHub Actions verification is pending; no claim of successful mobile browser QA until the new run passes.
 - No gameplay source, damage values, character art, stage backgrounds or renderer code changed.
+
+## 2027-01-02 Patch 313 — touch pointer ownership regression
+- Added a dependency-free Node regression test proving that a pointer-up event from a different pointer ID cannot release a touch action owned by the active pointer.
+- The test also confirms the original pointer can release the action and restore `aria-pressed` to false.
+- Code commit: `54a3b8ce2c30fe60b67f48f6f842571b4795222d`.
+- Full Node and Chromium verification is pending on this code commit; do not claim the new regression passed until its GitHub Actions run completes.
+- No gameplay rules, character definitions, move names, artwork, arena assets, or rendering code changed.
