@@ -241,3 +241,12 @@
 - The Node suite includes AI Block, Special Attacks initiation, and Block release integration cases.
 - CI is verified for this exact commit. This does not establish manual visual QA or physical-device testing.
 - No combat balance, damage, hitboxes, approved art, arena rendering, or move choreography changed. No PR was merged and `main` was not modified.
+
+
+## 2027-01-02 deterministic AI browser verification
+- GitHub Actions Tests run #452 completed successfully on exact commit `297605dba533c838cadf898524e70025dcc5f463`.
+- The `node-tests` job passed `node --check src/main.js`, the complete `npm test` suite, Chromium installation, and the real-browser gameplay smoke tests.
+- Added deterministic Chromium coverage that drives the live AI controller through Block against a close Punch, Special Attacks initiation at close range, and Block release after an idle decision.
+- These checks validate existing decisions; no AI difficulty tuning, combat balance, damage, hitboxes, move choreography, artwork, or arena rendering changed.
+- CI confirms automated scenarios only; physical-device testing and human visual QA remain separate.
+- Branch remains `design/aaa-fighting-ui`; no PR was merged and `main` was not modified.
