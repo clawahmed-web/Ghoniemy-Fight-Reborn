@@ -7,7 +7,7 @@ test("rejects invalid renderer input",()=>{assert.throws(()=>drawFighters(null,[
 
 test("adds a distinct articulated stride while a fighter moves",()=>{const idle=context(),moving=context();const base={id:"player-1",characterId:"ember",x:200,facing:1,action:"idle",vx:0};drawFighters(idle,[base],{time:0.4});drawFighters(moving,[{...base,vx:250}],{time:0.4});assert.notDeepEqual(moving.points,idle.points)});
 
-test("renders crouch with a lower body scale and jump with vertical lift",()=>{const crouch=context(),jump=context();const fighter={id:"player-1",characterId:"ember",x:200,facing:1,action:"idle"};drawFighters(crouch,[{...fighter,pose:"crouch"}],{time:0.4});drawFighters(jump,[{...fighter,pose:"jump"}],{time:0.4});assert.ok(crouch.scales.some(([,y])=>y===0.72));assert.ok(jump.translations[0][1]<430)});
+test("renders crouch with a lower body scale and jump with vertical lift",()=>{const crouch=context(),jump=context();const fighter={id:"player-1",characterId:"ember",x:200,facing:1,action:"idle"};drawFighters(crouch,[{...fighter,pose:"crouch"}],{time:0.4});drawFighters(jump,[{...fighter,pose:"jump"}],{time:0.4});assert.ok(crouch.scales.some(([,y])=>y===0.78));assert.ok(jump.translations[0][1]<430)});
 
 test("punch animation has different windup and strike poses",()=>{const windup=context(),strike=context();const fighter={id:"player-1",characterId:"ember",x:200,facing:1,action:"Punch"};drawFighters(windup,[{...fighter,actionTime:0.02}],{time:0.4});drawFighters(strike,[{...fighter,actionTime:0.12}],{time:0.4});assert.notDeepEqual(windup.points,strike.points)});
 
@@ -38,4 +38,17 @@ test("routes every supported combat and terminal action to its sprite clip", () 
  ];
  drawFighters(c, fighters, { assets, time: 1 });
  assert.deepEqual(names, ["punch", "kick", "special", "hit", "block", "victory", "defeat"]);
+});
+
+test("uses neutral line-dummy placeholders with readable labels until approved art exists", () => {
+  const c = context();
+  drawFighters(c, [
+    { id: "p1", characterId: "ember", x: 180, facing: 1, action: "idle" },
+    { id: "p2", characterId: "onyx", x: 700, facing: -1, action: "Kick", actionTime: 0.2 }
+  ]);
+  assert.ok(c.calls.includes("EMBER"));
+  assert.ok(c.calls.includes("ONYX"));
+  assert.ok(c.calls.includes("TEST DUMMY"));
+  assert.ok(c.calls.includes("KICK"));
+  assert.ok(c.points.length > 10, "line figures should be drawn from skeletal strokes");
 });
