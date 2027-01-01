@@ -152,3 +152,14 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add/update renderer regression coverage for line dummies, action labels, movement and crouch.
 - [ ] Verify the full GitHub Actions test workflow on the latest pushed HEAD.
 - [ ] Add browser-level smoke coverage for character select, match start, movement, attack and round end.
+
+
+## 2027-01-01 Patch 304 — Chromium browser gameplay smoke test
+- [x] Add pinned Playwright tooling and a dedicated browser-test command.
+- [x] Serve the current game locally for browser automation without changing gameplay code.
+- [x] Cover load, fighter selection, match start, movement, keyboard Punch/hit resolution, round end, second-round progression, and full-match replay in Chromium.
+- [x] Capture page/console errors and retain failure screenshots/traces.
+- [x] Add the browser test to the main GitHub Actions workflow and upload diagnostics when available.
+- [ ] Confirm the full workflow succeeds on the final Patch 304 HEAD; earlier setup-node cache failure was fixed by removing cache configuration because no npm lockfile is committed.
+- [x] Preserve the existing arena renderer and neutral line-drawn test dummies; no stage or fighter art was modified.
+- Next smallest task: add desktop/mobile viewport and touch-control browser coverage, then expand AI-mode smoke coverage.
