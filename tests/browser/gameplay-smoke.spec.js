@@ -1,0 +1,69 @@
+import { test, expect } from "@playwright/test";
+
+test("loads, selects fighters, starts a match, moves, attacks, ends a round and replays", async ({ page }) => {
+  const pageErrors = [];
+  const consoleErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+
+  await page.goto("/");
+  await expect(page).toHaveTitle("Ghoniemy Fight Reborn");
+  await expect(page.locator("#setup")).toBeVisible();
+  await expect(page.locator("#fighter-preview")).toBeVisible();
+  await page.locator("#select-p1").selectOption("volt");
+  await page.locator("#select-p2").selectOption("ember");
+  await expect(page.locator("#preview-p1-name")).toHaveText("VOLT");
+  await expect(page.locator("#preview-p2-name")).toHaveText("EMBER");
+
+  await page.locator("#start-match").click();
+  await expect(page.locator("#setup")).toBeHidden();
+  await expect(page.locator("#game-shell")).toBeVisible();
+  await expect(page.locator("#round-label")).toHaveText("ROUND 1");
+  await expect(page.locator("#p1-name")).toHaveText("VOLT");
+  await expect(page.locator("#p2-name")).toHaveText("EMBER");
+
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  const beforeMove = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x);
+  await page.keyboard.down("d");
+  await page.waitForTimeout(220);
+  await page.keyboard.up("d");
+  const afterMove = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x);
+  expect(afterMove).toBeGreaterThan(beforeMove);
+
+  async function winRound() {
+    await page.evaluate(() => {
+      const [first, second] = window.GhoniemyFoundation.match.fighters;
+      first.x = 450;
+      second.x = 500;
+      first.vx = 0;
+      second.vx = 0;
+      first.action = "idle";
+      first.cooldown = 0;
+      second.health = 1;
+      second.defeated = false;
+    });
+    await page.keyboard.press("f");
+    await expect(page.locator("#match-status")).toContainText("ROUND");
+    await expect(page.locator("#continue-match")).toBeVisible();
+  }
+
+  await winRound();
+  await expect(page.locator("#continue-match")).toHaveText("CONTINUE");
+  await page.locator("#continue-match").click();
+  await expect(page.locator("#round-label")).toHaveText("ROUND 2");
+  await expect(page.locator("#match-status")).toHaveText("FIGHT IN PROGRESS");
+
+  await winRound();
+  await expect(page.locator("#match-status")).toContainText("WINS THE MATCH");
+  await expect(page.locator("#continue-match")).toHaveText("PLAY AGAIN");
+  await page.locator("#continue-match").click();
+  await expect(page.locator("#round-label")).toHaveText("ROUND 1");
+  await expect(page.locator("#match-status")).toHaveText("FIGHT IN PROGRESS");
+  await expect(page.locator("#p1-wins")).toHaveText("0");
+  await expect(page.locator("#p2-wins")).toHaveText("0");
+
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});
