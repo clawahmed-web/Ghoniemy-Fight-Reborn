@@ -20,11 +20,12 @@ PNG_SIGNATURE = bytes.fromhex("89504e470d0a1a0a")
 
 
 def validate_png(data: bytes) -> str | None:
-    """Validate PNG chunk boundaries, CRCs, required chunks and exact EOF."""
+    """Validate PNG chunk boundaries, CRCs, required chunks, order and exact EOF."""
     if not data.startswith(PNG_SIGNATURE):
         return "invalid PNG signature"
     offset = len(PNG_SIGNATURE)
     seen_ihdr = seen_idat = seen_iend = False
+    idat_sequence_ended = False
     while offset < len(data):
         if len(data) - offset < 12:
             return "truncated PNG chunk header"
@@ -47,7 +48,11 @@ def validate_png(data: bytes) -> str | None:
             seen_ihdr = True
         elif chunk_type == b"IHDR":
             return "PNG contains more than one IHDR chunk"
+        if seen_idat and chunk_type not in (b"IDAT", b"IEND"):
+            idat_sequence_ended = True
         if chunk_type == b"IDAT":
+            if idat_sequence_ended:
+                return "PNG IDAT chunks must be consecutive"
             seen_idat = True
         if chunk_type == b"IEND":
             if length != 0:
