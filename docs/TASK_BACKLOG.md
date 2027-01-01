@@ -252,6 +252,14 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 ## 2027-01-02 Patch 311 — Player 2 knockback browser regression
 - [x] Extend the Player 2 Punch browser test to assert that a confirmed hit moves the defender backward.
 - [x] Extend Player 2 Kick and Special Attacks coverage to assert both health reduction and live knockback movement.
-- [ ] Confirm the full GitHub Actions workflow, including Chromium browser smoke tests, on commit `ed52f6fb0ce163651e0d6da5504a22dd9a307336` (run #476 was still installing Chromium at handoff).
+- [x] Confirm the full GitHub Actions workflow, including real Chromium browser smoke tests, on commit `ed52f6fb0ce163651e0d6da5504a22dd9a307336` (run #476 passed).
 - [ ] Expand mobile touch QA to combat actions and confirm Player 2 touch parity.
 - No gameplay damage values, move names, character artwork, arena backgrounds, or line-dummy rendering changed.
+
+
+## 2027-01-02 Patch 312 — mobile touch combat browser coverage
+- [x] Add Chromium mobile-viewport coverage for touch Jump, Crouch and Block press/release state.
+- [x] Add live touch Punch, Kick and Special Attacks hit-resolution assertions, including release of each touch input.
+- [ ] Verify the new mobile touch combat test and full Node/Chromium workflow on commit `748a172320936f0247d79cf4121081e8b0d20c99`.
+- [ ] Add two-player touch layout/control ownership coverage after confirming the current single-player touch action set.
+- No gameplay code, damage values, move names, character art, arena backgrounds, or line-dummy rendering changed.
