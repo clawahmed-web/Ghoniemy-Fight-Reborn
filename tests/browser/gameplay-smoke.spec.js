@@ -170,3 +170,45 @@ test("mobile viewport exposes and operates touch controls", async ({ page }) => 
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });
+
+
+test("local two-player mode keeps both keyboard control sets independent", async ({ page }) => {
+  const pageErrors = [];
+  const consoleErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+
+  await page.goto("/");
+  await expect(page.locator("#mode-select")).toHaveValue("local");
+  await page.locator("#start-match").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.controls.aiControlled)).toBe(false);
+
+  const initial = await page.evaluate(() => ({
+    p1: window.GhoniemyFoundation.match.fighters[0].x,
+    p2: window.GhoniemyFoundation.match.fighters[1].x
+  }));
+
+  await page.locator("#game").focus();
+  await page.keyboard.down("d");
+  await expect.poll(
+    () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x)
+  ).toBeGreaterThan(initial.p1);
+  await page.keyboard.up("d");
+
+  await page.keyboard.down("ArrowLeft");
+  await expect.poll(
+    () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].x)
+  ).toBeLessThan(initial.p2);
+  await page.keyboard.up("ArrowLeft");
+
+  await expect.poll(() => page.evaluate(() => ({
+    p1Down: window.GhoniemyFoundation.input.isDown("d"),
+    p2Down: window.GhoniemyFoundation.input.isDown("arrowleft")
+  }))).toEqual({ p1Down: false, p2Down: false });
+
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});
