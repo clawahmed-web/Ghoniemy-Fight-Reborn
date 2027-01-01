@@ -1,7 +1,8 @@
 {
   "character": "Nadeen",
   "card": "006 Victory",
-  "status": "DRAFT_PENDING_USER_APPROVAL",
+  "status": "APPROVED",
+  "approved": true,
   "frames": 6,
   "format": "six individual transparent PNG files",
   "reference": "Nadeen Character Base 001 APPROVED",
@@ -13,10 +14,6 @@
     "F05: chest-level fist pump",
     "F06: relaxed satisfied stance"
   ],
-  "notes": [
-    "Same approved Nadeen design and comic-game style.",
-    "Silhouette alpha cut; no square or rectangular background crop.",
-    "PNG only; no GIF.",
-    "Preview checkerboard is for visibility only; individual frame files have transparent backgrounds."
-  ]
+  "gif": false,
+  "approval_note": "User explicitly approved all seven Nadeen cards."
 }
