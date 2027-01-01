@@ -121,3 +121,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - Confirmed Tests run #288 passed on the exact pre-documentation HEAD `c06206f1b88cf52269008e7d368dbe1c6ff0223b`; `node --check src/main.js` and `npm test` both passed.
 - No new gameplay behavior or artwork was introduced in this documentation-only increment.
 - Next smallest code task: add browser-level smoke coverage for character selection and a complete round in the existing browser game, without substituting unit tests for real-browser QA.
+
+
+## 2027-01-01 named move preview
+- [x] Show the exact established move labels `Punch`, `Kick`, and `Special Attacks` in both fighter attack previews.
+- [x] Keep multi-hit preview totals based on `damage × hitCount` without changing combat damage.
+- [x] Update the initial HTML preview copy and regression tests for Ghoniemy and temporary test fighters.
+- [ ] Verify the source and regression changes with GitHub Actions on the latest pushed HEAD.
+- [ ] Real-browser gameplay smoke tests remain outstanding.
