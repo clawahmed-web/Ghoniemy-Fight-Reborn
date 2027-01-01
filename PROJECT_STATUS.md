@@ -57,3 +57,10 @@
 - Updated `.github/workflows/sprite-asset-intake.yml` so edits to `tests/test_asset_queue.py` trigger the intake workflow, which already executes the Python packager regression suite.
 - This closes a CI path-filter gap: the tests were present in the workflow but test-only changes did not previously match the push paths.
 - Verification of the new HEAD's workflow run is pending; do not infer success from the previous run.
+
+
+## 2027-01-01 PNG intake structure validation
+- The unapproved sprite inbox packager now checks PNG chunk boundaries, per-chunk CRCs, a valid first IHDR with positive dimensions, at least one IDAT, an empty IEND, and no trailing bytes.
+- Replaced the prior signature-only test fixture with a structurally valid 1x1 RGBA PNG and added a truncated-PNG rejection regression.
+- These checks validate PNG container structure, not full pixel decompression, visual quality, or alpha transparency.
+- GitHub Actions verification on the resulting HEAD is pending. Browser gameplay QA remains unconfirmed.
