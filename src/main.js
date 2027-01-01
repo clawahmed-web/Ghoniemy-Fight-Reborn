@@ -26,7 +26,7 @@ const canvas=$("game"),ctx=canvas.getContext("2d",{alpha:false});
 const stage=new Stage(),input=new InputManager(),scenes=new SceneManager(),assets=new AssetRegistry(),camera=new Camera2D();
 const viewport=new Viewport({logicalWidth:960,logicalHeight:540});
 const controls=createPlayerController();
-let match,mode="local",ai,elapsed=0,enterWasDown=false;
+let match,mode="local",ai,elapsed=0,enterWasDown=false,updateCount=0;
 const impactFeedback=createImpactFeedback();
 const touchControlsCleanup=bindTouchControls(input,$("touch-controls"));
 const comboTracker=createComboTracker();
@@ -72,7 +72,7 @@ $("back-setup").addEventListener("click",()=>{$("game-shell").hidden=true;$("set
 $("mode-select").addEventListener("change",()=>{$("difficulty-wrap").hidden=$("mode-select").value!=="ai"});
 const loop=new GameLoop({
  update:dt=>{
-  elapsed+=dt;scenes.update(dt);updateImpactFeedback(impactFeedback,dt);
+  updateCount+=1;elapsed+=dt;scenes.update(dt);updateImpactFeedback(impactFeedback,dt);
   const enter=input.isDown("enter");
   if(match&&enter&&!enterWasDown){
    if(match.status==="round-over")resetRound(match);
@@ -90,7 +90,7 @@ const loop=new GameLoop({
   scenes.render(ctx,{width:960,height:540});
  }
 });
-window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,controls,get match(){return match},roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch,updateRoundPresentation}),createAIController,updateAI});
+window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,controls,get updateCount(){return updateCount},get match(){return match},roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch,updateRoundPresentation}),createAIController,updateAI});
 loop.start();
 void loadSpriteManifest("./src/systems/asset-manifest.json",assets).then(report=>{window.GhoniemySpriteLoadReport=report}).catch(error=>{window.GhoniemySpriteLoadReport={loaded:[],failed:[{id:"manifest",reason:error.message}],skipped:[]}});
 window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect();touchControlsCleanup()},{once:true});
