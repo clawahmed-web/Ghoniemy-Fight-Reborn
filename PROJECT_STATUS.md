@@ -57,5 +57,5 @@
 ## 2027-01-01 PNG IDAT ordering
 - Updated `scripts/build_asset_queue.py` to reject an IDAT chunk that appears after a non-IDAT chunk has ended the image-data sequence.
 - Added regression cases proving adjacent split IDAT chunks remain accepted and an intervening ancillary chunk causes rejection.
-- The Python intake tests and cumulative archive workflow have not yet run on this update; wait for the new GitHub Actions result.
+- Sprite Asset Intake run #12 passed the Python packager regression suite and cumulative archive/artifact steps on commit `032ad523`; Tests run #282 passed on commit `6b03283`.
 - No production sprite or stage artwork was changed.
