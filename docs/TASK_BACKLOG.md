@@ -212,3 +212,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Make the replay status assertion case-insensitive; no gameplay code or assets changed.
 - [ ] Verify the full Chromium sequence (fighter selection, match start, movement, Punch/hit, both round transitions, replay and zero page/console errors) on the new main HEAD.
 - [ ] Do not mark Browser QA complete until the new workflow is green.
+
+## 2027-01-02 multi-pointer touch input hardening
+- [x] Preserve a touch action while multiple pointers remain on the same touch button.
+- [x] Ignore duplicate pointer-down and unknown pointer-up/cancel events.
+- [x] Release the action on the final pointer-up, pointer-cancel, lost capture, or page cleanup.
+- [x] Add unit tests for simultaneous pointers, duplicate/unknown pointer events, cancellation, and cleanup.
+- [ ] Verify Node and Chromium workflows on the resulting HEAD; no successful Actions run has been returned yet.
+- Next: add a browser-level CPU-mode smoke test for Easy/Normal/Hard, and then verify the full CI workflow. Keep the branch unmerged.
