@@ -204,3 +204,12 @@
 - Commit: `748a172320936f0247d79cf4121081e8b0d20c99`.
 - Full GitHub Actions verification is pending; no claim of successful mobile browser QA until the new run passes.
 - No gameplay source, damage values, character art, stage backgrounds or renderer code changed.
+
+
+## 2027-01-02 Patch 313 — hybrid cinematic main menu (pending CI)
+- Added a dedicated first-entry main menu with Quick Fight and Character Select actions.
+- Quick Fight starts the current default local match without changing fighter definitions or combat rules; Character Select opens the existing setup screen.
+- Applied a hybrid fighting-game visual treatment using the existing gold/steel palette with restrained red/cyan accents, angled panel geometry, and responsive layout.
+- Kept the current arena, fighter renderer, temporary test dummies, roster selectors, and combat HUD unchanged.
+- Updated Chromium smoke tests to enter through the new menu.
+- Validation status: pending GitHub Actions on this branch; do not mark Patch 313 complete until Node and Chromium suites pass.
