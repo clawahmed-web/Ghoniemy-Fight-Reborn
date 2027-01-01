@@ -1,7 +1,7 @@
 name: Tests
 on:
   push:
-    branches: [main, feature/character-animation-gallery, assets/nadeen-approved-upload]
+    branches: [main, feature/character-animation-gallery, assets/nadeen-approved-upload, assets/yasmin-approved-upload]
   pull_request:
     branches: [main, feature/character-animation-gallery, assets/nadeen-approved-upload]
 jobs:
