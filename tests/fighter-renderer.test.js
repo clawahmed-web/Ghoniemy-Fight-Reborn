@@ -17,7 +17,7 @@ test("keeps procedural rendering when a sprite animation is unavailable",()=>{co
 test("advances registered walk sprite clips using match elapsed time",()=>{const c=context(),draws=[];c.drawImage=(...args)=>draws.push(args);const image={};const assets={getSpriteSheet(key,name){return name==="walk"?{image,definition:{frameWidth:32,frameHeight:48,frameCount:6,fps:10,loop:true,columns:6}}:null}};const fighter={id:"player-1",characterId:"ghoniemy",x:200,facing:1,action:"idle",vx:180};drawFighters(c,[fighter],{assets,time:0.01});drawFighters(c,[fighter],{assets,time:0.31});assert.equal(draws.length,2);assert.equal(draws[0][1],0);assert.equal(draws[1][1],96);assert.equal(draws[0][5],-48);assert.equal(draws[0][7],96)});
 
 
-test("prioritizes registered defeat and victory clips over locomotion",()=>{const names=[],draws=[];const c=context();c.drawImage=(...args)=>draws.push(args);const assets={getSpriteSheet(key,name){names.push(name);return{image:{},definition:{frameWidth:32,frameHeight:48,frameCount:4,fps:10,loop:false,columns:4}}}};drawFighters(c,[{id:"ghoniemy",characterId:"ghoniemy",x:200,facing:1,action:"idle",defeated:true,actionTime:0.2}],{assets});drawFighters(c,[{id:"ghoniemy",characterId:"ghoniemy",x:300,facing:1,action:"idle",victorious:true,actionTime:0.3}],{assets});assert.deepEqual(names,["defeat","victory"]);assert.equal(draws.length,2)});
+test("prioritizes registered defeat and victory clips over locomotion",()=>{const names=[],draws=[];const c=context();c.drawImage=(...args)=>draws.push(args);const assets={getSpriteSheet(key,name){names.push(name);return{image:{},definition:{frameWidth:32,frameHeight:48,frameCount:4,fps:10,loop:false,columns:4}}}};drawFighters(c,[{id:"ghoniemy",characterId:"ghoniemy",x:200,facing:1,action:"idle",defeated:true,actionTime:0.2}],{assets});drawFighters(c,[{id:"ghoniemy",characterId:"ghoniemy",x:300,facing:1,action:"idle",victorious:true,actionTime:0.3}],{assets});assert.deepEqual(names,["idle","defeat","idle","victory"]);assert.equal(draws.length,2)});
 
 
 test("routes every supported combat and terminal action to its sprite clip", () => {
@@ -37,7 +37,7 @@ test("routes every supported combat and terminal action to its sprite clip", () 
   { characterId: "ghoniemy", x: 700, action: "idle", defeated: true, actionTime: 0.2 }
  ];
  drawFighters(c, fighters, { assets, time: 1 });
- assert.deepEqual(names, ["punch", "kick", "pistol", "hit", "block", "victory", "defeat"]);
+ assert.deepEqual(names, ["idle", "punch", "idle", "kick", "idle", "pistol", "idle", "hit", "idle", "block", "idle", "victory", "idle", "defeat"]);
 });
 
 test("uses neutral line-dummy placeholders with readable labels until approved art exists", () => {
@@ -64,7 +64,7 @@ test("routes Nadeen's approved Khod Box, Kick, Energy Wave and Victory clips", (
   { characterId: "nadeen", x: 400, action: "idle", victorious: true, actionTime: 0.2 }
  ];
  drawFighters(c, fighters, { assets, time: 1 });
- assert.deepEqual(names, ["khodBox", "kick", "ability", "victory"]);
+ assert.deepEqual(names, ["idle", "khodBox", "idle", "kick", "idle", "ability", "idle", "victory"]);
 });
 
 
