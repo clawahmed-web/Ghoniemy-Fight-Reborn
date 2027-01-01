@@ -77,3 +77,9 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 ## 2027-01-01 combo maintenance atomicity regression
 - [x] Added a regression test proving timestamp rollback is validated across all active combo entries before any expired entry is removed.
 - [ ] Verify the regression with the full GitHub Actions test workflow.
+
+
+## 2027-01-01 sprite manifest integrity preflight
+- [x] Add a dependency-free Node test that parses the production sprite manifest, validates each registered relative source path remains inside the repository, confirms each PNG exists and has a valid PNG signature, and checks frame-grid dimensions against the decoded PNG header dimensions.
+- [ ] Verify the new manifest integrity test and complete suite with GitHub Actions.
+- [ ] Continue with real-browser smoke testing; this Node preflight is not a substitute for browser QA.
