@@ -220,3 +220,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Verify the complete Node and Chromium workflow on the final main HEAD; earlier main run #370 failed on the hidden-state regression.
 - [ ] Keep PRs #1 and #2 unmerged pending explicit approval; PR #3 contains the same isolated hidden-state CSS correction and remains open.
 - [ ] Expand mobile QA to jump, crouch, block, Punch, Kick and Special Attacks after the movement test is green.
+
+
+## 2027-01-01 local two-player browser coverage
+- [x] Add a Chromium smoke test for Local Two-Player mode with CPU disabled.
+- [x] Verify Player 1 movement using D and Player 2 movement using ArrowLeft independently.
+- [x] Verify both keyboard inputs release without remaining pressed.
+- [ ] Verify this new browser test and the complete workflow on the pushed HEAD.
+- [ ] Extend browser coverage to Player 2 attacks/blocking and touch-control parity; this increment only covers independent movement and key release.
