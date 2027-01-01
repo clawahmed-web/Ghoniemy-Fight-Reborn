@@ -1,0 +1,106 @@
+name: Import Approved Nadeen Sprite Pack
+
+on:
+  push:
+    paths:
+      - "assets/incoming/nadeen-approved-pack.zip"
+  workflow_dispatch:
+    inputs:
+      archive_path:
+        description: "Path to the approved Nadeen ZIP committed to this branch"
+        required: true
+        default: "assets/incoming/nadeen-approved-pack.zip"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-nadeen-approved-sprite-pack
+  cancel-in-progress: false
+
+jobs:
+  import-approved-pack:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the Nadeen asset branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate and extract approved Nadeen assets
+        env:
+          ARCHIVE_PATH: ${{ github.event.inputs.archive_path || 'assets/incoming/nadeen-approved-pack.zip' }}
+        run: |
+          set -euo pipefail
+          test -f "$ARCHIVE_PATH"
+          python -m pip install --disable-pip-version-check Pillow
+          python - <<'PY'
+          import os, zipfile
+          from pathlib import Path
+          from PIL import Image
+
+          archive = Path(os.environ["ARCHIVE_PATH"])
+          destination = Path("assets/characters/nadeen/approved")
+          allowed_prefixes = (
+              "Nadeen/Character_Base_001/",
+              "Nadeen/Idle_Card_001/",
+              "Nadeen/Walk_Card_002/",
+              "Nadeen/Run_Card_003/",
+              "Nadeen/Khod_Box_Card_004/",
+          )
+          allowed_suffixes = {".png", ".json", ".md"}
+          destination.mkdir(parents=True, exist_ok=True)
+
+          with zipfile.ZipFile(archive) as z:
+              entries = [i for i in z.infolist() if not i.is_dir()]
+              if not entries:
+                  raise SystemExit("Archive is empty")
+              seen = set()
+              for item in entries:
+                  rel = Path(item.filename)
+                  normalized = rel.as_posix()
+                  if rel.is_absolute() or ".." in rel.parts or not rel.parts:
+                      raise SystemExit(f"Unsafe archive path: {normalized}")
+                  if not normalized.startswith(allowed_prefixes):
+                      raise SystemExit(f"Unapproved Nadeen asset excluded: {normalized}")
+                  if rel.suffix.lower() not in allowed_suffixes:
+                      raise SystemExit(f"Unsupported file type: {normalized}")
+                  if normalized in seen:
+                      raise SystemExit(f"Duplicate archive path: {normalized}")
+                  seen.add(normalized)
+                  target = destination / rel
+                  if target.exists():
+                      raise SystemExit(f"Refusing to overwrite existing asset: {target}")
+              for item in entries:
+                  rel = Path(item.filename)
+                  target = destination / rel
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(item) as src, target.open("xb") as out:
+                      out.write(src.read())
+
+          pngs = sorted(destination.rglob("*.png"))
+          if not pngs:
+              raise SystemExit("No PNG assets extracted")
+          for path in pngs:
+              with Image.open(path) as im:
+                  im.verify()
+              with Image.open(path) as im:
+                  if im.format != "PNG":
+                      raise SystemExit(f"Not a PNG: {path}")
+                  if im.mode not in ("RGBA", "LA") and "transparency" not in im.info:
+                      raise SystemExit(f"PNG has no transparency channel: {path}")
+          print(f"Validated {len(pngs)} transparent PNG files")
+
+      - name: Commit imported Nadeen assets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/characters/nadeen/approved
+          if git diff --cached --quiet; then
+            echo "No new approved Nadeen assets to import."
+            exit 0
+          fi
+          git commit -m "Import approved Nadeen sprite assets"
+          git push origin "HEAD:refs/heads/${{ github.ref_name }}"
