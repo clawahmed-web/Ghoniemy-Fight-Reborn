@@ -192,3 +192,10 @@
 - Browser test coverage includes fighter selection and approved sprite previews before match start, match launch, keyboard movement and attack, round completion, replay/reset, plus mobile and desktop layout checks.
 - This verifies the automated Chromium scenarios only; it is not a substitute for human visual QA or a full device/input compatibility review.
 - No new move choreography or artwork was introduced. The branch remains separate; no merge to `main` was performed.
+
+## 2027-01-01 roster copy and gallery playback refinement
+- Corrected the fighter-select introduction so it identifies Ghoniemy, Nadeen and Yasmin as fighters with approved character art, and Ember, Volt and Onyx as temporary test fighters.
+- Added a Chromium assertion for the approved-versus-temporary roster wording. Tests run #429 passed, including Node tests and the real Chromium browser smoke tests, on commit `5a21d9b64ef6954532b57064ba196a87202cc81d`.
+- Fixed animation gallery playback to advance using the requestAnimationFrame timestamp delta rather than assuming exactly 60 callbacks per second. Playback is now independent of 60/120/144 Hz refresh rates, with a delta cap to avoid a large jump after a paused/background tab.
+- This is a playback-timing correction only; it does not change sprite assets, animation frame order, fps metadata, combat timing, hitboxes or move choreography.
+- CI for the gallery playback refinement is pending and must be checked against its exact commit before marking it verified.
