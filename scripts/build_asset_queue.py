@@ -25,12 +25,15 @@ def main() -> int:
     inbox = root / "assets" / "inbox"
     output = args.output if args.output.is_absolute() else root / args.output
     output.parent.mkdir(parents=True, exist_ok=True)
-    files = sorted(p for p in inbox.rglob("*") if p.is_file() and p.name != ".gitkeep") if inbox.exists() else []
+    files = sorted(
+        p for p in inbox.rglob("*")
+        if p.is_file() and p.name not in {".gitkeep", "README.md"}
+    ) if inbox.exists() else []
     entries, errors = [], []
     for path in files:
         rel, suffix, data = path.relative_to(root).as_posix(), path.suffix.lower(), path.read_bytes()
         if suffix not in IMAGE_SIGNATURES:
-            errors.append(f"{rel}: unsupported type; use PNG, JPG/JPEG, or WEBP")
+            errors.append(f"{rel}: unsupported asset type; use PNG, JPG/JPEG, or WEBP")
         elif not IMAGE_SIGNATURES[suffix](data):
             errors.append(f"{rel}: image signature does not match {suffix}")
         else:
