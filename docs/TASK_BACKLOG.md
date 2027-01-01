@@ -212,3 +212,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Make the replay status assertion case-insensitive; no gameplay code or assets changed.
 - [ ] Verify the full Chromium sequence (fighter selection, match start, movement, Punch/hit, both round transitions, replay and zero page/console errors) on the new main HEAD.
 - [ ] Do not mark Browser QA complete until the new workflow is green.
+
+
+## 2027-01-01 mobile viewport and touch smoke coverage
+- [x] Restore the global `[hidden]` CSS rule after Chromium exposed that `#difficulty-wrap` stayed visible in local mode despite its hidden attribute.
+- [x] Add a Playwright mobile-viewport test for touch-control visibility, pointer press/release state, and movement through the production touch-input bridge.
+- [ ] Verify the complete Node and Chromium workflow on the final main HEAD; earlier main run #370 failed on the hidden-state regression.
+- [ ] Keep PRs #1 and #2 unmerged pending explicit approval; PR #3 contains the same isolated hidden-state CSS correction and remains open.
+- [ ] Expand mobile QA to jump, crouch, block, Punch, Kick and Special Attacks after the movement test is green.
