@@ -88,7 +88,7 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 
 ## 2027-01-01 sprite intake workflow trigger coverage
 - [x] Include `tests/test_asset_queue.py` in the Sprite Asset Intake workflow push-path filter so changes to the packager regression tests execute the workflow that runs them.
-- [ ] Verify the workflow on the latest pushed HEAD; confirm both the intake packaging job and Python regression tests succeed.
+- [x] Sprite Asset Intake run #12 passed the Python packager regression suite and cumulative archive/artifact steps on commit `032ad523`.
 
 ## 2027-01-01 PNG intake structure validation
 - [x] Replace signature-only PNG acceptance in the unapproved sprite inbox packager with chunk-boundary, CRC, IHDR dimensions, IDAT, IEND and exact-EOF checks.
