@@ -82,4 +82,4 @@
 - Multi-hit Special Attacks continue to show total potential damage (`damage × hitCount`); Ghoniemy therefore previews `Punch 11 · Kick 16 · Special Attacks 24`.
 - Updated initial HTML preview text so the first render matches the selected default fighters, then updated regression expectations for Ghoniemy and the temporary fighters.
 - No combat values, character identities, move definitions, assets, or artwork changed.
-- CI verification for this increment is pending; do not treat the preceding Tests run #291 as covering these new commits.
+- GitHub Actions Tests run #292 initially failed because it ran after the source change but before the regression expectations were updated; both failures were stale expected strings, not runtime/syntax errors. Tests run #293 passed after the updated assertions on commit `d95b6978b2ac6cf50b8d4e556e3be6787302338f`; run #294 also passed after the HTML initial-state update on `a36581525bcb84fbdf8fb62c3dae9a55cca6b177`. Run #295 passed after this status entry was added. Run #296 for the subsequent backlog-only handoff was still in progress at the last check.
