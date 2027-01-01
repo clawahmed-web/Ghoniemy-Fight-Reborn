@@ -272,3 +272,10 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - Updated the assertion to verify velocity remains positive and is reduced by normal friction, while the AI seed remains unchanged and no action starts.
 - This is a test correction; gameplay code and AI behavior are unchanged.
 - [x] Verify syntax, full Node suite, Chromium installation and browser smoke tests on `7b5faad960c12db3584b3aba9dcba415d4cddd27` (Tests run #457 passed).
+
+
+## 2027-01-02 AI attack recovery regression
+- [x] Add a regression ensuring an AI attack decision cannot bypass the fighter's active recovery cooldown.
+- [x] Assert the fighter remains idle and the cooldown remains active when the selected attack is rejected by the combat controller.
+- [x] Test-only increment; no combat or AI implementation changed.
+- [ ] Verify Node and Chromium workflows on this commit before closing the task.
