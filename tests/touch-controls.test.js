@@ -57,3 +57,41 @@ test("cleanup removes listeners and releases active input", () => {
 test("requires an input manager and a queryable root", () => {
   assert.throws(() => bindTouchControls({}, {}), /required/);
 });
+
+test("same touch button remains held until every pointer is released", () => {
+  const { button, pressed, input, root } = setup();
+  const cleanup = bindTouchControls(input, root);
+  button.fire("pointerdown", 11);
+  button.fire("pointerdown", 22);
+  button.fire("pointerup", 11);
+  assert.equal(pressed.has("f"), true);
+  assert.equal(button.attributes["aria-pressed"], "true");
+  button.fire("pointerup", 22);
+  assert.equal(pressed.has("f"), false);
+  assert.equal(button.attributes["aria-pressed"], "false");
+  cleanup();
+});
+
+test("unknown and duplicate pointer events do not release an active touch", () => {
+  const { button, pressed, input, root } = setup();
+  const cleanup = bindTouchControls(input, root);
+  button.fire("pointerdown", 7);
+  button.fire("pointerdown", 7);
+  button.fire("pointerup", 99);
+  assert.equal(pressed.has("f"), true);
+  button.fire("pointerup", 7);
+  assert.equal(pressed.has("f"), false);
+  cleanup();
+});
+
+test("pointer cancellation releases only after the final active pointer", () => {
+  const { button, pressed, input, root } = setup();
+  const cleanup = bindTouchControls(input, root);
+  button.fire("pointerdown", 3);
+  button.fire("pointerdown", 4);
+  button.fire("pointercancel", 3);
+  assert.equal(pressed.has("f"), true);
+  button.fire("lostpointercapture", 4);
+  assert.equal(pressed.has("f"), false);
+  cleanup();
+});
