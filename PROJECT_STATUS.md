@@ -192,3 +192,15 @@
 - Commit: `ed52f6fb0ce163651e0d6da5504a22dd9a307336`.
 - GitHub Actions run #476: dependency installation, `node --check src/main.js`, and `npm test` passed; Chromium installation was still in progress at this handoff. Do not claim browser smoke coverage passed until the run completes successfully.
 - No gameplay code, damage values, move names, character artwork, arena backgrounds, stage layers, parallax, or line-dummy rendering changed.
+
+
+## 2027-01-02 Patch 311 — completed browser verification
+- GitHub Actions Tests run #476 passed on commit `ed52f6fb0ce163651e0d6da5504a22dd9a307336`.
+- Confirmed `npm install`, `node --check src/main.js`, `npm test`, Chromium installation, and the full real-browser gameplay smoke suite all completed successfully.
+- Player 2 Punch, Kick and Special Attacks now have browser assertions for both health reduction and live knockback movement.
+
+## 2027-01-02 Patch 312 — mobile touch combat coverage
+- Added a Chromium mobile-viewport test for touch Jump, Crouch, Block, Punch, Kick and Special Attacks, checking live state/hit resolution and input release.
+- Commit: `748a172320936f0247d79cf4121081e8b0d20c99`.
+- Full GitHub Actions verification is pending; no claim of successful mobile browser QA until the new run passes.
+- No gameplay source, damage values, character art, stage backgrounds or renderer code changed.
