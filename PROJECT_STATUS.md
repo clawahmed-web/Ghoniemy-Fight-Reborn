@@ -24,7 +24,7 @@
 - Camera follow validates target/smoothing values, validates and copies world bounds, clamps correctly when the world is smaller than the viewport, and supports clearing bounds
 - Camera follow is connected to the live match and tracks the midpoint between both fighters across an extended arena, clamping at world edges while stage rendering remains screen-space with parallax
 - Automated test coverage for core combat, player controls, HUD, fighter rendering, AI, camera, stage, sprite loading and combat rules
-- Five original Ghoniemy source sheets are preserved unchanged and registered for idle, walk, jump, crouch and block
+- The five original Ghoniemy source sheets were deleted from `main` on 2027-01-01 at the user's explicit request; no production sprite sheets are currently present or registered
 - Sprite loader supports per-clip source images, frame metadata, decode failure isolation and manifest validation
 - Hit, victory and defeat animation clocks and state routing are integrated; matching approved artwork remains pending
 - Round and full-match reset clear transient combat and terminal presentation state
@@ -39,7 +39,7 @@
 
 ## Temporary roster
 - EMBER, VOLT and ONYX remain temporary vector-rendered test fighters, not canonical legacy characters or final art.
-- Ghoniemy is available as a selectable fighter with the approved combat definition and five original source-sheet animations.
+- Ghoniemy is available as a selectable fighter with the approved combat definition; sprite art currently falls back to procedural rendering because the original source sheets were deleted at the user's request.
 
 ## Verification boundary
 - GitHub Actions Tests run #288 completed successfully on the current pre-documentation HEAD `c06206f1b88cf52269008e7d368dbe1c6ff0223b`.
@@ -90,3 +90,10 @@
 - Added duplicate-ID detection and required match/mode/difficulty/touch-control hook checks, including both health-bar accessibility labels.
 - GitHub Actions Tests run #301 passed on code-test HEAD `6200193f18aa0c0b1342ba46dfc3c5e03c4b3102`; `node --check src/main.js` and `npm test` both passed.
 - This is a static DOM contract regression test, not a real-browser gameplay test; Browser QA remains outstanding.
+
+
+## 2027-01-01 user-directed source-sheet removal and recovery patch
+- The user explicitly requested removal of the five original Ghoniemy source sheets; all five were deleted from `main` in commits ending `7f5aa2a`, `f355194`, `2191ab9`, `49211ed`, and `9d79854`.
+- The deletion left stale manifest entries and caused Tests run #308 to fail: 120 passed, 1 failed because the integrity test attempted to read the deleted idle PNG.
+- Recovery patch clears the stale sprite registrations and updates integrity coverage to explicitly permit an empty manifest while procedural fighter rendering remains the fallback.
+- New approved sprite sheets must be added only after review and explicit approval; no art is claimed complete.
