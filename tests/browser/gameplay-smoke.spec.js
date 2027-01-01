@@ -26,7 +26,7 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
 
   await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.loop.running)).toBe(true);
-  await page.locator("#game").click({ position: { x: 20, y: 20 } });
+  await page.locator("#game").focus();
   const beforeMove = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x);
   await page.keyboard.down("d");
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(true);
