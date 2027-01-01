@@ -1,0 +1,16 @@
+{
+  "character": "Yasmin",
+  "card": "005 — Front Kick",
+  "status": "DRAFT_PENDING_APPROVAL",
+  "frames": 6,
+  "format": "six individual transparent PNGs; no GIF",
+  "sequence": [
+    "Guard",
+    "Knee lift",
+    "Kick extension",
+    "Full extension",
+    "Retract",
+    "Return to guard"
+  ],
+  "crop_method": "individual alpha-silhouette crop per sprite cell"
+}

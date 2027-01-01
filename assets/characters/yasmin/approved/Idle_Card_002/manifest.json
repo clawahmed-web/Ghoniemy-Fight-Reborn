@@ -1,0 +1,16 @@
+{
+  "character": "Yasmin",
+  "card": "002 Idle Animation",
+  "status": "DRAFT_PENDING_APPROVAL",
+  "frames": 6,
+  "format": "six separate transparent PNG files; no GIF",
+  "sequence": [
+    "neutral stance",
+    "gentle inhale",
+    "slight chest rise",
+    "soft blink at peak",
+    "gentle exhale",
+    "return to neutral"
+  ],
+  "crop": "six independently cropped character silhouettes; background checkerboard and title/labels excluded"
+}

@@ -1,0 +1,14 @@
+{
+  "character": "Yasmin",
+  "status": "APPROVED",
+  "approved_cards": [
+    "Character Base 001",
+    "Idle Animation 002",
+    "Walk Animation 003",
+    "Punch Animation 004",
+    "Kick Animation 005",
+    "Block Animation 006"
+  ],
+  "approved_card_count": 6,
+  "latest_approved_card": "Block Animation 006"
+}

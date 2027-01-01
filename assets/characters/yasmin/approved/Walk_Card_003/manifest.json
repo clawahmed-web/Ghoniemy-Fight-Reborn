@@ -1,0 +1,9 @@
+{
+  "character": "Yasmin",
+  "card": "003 Walk Animation",
+  "status": "DRAFT_PENDING_USER_APPROVAL",
+  "frames": 6,
+  "format": "individual transparent PNG files; no GIF",
+  "sequence": "six-frame walk cycle, alternating steps and arm swing",
+  "crop": "each grid cell tightly cropped to its own alpha bounds; no neighboring frame fragments"
+}
