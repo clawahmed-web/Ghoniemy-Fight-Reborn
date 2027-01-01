@@ -21,7 +21,7 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   await expect(page.locator("#setup")).toBeHidden();
   await expect(page.locator("#game-shell")).toBeVisible();
   await expect(page.locator("#round-label")).toHaveText("ROUND 1");
-  await expect(page.locator("#p1-name")).toHaveText("VOLT");
+  await expect(page.locator("#p1-name")).toHaveText("NADEEN");
   await expect(page.locator("#p2-name")).toHaveText("EMBER");
 
   await page.waitForFunction(() => Array.isArray(window.GhoniemySpriteLoadReport?.loaded));
