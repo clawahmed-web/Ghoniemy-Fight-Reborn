@@ -204,3 +204,31 @@ test("CPU mode exposes all difficulty levels and advances the opponent AI", asyn
   await page.locator("#mode-select").selectOption("local");
   await expect(page.locator("#difficulty-wrap")).toBeHidden();
 });
+
+
+test("touch and keyboard ownership coexist, including two simultaneous touch pointers", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#start-match").click();
+  await expect(page.locator("#game-shell")).toBeVisible();
+  const punch = page.locator('#touch-controls [data-game-key="f"]');
+
+  await page.keyboard.down("f");
+  await punch.evaluate(button => button.dispatchEvent(new PointerEvent("pointerdown", {
+    bubbles: true, cancelable: true, pointerId: 41, pointerType: "touch"
+  })));
+  await page.keyboard.up("f");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("f"))).toBe(true);
+
+  await punch.evaluate(button => button.dispatchEvent(new PointerEvent("pointerdown", {
+    bubbles: true, cancelable: true, pointerId: 42, pointerType: "touch"
+  })));
+  await punch.evaluate(button => button.dispatchEvent(new PointerEvent("pointerup", {
+    bubbles: true, cancelable: true, pointerId: 41, pointerType: "touch"
+  })));
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("f"))).toBe(true);
+
+  await punch.evaluate(button => button.dispatchEvent(new PointerEvent("pointerup", {
+    bubbles: true, cancelable: true, pointerId: 42, pointerType: "touch"
+  })));
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("f"))).toBe(false);
+});
