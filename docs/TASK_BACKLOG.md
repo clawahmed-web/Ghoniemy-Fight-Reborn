@@ -226,3 +226,9 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Start a match at each difficulty and verify that the CPU-controlled opponent advances toward Player 1.
 - [x] Verify that Local Two Players hides the CPU difficulty selector.
 - [ ] Wait for CI on the resulting branch HEAD before marking this scenario verified.
+
+## 2027-01-02 mixed-source and multi-pointer browser regression
+- [x] Add Chromium coverage for simultaneous keyboard and touch ownership of the same action.
+- [x] Add Chromium coverage for two pointer IDs on one touch control, ensuring the action remains held until the final release.
+- [ ] Confirm Node and Chromium workflow on current branch HEAD before marking input hardening verified.
+- [ ] Next gameplay task after CI: review AI difficulty behavior beyond approach movement, then test attacks/block decisions without changing combat balance unless separately approved.
