@@ -148,3 +148,11 @@
 - Updated the default callbacks in `src/core/game-loop.js` to call `globalThis.requestAnimationFrame` and `globalThis.cancelAnimationFrame`, preserving the global receiver.
 - Added a regression test that verifies both default callbacks execute with `globalThis` as their receiver.
 - The latest Chromium workflow must still confirm live movement and the full round/replay flow before Browser QA is marked complete.
+
+
+## 2027-01-01 Chromium round-result assertion follow-up
+- Re-audited current main HEAD, branches, recent commits, open PRs, CI runs, README, GAMEPLAY_SPEC, DEVELOPMENT_ROADMAP and this handoff before editing.
+- Current verified code HEAD before this status note: `33f3e0f5b676709b0e20b8987bfd57305be146dd`; only branch is `main`; no open PRs.
+- Tests run #354 passed `node --check src/main.js` and `npm test`, and Chromium confirmed movement from x=360 to x=440.75 with 28 fixed updates. The browser test failed because its second round-win assertion still expected the intermediate `Round over` state even though the second win correctly transitions to `WINS THE MATCH`.
+- Updated the browser smoke test to assert the first round-over state and the second match-complete state separately. This test-only correction is committed as `33f3e0f5b676709b0e20b8987bfd57305be146dd`; no successful browser rerun for this SHA has been observed yet.
+- Do not mark Patch 304 or browser gameplay QA complete until the updated Chromium run passes the complete round/replay sequence.
