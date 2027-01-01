@@ -198,3 +198,10 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add a Node regression test proving the default request/cancel callbacks preserve the global receiver.
 - [ ] Confirm the full Chromium smoke test passes on the latest HEAD, including movement, Punch/hit, both round transitions and replay.
 - [ ] Only mark Patch 304 complete after the latest Actions run is green.
+
+
+## 2027-01-01 Chromium round-result assertion follow-up
+- [x] Inspect failed Tests run #354: Node syntax and unit tests passed; Chromium movement passed; the browser flow failed because the second round win correctly produced match-complete status while the helper still expected round-over.
+- [x] Update the browser helper to accept the expected terminal status and assert round-over after round one, match-complete after round two.
+- [ ] Verify the corrected browser smoke test on HEAD `33f3e0f5b676709b0e20b8987bfd57305be146dd` or a later descendant; no successful run has been confirmed yet.
+- [ ] Only close Patch 304 after Chromium confirms movement, both round results, replay, and no page/console errors.
