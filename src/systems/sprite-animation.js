@@ -25,7 +25,12 @@ export function drawSpriteAnimation(ctx, image, definition, elapsedSeconds, x, y
   if (Array.isArray(image)) {
     const selected = image[frame.index];
     if (!selected) throw new RangeError("Sprite frame sequence is incomplete");
-    ctx.drawImage(selected, x, y, width, height);
+    const naturalWidth = selected.naturalWidth || width;
+    const naturalHeight = selected.naturalHeight || height;
+    const scale = Math.min(width / naturalWidth, height / naturalHeight);
+    const drawWidth = naturalWidth * scale;
+    const drawHeight = naturalHeight * scale;
+    ctx.drawImage(selected, x + (width - drawWidth) / 2, y + height - drawHeight, drawWidth, drawHeight);
   } else ctx.drawImage(image, frame.sx, frame.sy, frame.sw, frame.sh, x, y, width, height);
   return frame;
 }
