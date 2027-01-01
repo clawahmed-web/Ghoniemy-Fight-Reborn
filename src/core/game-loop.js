@@ -1,5 +1,5 @@
 export class GameLoop {
-  constructor({ update, render, step = 1 / 60, maxFrame = 0.25, requestFrame = requestAnimationFrame, cancelFrame = cancelAnimationFrame } = {}) {
+  constructor({ update, render, step = 1 / 60, maxFrame = 0.25, requestFrame = callback => globalThis.requestAnimationFrame(callback), cancelFrame = id => globalThis.cancelAnimationFrame(id) } = {}) {
     if (typeof update !== "function" || typeof render !== "function") throw new TypeError("GameLoop requires update and render callbacks");
     if (!(step > 0) || !(maxFrame >= step)) throw new RangeError("Invalid timing configuration");
     this.update = update;
