@@ -75,3 +75,14 @@ test("every registered animation points to a safe, present RGBA PNG with enough 
       `${characterId}/${clipId} frame rows exceed the PNG height`);
   }
 });
+
+test("manifest declares every asset group and the complete animation clip contract", () => {
+  for (const group of ["locations", "characters", "effects", "audio"]) {
+    assert.ok(manifest[group] && typeof manifest[group] === "object" && !Array.isArray(manifest[group]),
+      `manifest.${group} must be an object`);
+  }
+
+  const fields = manifest.spriteFormat.animationFields;
+  assert.deepEqual(fields, ["src", "frameWidth", "frameHeight", "frameCount", "fps", "loop", "columns"]);
+  assert.equal(new Set(fields).size, fields.length, "animation field names must be unique");
+});
