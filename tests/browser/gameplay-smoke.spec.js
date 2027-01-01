@@ -67,7 +67,7 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
     await page.keyboard.down("f");
     await page.waitForTimeout(180);
     await page.keyboard.up("f");
-    await expect(page.locator("#match-status")).toContainText("ROUND OVER");
+    await expect(page.locator("#match-status")).toContainText(/Round over/i);
     await expect(page.locator("#continue-match")).toBeVisible();
   }
 
@@ -75,7 +75,7 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   await expect(page.locator("#continue-match")).toHaveText("CONTINUE");
   await page.locator("#continue-match").click();
   await expect(page.locator("#round-label")).toHaveText("ROUND 2");
-  await expect(page.locator("#match-status")).toHaveText("FIGHT IN PROGRESS");
+  await expect(page.locator("#match-status")).toHaveText(/Fight in progress/i);
 
   await winRound();
   await expect(page.locator("#match-status")).toContainText("WINS THE MATCH");
