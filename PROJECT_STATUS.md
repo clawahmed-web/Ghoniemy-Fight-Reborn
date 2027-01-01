@@ -131,3 +131,11 @@
 - Actions runs #329 and #330 both passed the Node suite (123 tests) and Chromium installation, but the browser smoke test timed out waiting for `window.GhoniemyFoundation.match` after starting a match.
 - Moved the existing `window.GhoniemyFoundation` diagnostic/test surface to immediately before `loop.start()` so it is published before the animation loop begins. This is commit d0fb3c30c7cb1a14b58070e4c48713d85d84f3fa.
 - This is a test-observability ordering fix; gameplay rules and arena/dummy rendering remain unchanged. A fresh Chromium run is required before Patch 304 can be marked complete.
+
+
+## 2027-01-01 Patch 304 — movement smoke-test diagnosis
+
+- Rechecked current main HEAD and the latest Chromium workflow. Node syntax and unit tests passed, but Chromium failed because Player 1's x-position remained 360 after the D key was captured.
+- Added the existing player controller to the read-only `window.GhoniemyFoundation` diagnostic surface so browser failures can report the active input map, speed, action and velocity without changing combat behavior.
+- Updated the browser smoke test to click the visible arena before keyboard input and pass the recorded movement baseline into the browser polling callback.
+- The latest browser run must still prove movement and the complete round/replay sequence before Patch 304 can be marked complete. This patch is a diagnostic/test correction, not a claim that movement has been fixed.
