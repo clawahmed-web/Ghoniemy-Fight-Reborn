@@ -29,6 +29,8 @@ At chain cap, with combo and counter-hit active: 1.80 x 1.60 x 1.35 = x3.888 bef
 
 ## Official roster
 
+The roster contains ten characters. Grandma Yasmin has been added to the roster, but her gameplay definition is pending user input and is intentionally not assigned invented stats or moves here. See [the approved development roadmap](docs/DEVELOPMENT_ROADMAP.md).
+
 All characters without an explicitly stated armor value use armor multiplier 1.00.
 
 | Character | Health | Armor | Punch | Kick | Special |
@@ -63,7 +65,7 @@ All characters without an explicitly stated armor value use armor multiplier 1.0
 - At health below 30: apply a movement slow and show "آخر نفس!".
 - Finishing blow: slow motion and camera zoom.
 - Modes: solo vs CPU (Easy / Medium / Hard), local two-player, tournament, training, online room-code mode.
-- Character select shows 9 characters. "Grandma Yasmin" is hidden temporarily.
+- Character select target: 10 characters, including Grandma Yasmin. Her gameplay definition and card details are pending user input.
 
 ## Unresolved implementation values (do not invent)
 - Kamehameha active duration / tick count.
