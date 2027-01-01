@@ -250,3 +250,12 @@
 - These checks validate existing decisions; no AI difficulty tuning, combat balance, damage, hitboxes, move choreography, artwork, or arena rendering changed.
 - CI confirms automated scenarios only; physical-device testing and human visual QA remain separate.
 - Branch remains `design/aaa-fighting-ui`; no PR was merged and `main` was not modified.
+
+
+## 2027-01-02 AI hitstun and spacing regression verification
+- GitHub Actions Tests run #457 completed successfully on commit `7b5faad960c12db3584b3aba9dcba415d4cddd27`.
+- The workflow passed `node --check src/main.js`, all `npm test` cases, Chromium installation, and the real-browser gameplay smoke suite.
+- Added unit regressions covering AI hitstun decision suppression and approach movement outside the decision range.
+- The hitstun test explicitly allows the combat system's normal friction to reduce velocity; it verifies the AI does not consume a decision roll or initiate an action during hitstun.
+- No gameplay implementation, AI tuning, combat values, hitboxes, artwork, or arena rendering changed in this test increment.
+- Automated CI does not replace manual visual QA or physical-device testing.
