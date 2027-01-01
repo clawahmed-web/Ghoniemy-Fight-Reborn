@@ -1,9 +1,9 @@
 name: Tests
 on:
   push:
-    branches: [main, feature/character-animation-gallery, assets/nadeen-approved-upload, assets/yasmin-approved-upload]
+    branches: [main, feature/character-animation-gallery, assets/nadeen-approved-upload, assets/yasmin-approved-upload, design/aaa-fighting-ui]
   pull_request:
-    branches: [main, feature/character-animation-gallery, assets/nadeen-approved-upload]
+    branches: [main, feature/character-animation-gallery, assets/nadeen-approved-upload, design/aaa-fighting-ui]
 jobs:
   node-tests:
     runs-on: ubuntu-24.04
