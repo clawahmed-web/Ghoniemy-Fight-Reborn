@@ -23,6 +23,15 @@
 </div>
 <p class="temporary-note">TEMPORARY ORIGINAL PLACEHOLDER DESIGNS · REPLACEABLE WITH YOUR ART</p>
 </section>
+
+<section id="character-gallery" class="gallery-panel" hidden aria-labelledby="gallery-title">
+  <div class="gallery-heading"><div><span class="eyebrow">CHARACTER LIBRARY</span><h2 id="gallery-title">Animation Gallery</h2><p>Select a fighter, then preview each available move.</p></div><button id="gallery-back" class="secondary" type="button">BACK TO FIGHTER SELECT</button></div>
+  <div id="gallery-roster" class="gallery-roster" aria-label="Characters"></div>
+  <div class="gallery-workspace">
+    <div class="gallery-stage"><canvas id="gallery-canvas" width="640" height="440" aria-label="Selected character animation preview"></canvas><div id="gallery-status" class="gallery-status" role="status">Select a character to inspect its animations.</div></div>
+    <aside class="gallery-details"><span class="eyebrow">SELECTED CHARACTER</span><h3 id="gallery-character-name">GHONIEMY</h3><p id="gallery-character-role">Armored pistol fighter</p><div id="gallery-animation-list" class="gallery-animation-list" aria-label="Animation choices"></div><p class="gallery-note">Preview only. Combat behaviour and hitboxes are controlled separately by the fight system.</p></aside>
+  </div>
+</section>
 <section id="game-shell" hidden>
 <section class="match-hud" aria-label="Match status">
 <div class="fighter-panel"><div class="fighter-meta"><strong id="p1-name">EMBER</strong><span>WINS <b id="p1-wins">0</b></span></div><div class="health-track" role="progressbar" aria-label="Player 1 health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="p1-health" class="health-fill player-one"></div></div></div>
