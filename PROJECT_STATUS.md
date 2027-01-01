@@ -42,8 +42,9 @@
 - Ghoniemy is available as a selectable fighter with the approved combat definition and five original source-sheet animations.
 
 ## Verification boundary
-- GitHub Actions Tests run #284 completed successfully on commit `e06fcd41508ad7aa4236fcc93ed84c11730682b5`, the HEAD before this increment.
-- This increment changes only character-select preview arithmetic and its regression test; the latest commit still requires a new workflow result.
+- GitHub Actions Tests run #288 completed successfully on the current pre-documentation HEAD `c06206f1b88cf52269008e7d368dbe1c6ff0223b`.
+- Run #288 executed `node --check src/main.js` and `npm test` successfully. This verifies the character-select preview regression and the combo timestamp rollback/atomicity regressions included in that HEAD.
+- The documentation-only handoff update below is not represented as a tested code change.
 - PNG intake still does not fully decompress image pixels or prove that any pixel is actually transparent.
 - Browser playtesting and visual QA have not yet been confirmed. Do not claim full release readiness until those checks are completed.
 
@@ -66,3 +67,11 @@
 - Updated `tests/character-select.test.js` to verify Ghoniemy's Punch/Kick/Special Attacks preview reads `11 / 16 / 24`, while a single-hit temporary fighter remains `6 / 9 / 14`.
 - No combat damage, attack timing, character identity, or artwork was changed.
 - The new regression and full test suite are pending GitHub Actions verification on the latest HEAD.
+
+
+## 2027-01-01 verification handoff refresh
+- Rechecked repository `main`, current branch list, recent commit history, open pull requests, and recent Actions runs before editing.
+- Confirmed `main` HEAD `c06206f1b88cf52269008e7d368dbe1c6ff0223b`; only branch is `main`; no open pull requests.
+- Confirmed Tests run #288 completed with conclusion `success` for that exact HEAD (`push` event).
+- The run covers `node --check src/main.js` and `npm test`; the workflow definition is `.github/workflows/test.yml`.
+- No gameplay source, assets, move definitions, or artwork changed in this handoff refresh.
