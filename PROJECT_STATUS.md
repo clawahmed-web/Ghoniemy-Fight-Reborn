@@ -51,3 +51,9 @@
 - Verify player-vs-AI and local two-player modes end-to-end in a browser.
 - Verify keyboard and touch control parity, desktop/mobile viewport behavior, console output and missing-asset handling.
 - Add sound and complete mobile touch-control usability review.
+
+
+## 2027-01-01 sprite intake workflow trigger coverage
+- Updated `.github/workflows/sprite-asset-intake.yml` so edits to `tests/test_asset_queue.py` trigger the intake workflow, which already executes the Python packager regression suite.
+- This closes a CI path-filter gap: the tests were present in the workflow but test-only changes did not previously match the push paths.
+- Verification of the new HEAD's workflow run is pending; do not infer success from the previous run.
