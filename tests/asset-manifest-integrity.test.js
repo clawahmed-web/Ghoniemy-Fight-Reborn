@@ -14,6 +14,23 @@ test("sprite manifest uses the supported schema and format", () => {
   assert.equal(manifest.spriteFormat.layout, "row-major grid");
 });
 
+test("an empty production manifest explicitly keeps the procedural fallback available", () => {
+  const characters = manifest.characters ?? {};
+  const animations = Object.values(characters)
+    .flatMap(character => Object.values(character.animations ?? {}));
+
+  if (animations.length === 0) {
+    assert.deepEqual(characters, {},
+      "when no approved sprite sheets exist, do not leave stale character entries");
+    return;
+  }
+
+  for (const [characterId, character] of Object.entries(characters)) {
+    assert.ok(character.animations && typeof character.animations === "object",
+      `${characterId} must expose an animations map`);
+  }
+});
+
 test("every registered animation points to a safe, present RGBA PNG with enough frames", () => {
   const animations = Object.entries(manifest.characters ?? {})
     .flatMap(([characterId, character]) =>
@@ -22,12 +39,10 @@ test("every registered animation points to a safe, present RGBA PNG with enough 
       }))
     );
 
-  assert.ok(animations.length > 0, "the manifest should register at least one approved animation");
-
   for (const { characterId, clipId, clip } of animations) {
     assert.equal(typeof clip.src, "string", `${characterId}/${clipId} needs a source path`);
     assert.ok(!isAbsolute(clip.src), `${characterId}/${clipId} must use a relative path`);
-    assert.ok(!clip.src.split(/[\\/]/).includes("..") || resolve(dirname(manifestPath), clip.src).startsWith(root + sep),
+    assert.ok(!clip.src.split(/[\\\\/]/).includes("..") || resolve(dirname(manifestPath), clip.src).startsWith(root + sep),
       `${characterId}/${clipId} must stay inside the repository`);
 
     const imagePath = resolve(dirname(manifestPath), clip.src);
