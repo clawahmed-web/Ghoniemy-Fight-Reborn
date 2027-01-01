@@ -109,7 +109,14 @@ function openGallery(){
 function closeGallery(){galleryVisible=false;gallery.hidden=true;$("setup").hidden=false}
 $("open-gallery").addEventListener("click",openGallery);
 $("gallery-back").addEventListener("click",closeGallery);
-function galleryTick(){renderSelectionPortraits();if(galleryVisible){galleryFrame+=1/60;renderGalleryFrame()}requestAnimationFrame(galleryTick)}
+let galleryLastTimestamp=0;
+function galleryTick(timestamp){
+ if(galleryLastTimestamp&&galleryVisible)galleryFrame+=Math.min((timestamp-galleryLastTimestamp)/1000,0.1);
+ galleryLastTimestamp=timestamp;
+ renderSelectionPortraits();
+ if(galleryVisible)renderGalleryFrame();
+ requestAnimationFrame(galleryTick);
+}
 requestAnimationFrame(galleryTick);
 
 $("select-p1").addEventListener("change",()=>{updateFighterSelectionPreview();renderSelectionPortraits()});
