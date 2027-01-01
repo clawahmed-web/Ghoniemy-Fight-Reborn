@@ -225,3 +225,10 @@
 - [x] Add a real-browser test that holds the same action through keyboard and touch simultaneously, releases the keyboard while touch remains active, and confirms the input clears only after the final touch pointer is released.
 - [x] Exercise two distinct touch pointer IDs on the same control and verify the action remains held between releases.
 - [ ] GitHub Actions status is still pending for the current branch HEAD; the browser test is committed but not yet reported as passed.
+
+## 2027-01-02 AI combat decision integration tests
+- [x] Add updateAI integration coverage for entering Block against a close attacking opponent.
+- [x] Add updateAI integration coverage for starting Special Attacks at close range when selected by the difficulty profile.
+- [x] Add updateAI integration coverage for releasing Block when the next decision is idle.
+- [ ] Node and Chromium CI remain unverified on the latest branch HEAD; these tests are committed but no pass is claimed.
+- No AI tuning, damage, hitboxes, or move choreography changed; this increment adds tests only.
