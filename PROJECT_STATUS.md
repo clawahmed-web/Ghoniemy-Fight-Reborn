@@ -182,3 +182,12 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - The test checks manifest schema/format, non-empty registered animation entries, repository-contained relative paths, file presence, PNG signature, positive frame metadata, and that each frame grid fits within the PNG dimensions recorded in its header.
 - This validates the five currently registered original Ghoniemy sheets without modifying or recompressing any source artwork.
 - The test has been committed; repository CI is the verification gate. It does not claim browser playtesting or visual QA.
+
+
+## Approved generated-art asset delivery policy (2027-01-01)
+- Every newly generated image intended for Ghoniemy Fight Reborn must be treated as a candidate asset, not as delivered project work merely because it appeared in chat.
+- Only after the user explicitly approves the image, add the original approved image file to the repository under the appropriate `assets/characters/ghoniemy/` subfolder; do not silently replace or overwrite an existing approved source asset.
+- For animation sheets, the required format is one separate PNG card per action, containing exactly six sequential frames arranged horizontally, with genuine alpha transparency and no labels, borders, panels, or background. Each card must be validated for dimensions, frame boundaries, and alpha channel before upload.
+- Preserve Ghoniemy's approved character design. The special-attack prop is a plastic toy pistol; preserve the user's approved pistol colour from the visual reference rather than changing Ghoniemy's character colour.
+- After approval and validation, commit and push the image to GitHub, update the asset manifest and relevant project/roadmap status, and verify the exact committed path, commit SHA, and CI result. Report any failed step plainly; never claim upload or integration without verification.
+- Keep unapproved generated images out of production asset paths. Chat previews and composite reference boards are not substitutes for the required six-frame transparent action cards.
