@@ -235,7 +235,8 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Verify Player 2 enters and exits Block using ArrowDown.
 - [x] Verify Player 2 lands a Punch using J and reduces Player 1 health through the live combat loop.
 - [ ] Confirm the full GitHub Actions workflow on the new main HEAD; do not mark browser QA complete before the run passes.
-- [ ] Extend Player 2 coverage to Kick, Special Attacks, knockback and touch-control parity.
+- [x] Extend Player 2 browser coverage to Kick, Special Attacks and live knockback.
+- [ ] Extend Player 2 touch-control parity coverage.
 
 
 ## 2027-01-01 approved roster specification regression
@@ -246,3 +247,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] This documentation-contract test does not establish that all ten fighters are playable; live roster integration remains separate.
 - Code test commit: `b559523057975cf1eee8902662154ed0c567b7b0`.
 - Documentation handoff commit: `a5f6f563044c3c204d76d04f1499c3973ee416ec`.
+
+
+## 2027-01-02 Patch 311 — Player 2 knockback browser regression
+- [x] Extend the Player 2 Punch browser test to assert that a confirmed hit moves the defender backward.
+- [x] Extend Player 2 Kick and Special Attacks coverage to assert both health reduction and live knockback movement.
+- [ ] Confirm the full GitHub Actions workflow, including Chromium browser smoke tests, on commit `ed52f6fb0ce163651e0d6da5504a22dd9a307336` (run #476 was still installing Chromium at handoff).
+- [ ] Expand mobile touch QA to combat actions and confirm Player 2 touch parity.
+- No gameplay damage values, move names, character artwork, arena backgrounds, or line-dummy rendering changed.
