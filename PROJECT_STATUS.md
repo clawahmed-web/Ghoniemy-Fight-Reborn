@@ -284,3 +284,9 @@
 - The validator explicitly supports non-interlaced grayscale+alpha or RGBA PNGs at 8-bit and 16-bit depth. Unsupported encodings fail with a clear assertion rather than being incorrectly reported as validated.
 - This is a test-only change. No image bytes, approvals, gameplay code, combat rules, move choreography, or arena rendering were changed.
 - Commit: `8680405617d28a391c82a9ff8f98fcf7667cbacf`. GitHub Actions verification is pending; do not treat this pixel-level check as passed until the workflow succeeds on this exact commit.
+
+
+## 2027-01-02 PNG native-size validation correction
+- The first pixel-decoder CI attempt correctly exposed that Nadeen's individual PNG frames are 342×512 while the manifest declares a 512×768 logical frame box. These dimensions share the same aspect ratio; treating the logical render box as the encoded PNG's native pixel dimensions was an incorrect test assumption.
+- Updated the preflight to require all PNGs within a clip to share one native size and to match the manifest's frame aspect ratio, while retaining actual alpha-pixel decompression and transparent/visible pixel checks.
+- The initial run (#466) failed on the false native-size equality assumption (140 passed, 1 failed); the corrected test commit is `69b7f845f1568642c1a124bbe30a48a6c66dedc7`. Verification of the corrected commit is pending.
