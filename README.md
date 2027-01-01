@@ -139,7 +139,7 @@ The following are approved development goals to be evaluated and implemented inc
 
 The game reads `src/systems/asset-manifest.json` at startup. Character entries can point to local PNG sprite sheets and define per-state clips. Missing or invalid sheets are isolated and the procedural fighter renderer remains available as a fallback. The latest load report is exposed as `window.GhoniemySpriteLoadReport`.
 
-Five original Ghoniemy source sheets are archived unchanged under `assets/characters/ghoniemy/source-sheets/`: idle, walk, jump, crouch and block. These are source references, not a complete production animation set. Punch, kick, special attack, hit reaction, victory and defeat artwork still need to be produced from user-provided references, reviewed and approved.
+The five original Ghoniemy source sheets were removed from `main` at the user's explicit request on 2027-01-01. No production sprite sheets are currently registered; the procedural fighter renderer remains the fallback until new artwork is supplied, reviewed and approved. Punch, kick, special attack, hit reaction, victory and defeat artwork still need to be produced from user-provided references, reviewed and approved.
 
 ## Camera
 
