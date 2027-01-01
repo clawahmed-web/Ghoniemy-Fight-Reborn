@@ -65,7 +65,9 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
       second.defeated = false;
     });
     await page.keyboard.down("f");
-    await page.waitForTimeout(180);
+    await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("f"))).toBe(true);
+    await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].action)).toBe("Punch");
+    await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].health)).toBeLessThan(1);
     await page.keyboard.up("f");
     await expect(page.locator("#match-status")).toContainText(/Round over/i);
     await expect(page.locator("#continue-match")).toBeVisible();
