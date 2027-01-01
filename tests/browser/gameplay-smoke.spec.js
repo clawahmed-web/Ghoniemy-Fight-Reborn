@@ -30,10 +30,24 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   const beforeMove = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x);
   await page.keyboard.down("d");
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(true);
-  await expect.poll(() => page.evaluate(before => {
+  await page.waitForTimeout(250);
+  const movementState = await page.evaluate(() => {
     const game = window.GhoniemyFoundation;
-    return game.match.fighters[0].x > before;
-  }, beforeMove), { timeout: 3000, message: "Player 1 did not move after D; inspect exposed controller and loop state" }).toBe(true);
+    const fighter = game.match.fighters[0];
+    return {
+      x: fighter.x,
+      vx: fighter.vx,
+      action: fighter.action,
+      status: game.match.status,
+      loopRunning: game.loop.running,
+      aiControlled: game.controls.aiControlled,
+      rightKey: game.controls.controls[0].right,
+      speed: game.controls.moveSpeeds[0],
+      keyDown: game.input.isDown("d")
+    };
+  });
+  console.log("Chromium movement diagnostic:", JSON.stringify({ beforeMove, ...movementState }));
+  expect(movementState.x).toBeGreaterThan(beforeMove);
   await page.keyboard.up("d");
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(false);
 
