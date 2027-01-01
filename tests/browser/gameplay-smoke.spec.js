@@ -44,8 +44,10 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
       second.health = 1;
       second.defeated = false;
     });
-    await page.keyboard.press("f");
-    await expect(page.locator("#match-status")).toContainText("ROUND");
+    await page.keyboard.down("f");
+    await page.waitForTimeout(140);
+    await page.keyboard.up("f");
+    await expect(page.locator("#match-status")).toContainText("ROUND OVER");
     await expect(page.locator("#continue-match")).toBeVisible();
   }
 
