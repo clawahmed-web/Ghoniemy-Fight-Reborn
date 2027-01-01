@@ -110,11 +110,15 @@ function drawFighter(ctx, fighter, index, groundY, time, assets) {
     action === "Block" ? "block" : action === "Special Attacks" ? (fighter.characterId === "nadeen" ? "ability" : "pistol") :
     action === "Hit" ? "hit" : action === "Victory" ? "victory" :
     action === "Defeat" ? "defeat" : fighter.pose === "jump" ? "jump" :
-    fighter.pose === "crouch" ? "crouch" : Math.abs(fighter.vx || 0) > 8 ? "walk" : "idle";
-  const sprite = assets?.getSpriteSheet?.(fighter.characterId, animationName);
+    fighter.pose === "crouch" ? "crouch" : Math.abs(fighter.vx || 0) > 8 ? (assets?.getSpriteSheet?.(fighter.characterId, "run") ? "run" : "walk") : "idle";
+  const characterHasApprovedArt = Boolean(assets?.getSpriteSheet?.(fighter.characterId, "idle"));
+  // Once a fighter has approved artwork, never replace a missing action clip with an invented line dummy.
+  // Hold the approved idle pose until that specific action animation is supplied and approved.
+  const sprite = assets?.getSpriteSheet?.(fighter.characterId, animationName) ??
+    (characterHasApprovedArt ? assets.getSpriteSheet(fighter.characterId, "idle") : null);
 
   if (sprite) {
-    const actionTimed = ["punch", "kick", "pistol", "ability", "hit", "victory", "defeat"].includes(animationName);
+    const actionTimed = ["punch", "khodBox", "kick", "pistol", "ability", "hit", "victory", "defeat"].includes(animationName);
     const elapsed = actionTimed ? (fighter.actionTime || 0) : time;
     ctx.save();
     ctx.translate(fighter.x, groundY);
