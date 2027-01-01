@@ -12,6 +12,8 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   await expect(page).toHaveTitle("Ghoniemy Fight Reborn");
   await expect(page.locator("#setup")).toBeVisible();
   await expect(page.locator("#fighter-preview")).toBeVisible();
+  await expect(page.locator(".setup-title p")).toContainText("Ghoniemy, Nadeen and Yasmin");
+  await expect(page.locator(".setup-title p")).toContainText("Ember, Volt and Onyx");
   await page.locator("#select-p1").selectOption("nadeen");
   await page.locator("#select-p2").selectOption("ember");
   await expect(page.locator("#preview-p1-name")).toHaveText("NADEEN");
