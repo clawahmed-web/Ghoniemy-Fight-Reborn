@@ -185,3 +185,10 @@
 - The test checks that Player 1 health decreases after Player 2's Punch and that no page or console errors are recorded.
 - Verification is pending on the latest pushed main HEAD; no browser QA completion is claimed until GitHub Actions passes.
 - No combat rules, damage values, character art, move names, or arena artwork changed.
+
+
+## 2027-01-02 Patch 311 — Player 2 knockback regression coverage
+- Extended `tests/browser/player-two-actions.spec.js` so Player 2 Punch, Kick, and Special Attacks must each reduce Player 1 health and move Player 1 backward through the live hitstun/knockback update path.
+- Commit: `ed52f6fb0ce163651e0d6da5504a22dd9a307336`.
+- GitHub Actions run #476: dependency installation, `node --check src/main.js`, and `npm test` passed; Chromium installation was still in progress at this handoff. Do not claim browser smoke coverage passed until the run completes successfully.
+- No gameplay code, damage values, move names, character artwork, arena backgrounds, stage layers, parallax, or line-dummy rendering changed.
