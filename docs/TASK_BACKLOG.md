@@ -86,3 +86,8 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Extend the dependency-free sprite manifest preflight to require integer frame dimensions/count/columns and an explicit boolean loop flag for every registered animation.
 - [ ] Verify the new metadata checks and full suite in GitHub Actions on the latest pushed HEAD.
 - [ ] Continue with real-browser smoke testing; manifest validation is not browser QA.
+
+
+## 2027-01-01 sprite intake workflow trigger coverage
+- [x] Include `tests/test_asset_queue.py` in the Sprite Asset Intake workflow push-path filter so changes to the packager regression tests execute the workflow that runs them.
+- [ ] Verify the workflow on the latest pushed HEAD; confirm both the intake packaging job and Python regression tests succeed.
