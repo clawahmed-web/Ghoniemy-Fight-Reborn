@@ -48,3 +48,32 @@ test("start is idempotent and stop cancels the scheduled frame", () => {
   loop.stop();
   assert.equal(frames.pending, 0);
 });
+
+
+test("default browser frame callbacks retain the global receiver", () => {
+  const originalRequest = globalThis.requestAnimationFrame;
+  const originalCancel = globalThis.cancelAnimationFrame;
+  let scheduled = null;
+  let cancelled = null;
+  globalThis.requestAnimationFrame = function(callback) {
+    assert.equal(this, globalThis);
+    scheduled = callback;
+    return 73;
+  };
+  globalThis.cancelAnimationFrame = function(id) {
+    assert.equal(this, globalThis);
+    cancelled = id;
+  };
+  try {
+    const loop = new GameLoop({ update() {}, render() {} });
+    loop.start();
+    assert.equal(typeof scheduled, "function");
+    loop.stop();
+    assert.equal(cancelled, 73);
+  } finally {
+    if (originalRequest === undefined) delete globalThis.requestAnimationFrame;
+    else globalThis.requestAnimationFrame = originalRequest;
+    if (originalCancel === undefined) delete globalThis.cancelAnimationFrame;
+    else globalThis.cancelAnimationFrame = originalCancel;
+  }
+});
