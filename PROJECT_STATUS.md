@@ -215,3 +215,8 @@
 - [x] Add touch-control regression coverage for simultaneous pointers, duplicate/unknown events, cancellation, and cleanup.
 - [ ] GitHub Actions has not reported a run or status for test commit `49c455e5f973adcabb6ad7b5b8697e1f23c4e9a0`; Node and Chromium results remain unverified.
 - No combat values, hitboxes, approved artwork, move choreography, or arena rendering changed.
+
+## 2027-01-02 CPU mode browser coverage
+- [x] Add a Chromium scenario that selects Player vs CPU, checks the Easy/Normal/Hard options, starts a match at each difficulty, and asserts that the CPU opponent advances toward Player 1.
+- [x] Assert that switching back to Local Two Players hides the CPU difficulty selector.
+- [ ] CI verification is pending; no test result is claimed until Actions reports the exact branch HEAD as successful.
