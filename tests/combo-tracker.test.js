@@ -56,3 +56,16 @@ test("rejects combo maintenance time rollback without expiring or mutating entri
     lastHitAt: 3
   });
 });
+
+test("combo maintenance validates every entry before expiring any entry", () => {
+  const tracker = createComboTracker({ windowSeconds: 1 });
+  recordComboHit(tracker, { attackerId: "p1", defenderId: "p2", damage: 5, time: 1 });
+  recordComboHit(tracker, { attackerId: "p3", defenderId: "p4", damage: 7, time: 3 });
+
+  assert.throws(() => updateComboTracker(tracker, 2.5), RangeError);
+  assert.equal(tracker.entries.size, 2, "a rejected maintenance pass must not partially expire earlier entries");
+
+  const remaining = updateComboTracker(tracker, 3);
+  assert.equal(remaining.length, 1);
+  assert.equal(remaining[0].attackerId, "p3");
+});
