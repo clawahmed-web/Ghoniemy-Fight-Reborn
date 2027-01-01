@@ -220,3 +220,8 @@
 - [x] Add a Chromium scenario that selects Player vs CPU, checks the Easy/Normal/Hard options, starts a match at each difficulty, and asserts that the CPU opponent advances toward Player 1.
 - [x] Assert that switching back to Local Two Players hides the CPU difficulty selector.
 - [ ] CI verification is pending; no test result is claimed until Actions reports the exact branch HEAD as successful.
+
+## 2027-01-02 mixed-source and multi-pointer browser regression
+- [x] Add a real-browser test that holds the same action through keyboard and touch simultaneously, releases the keyboard while touch remains active, and confirms the input clears only after the final touch pointer is released.
+- [x] Exercise two distinct touch pointer IDs on the same control and verify the action remains held between releases.
+- [ ] GitHub Actions status is still pending for the current branch HEAD; the browser test is committed but not yet reported as passed.
