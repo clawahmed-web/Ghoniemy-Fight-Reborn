@@ -178,3 +178,10 @@
 - The test also captures page and console errors. It is a browser regression check for keyboard input separation; it does not claim complete attack/block parity or mobile two-player usability.
 - Existing Tests run #385 passed on main HEAD `e546dae790568f0a2f4cc767d2dd6ea19d0b45be`, including Node tests and the current browser suite before this addition.
 - The new test is pending its own GitHub Actions result.
+
+
+## 2027-01-01 Player 2 combat browser coverage
+- Added `tests/browser/player-two-actions.spec.js` to verify local Player 2 Block (ArrowDown) press/release and a real Punch (J) hit through the live game loop.
+- The test checks that Player 1 health decreases after Player 2's Punch and that no page or console errors are recorded.
+- Verification is pending on the latest pushed main HEAD; no browser QA completion is claimed until GitHub Actions passes.
+- No combat rules, damage values, character art, move names, or arena artwork changed.
