@@ -40,6 +40,7 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
       action: fighter.action,
       status: game.match.status,
       loopRunning: game.loop.running,
+      updateCount: game.updateCount,
       aiControlled: game.controls.aiControlled,
       rightKey: game.controls.controls[0].right,
       speed: game.controls.moveSpeeds[0],
