@@ -87,3 +87,13 @@ test("loads different animation clips from separate original source sheets", asy
   assert.deepEqual(Object.keys(assets.sheets.get("ghoniemy").animations), ["idle", "walk"]);
   assert.notEqual(assets.sheets.get("ghoniemy").animations.idle.image, assets.sheets.get("ghoniemy").animations.walk.image);
 });
+
+test("loads an ordered list of individual PNG frames for one animation", async () => {
+  const assets = registry();
+  const paths = ["f01.png", "f02.png", "f03.png", "f04.png", "f05.png", "f06.png"];
+  const report = await loadCharacterSpriteSheets({ characters: { ghoniemy: { animations: {
+    idle: { frames: paths, frameWidth: 512, frameHeight: 768, frameCount: 6, fps: 6, loop: true, columns: 1 }
+  } } } }, assets, { baseUrl: "https://game.test/", imageFactory: () => image() });
+  assert.equal(report.loaded[0].frames, 6);
+  assert.equal(assets.sheets.get("ghoniemy").animations.idle.image.length, 6);
+});
