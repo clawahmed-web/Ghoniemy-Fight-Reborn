@@ -34,6 +34,16 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   expect(spriteReport.loaded.filter(item => item.id === "nadeen").flatMap(item => item.clips))
     .toEqual(expect.arrayContaining(["idle", "walk", "run", "khodBox", "kick", "victory", "ability"]));
 
+  await expect(page.locator("#preview-p1-sprite")).toHaveAttribute("data-asset-state", "approved-sprite");
+  await expect(page.locator("#preview-p1-sprite")).toHaveAttribute("data-character", "nadeen");
+  await page.locator("#select-p1").selectOption("ghoniemy");
+  await expect(page.locator("#preview-p1-sprite")).toHaveAttribute("data-character", "ghoniemy");
+  await page.locator("#select-p1").selectOption("yasmin");
+  await expect(page.locator("#preview-p1-sprite")).toHaveAttribute("data-character", "yasmin");
+  await expect(page.locator("#preview-p1-sprite")).toHaveAttribute("data-asset-state", "approved-sprite");
+  await page.locator("#select-p1").selectOption("nadeen");
+
+
   await page.locator("#back-setup").click();
   await page.locator("#open-gallery").click();
   await expect(page.locator("#character-gallery")).toBeVisible();
