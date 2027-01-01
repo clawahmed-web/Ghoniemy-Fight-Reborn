@@ -127,7 +127,7 @@ test("registered animation sequences contain safe PNG frames with real transpare
     assert.ok(clip.frames.length >= 2);
     assert.ok(clip.frames.every(path => typeof path === "string" && !isAbsolute(path) &&
       !path.split(/[\\/]/).includes("..")), `${characterId}/${clipId} paths must be safe and relative`);
-    for (const path of clip.frames) {
+    let decodedFrameSize;\n    for (const path of clip.frames) {
       const imagePath = resolve(root, path);
       assert.ok(imagePath.startsWith(root + sep));
       const image = readFileSync(imagePath);
