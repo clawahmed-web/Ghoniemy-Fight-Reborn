@@ -84,6 +84,10 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
     await expect(page.locator("#continue-match")).toBeVisible();
   }
 
+  await page.evaluate(() => {
+    const wins = window.GhoniemyFoundation.match.roundWins;
+    for (const id of Object.keys(wins)) wins[id] = 0;
+  });
   await winRound();
   await expect(page.locator("#continue-match")).toHaveText("CONTINUE");
   await page.locator("#continue-match").click();
