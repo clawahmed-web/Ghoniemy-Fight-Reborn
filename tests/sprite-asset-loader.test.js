@@ -63,3 +63,24 @@ test("loads a JSON manifest through an injectable fetch implementation", async (
   });
   assert.deepEqual(report, { loaded: [], failed: [], skipped: [] });
 });
+
+test("resolves manifest frame paths from the application root", async () => {
+  const requested = [];
+  const report = await loadSpriteManifest("./src/systems/asset-manifest.json", registry(), {
+    fetchImpl: async () => ({ ok: true, async json() { return { characters: {
+      ghoniemy: { animations: { idle: { ...clip, frames: ["assets/idle-1.png", "assets/idle-2.png", "assets/idle-3.png", "assets/idle-4.png"] } } }
+    } }; } }),
+    imageFactory: () => {
+      const item = image();
+      Object.defineProperty(item, "src", { set(value) { requested.push(value); } });
+      return item;
+    }
+  });
+  assert.equal(report.loaded.length, 1);
+  assert.deepEqual(requested, [
+    "http://localhost/assets/idle-1.png",
+    "http://localhost/assets/idle-2.png",
+    "http://localhost/assets/idle-3.png",
+    "http://localhost/assets/idle-4.png"
+  ]);
+});
