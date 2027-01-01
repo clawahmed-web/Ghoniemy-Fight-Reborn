@@ -96,5 +96,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 ## 2027-01-01 PNG intake structure validation
 - [x] Replace signature-only PNG acceptance in the unapproved sprite inbox packager with chunk-boundary, CRC, IHDR dimensions, IDAT, IEND and exact-EOF checks.
 - [x] Replace the fake PNG fixture with a structurally valid 1x1 RGBA PNG and add a truncated-PNG rejection regression.
-- [ ] Verify the Python asset-queue tests and main Node suite in GitHub Actions on the latest HEAD.
+- [x] Verify Python asset-queue tests in Sprite Asset Intake run #10 and the main Node suite in Tests run #275; both completed successfully.
 - [ ] Continue real-browser smoke testing separately; asset intake validation does not establish gameplay QA.
+
+
+## 2027-01-01 PNG intake verification
+- [x] Sprite Asset Intake run #10 passed the Python asset-queue regression suite and cumulative archive/artifact steps on commit `ed1a7e5`.
+- [x] Main Tests run #275 passed `node --check src/main.js` and `npm test` on commit `7ccf21d`.
+- [ ] Browser gameplay smoke tests remain outstanding.
