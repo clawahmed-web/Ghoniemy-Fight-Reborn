@@ -1,0 +1,89 @@
+name: Import Approved Ghoniemy Sprite Pack
+
+on:
+  push:
+    paths:
+      - "assets/incoming/ghoniemy-approved-pack.zip"
+  workflow_dispatch:
+    inputs:
+      archive_path:
+        description: "Path to an approved ZIP already committed to the repository"
+        required: true
+        default: "assets/incoming/ghoniemy-approved-pack.zip"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-ghoniemy-sprite-pack
+  cancel-in-progress: false
+
+jobs:
+  import-approved-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate and extract approved PNG pack
+        env:
+          ARCHIVE_PATH: ${{ github.event.inputs.archive_path || 'assets/incoming/ghoniemy-approved-pack.zip' }}
+        run: |
+          set -euo pipefail
+          test -f "$ARCHIVE_PATH"
+          python -m pip install --disable-pip-version-check Pillow
+          python - <<'PY'
+          import os, zipfile
+          from pathlib import Path
+          from PIL import Image
+
+          archive = Path(os.environ["ARCHIVE_PATH"])
+          destination = Path("assets/characters/ghoniemy/approved")
+          destination.mkdir(parents=True, exist_ok=True)
+
+          with zipfile.ZipFile(archive) as z:
+              entries = [i for i in z.infolist() if not i.is_dir()]
+              if not entries:
+                  raise SystemExit("Archive is empty")
+              for item in entries:
+                  p = Path(item.filename)
+                  if p.is_absolute() or ".." in p.parts:
+                      raise SystemExit(f"Unsafe archive path: {item.filename}")
+                  if p.suffix.lower() != ".png":
+                      raise SystemExit(f"Only PNG files are allowed: {item.filename}")
+              for item in entries:
+                  target = destination / Path(item.filename).name
+                  if target.exists():
+                      raise SystemExit(f"Refusing to overwrite existing asset: {target}")
+                  with z.open(item) as src, target.open("xb") as out:
+                      out.write(src.read())
+
+          pngs = sorted(destination.glob("*.png"))
+          if not pngs:
+              raise SystemExit("No PNG assets extracted")
+          for path in pngs:
+              with Image.open(path) as im:
+                  im.verify()
+              with Image.open(path) as im:
+                  if im.format != "PNG":
+                      raise SystemExit(f"Not a PNG: {path}")
+                  if im.mode not in ("RGBA", "LA") and "transparency" not in im.info:
+                      raise SystemExit(f"PNG has no transparency channel: {path}")
+          print(f"Validated {len(pngs)} transparent PNG files")
+          PY
+
+      - name: Commit imported assets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/characters/ghoniemy/approved
+          if git diff --cached --quiet; then
+            echo "No new approved assets to import."
+            exit 0
+          fi
+          git commit -m "Import approved Ghoniemy sprite assets"
+          git push origin HEAD:main
