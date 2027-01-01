@@ -1,0 +1,117 @@
+name: Import Approved Yasmin Sprite Pack
+
+on:
+  push:
+    paths:
+      - "Yasmin_APPROVED_PRODUCTION_v6.zip"
+      - ".github/workflows/import-approved-yasmin-sprite-pack.yml"
+  workflow_dispatch:
+    inputs:
+      archive_path:
+        description: "Path to the approved Yasmin ZIP in this branch"
+        required: true
+        default: "Yasmin_APPROVED_PRODUCTION_v6.zip"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-yasmin-approved-sprite-pack
+  cancel-in-progress: false
+
+jobs:
+  import-approved-pack:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out Yasmin asset branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate and extract approved Yasmin assets
+        env:
+          ARCHIVE_PATH: ${{ github.event.inputs.archive_path || 'Yasmin_APPROVED_PRODUCTION_v6.zip' }}
+        run: |
+          set -euo pipefail
+          test -f "$ARCHIVE_PATH"
+          python -m pip install --disable-pip-version-check Pillow
+          python - <<'PY'
+          import json, os, zipfile
+          from pathlib import Path
+          from PIL import Image
+
+          archive = Path(os.environ["ARCHIVE_PATH"])
+          destination = Path("assets/characters/yasmin/approved")
+          allowed_prefixes = (
+              "Yasmin/Idle_Card_002/",
+              "Yasmin/Walk_Card_003/",
+              "Yasmin/Punch_Card_004/",
+              "Yasmin/Kick_Card_005/",
+              "Yasmin/Block_Card_006/",
+          )
+          allowed_files = {
+              "Yasmin/Character_Base_001.png",
+              "Yasmin/Character_Base_001_manifest.json",
+              "Yasmin/APPROVED_INDEX.json",
+          }
+          destination.mkdir(parents=True, exist_ok=True)
+
+          with zipfile.ZipFile(archive) as z:
+              entries = [i for i in z.infolist() if not i.is_dir()]
+              names = {i.filename for i in entries}
+              if len(entries) != 38:
+                  raise SystemExit(f"Expected 38 files, found {len(entries)}")
+              if not allowed_files.issubset(names):
+                  raise SystemExit("Required base/index files are missing")
+              index = json.loads(z.read("Yasmin/APPROVED_INDEX.json"))
+              if str(index.get("status", "")).upper() != "APPROVED":
+                  raise SystemExit("APPROVED_INDEX does not declare APPROVED")
+              seen = set()
+              for item in entries:
+                  rel = Path(item.filename)
+                  normalized = rel.as_posix()
+                  if rel.is_absolute() or ".." in rel.parts or not rel.parts:
+                      raise SystemExit(f"Unsafe archive path: {normalized}")
+                  if not (normalized.startswith(allowed_prefixes) or normalized in allowed_files):
+                      raise SystemExit(f"Unrecognized Yasmin asset path: {normalized}")
+                  if rel.suffix.lower() not in {".png", ".json"}:
+                      raise SystemExit(f"Unsupported file type: {normalized}")
+                  if normalized in seen:
+                      raise SystemExit(f"Duplicate archive path: {normalized}")
+                  seen.add(normalized)
+                  target = destination / rel.relative_to("Yasmin")
+                  if target.exists():
+                      raise SystemExit(f"Refusing to overwrite existing asset: {target}")
+              for item in entries:
+                  rel = Path(item.filename)
+                  target = destination / rel.relative_to("Yasmin")
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(item) as src, target.open("xb") as out:
+                      out.write(src.read())
+
+          pngs = sorted(destination.rglob("*.png"))
+          if len(pngs) != 31:
+              raise SystemExit(f"Expected 31 PNGs, found {len(pngs)}")
+          for path in pngs:
+              with Image.open(path) as im:
+                  im.verify()
+              with Image.open(path) as im:
+                  if im.format != "PNG":
+                      raise SystemExit(f"Not a PNG: {path}")
+                  if im.mode not in ("RGBA", "LA") and "transparency" not in im.info:
+                      raise SystemExit(f"PNG has no transparency channel: {path}")
+          print(f"Validated {len(pngs)} transparent PNG files and approved index")
+
+      - name: Commit imported Yasmin assets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/characters/yasmin/approved
+          if git diff --cached --quiet; then
+            echo "No new approved Yasmin assets to import."
+            exit 0
+          fi
+          git commit -m "Import approved Yasmin sprite assets"
+          git push origin "HEAD:refs/heads/${{ github.ref_name }}"
