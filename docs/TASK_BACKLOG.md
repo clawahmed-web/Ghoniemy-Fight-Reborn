@@ -67,3 +67,9 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Preserve the previous combo entry when an out-of-order timestamp is rejected.
 - [x] Add a regression test for timestamp rollback and state preservation.
 - [ ] Verify the pushed commit with the full GitHub Actions test workflow.
+
+
+## 2027-01-01 combo maintenance clock validation
+- [x] Reject combo-maintenance updates whose timestamp predates any active entry's last hit; the rejected update leaves entries untouched.
+- [x] Add regression coverage for rollback rejection and subsequent valid maintenance at the original timestamp.
+- [ ] Verify the pushed change with the full GitHub Actions test workflow.
