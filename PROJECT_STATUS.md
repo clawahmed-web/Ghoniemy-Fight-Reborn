@@ -207,3 +207,11 @@
 - [x] Add regression tests for mixed-source release order, blur behaviour, and full input clearing.
 - [ ] Verify the full Node and Chromium workflow on the resulting branch HEAD; no successful run is claimed yet.
 - No combat values, hitboxes, fighter artwork, move choreography, or arena rendering were changed.
+
+## 2027-01-02 multi-pointer touch input hardening
+- [x] Track active pointer IDs per touch button instead of overwriting the prior pointer when a second finger presses the same control.
+- [x] Keep the action held until the final active pointer is released, cancelled, or loses capture.
+- [x] Ignore duplicate pointer-down events and pointer-up/cancel events for unknown pointer IDs.
+- [x] Add touch-control regression coverage for simultaneous pointers, duplicate/unknown events, cancellation, and cleanup.
+- [ ] GitHub Actions has not reported a run or status for test commit `49c455e5f973adcabb6ad7b5b8697e1f23c4e9a0`; Node and Chromium results remain unverified.
+- No combat values, hitboxes, approved artwork, move choreography, or arena rendering changed.
