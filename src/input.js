@@ -1,18 +1,36 @@
 export class InputManager {
   constructor() {
-    this.down = new Set();
+    this.sources = new Map();
     this.keyDown = event => {
       if (["ArrowLeft", "ArrowRight", "ArrowUp", " "].includes(event.key)) event.preventDefault();
-      this.press(event.key);
+      this.press(event.key, "keyboard");
     };
-    this.keyUp = event => this.release(event.key);
-    this.blur = () => this.clear();
+    this.keyUp = event => this.release(event.key, "keyboard");
+    this.blur = () => this.clearSource("keyboard");
     window.addEventListener("keydown", this.keyDown);
     window.addEventListener("keyup", this.keyUp);
     window.addEventListener("blur", this.blur);
   }
-  press(key) { this.down.add(String(key).toLowerCase()); }
-  release(key) { this.down.delete(String(key).toLowerCase()); }
-  clear() { this.down.clear(); }
-  isDown(key) { return this.down.has(String(key).toLowerCase()); }
+  press(key, source = "keyboard") {
+    const normalized = String(key).toLowerCase();
+    const owners = this.sources.get(normalized) ?? new Set();
+    owners.add(String(source));
+    this.sources.set(normalized, owners);
+  }
+  release(key, source = "keyboard") {
+    const normalized = String(key).toLowerCase();
+    const owners = this.sources.get(normalized);
+    if (!owners) return;
+    owners.delete(String(source));
+    if (owners.size === 0) this.sources.delete(normalized);
+  }
+  clearSource(source) {
+    const owner = String(source);
+    for (const [key, owners] of this.sources) {
+      owners.delete(owner);
+      if (owners.size === 0) this.sources.delete(key);
+    }
+  }
+  clear() { this.sources.clear(); }
+  isDown(key) { return this.sources.has(String(key).toLowerCase()); }
 }
