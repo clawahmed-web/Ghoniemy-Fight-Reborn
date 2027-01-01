@@ -28,7 +28,7 @@
 - Sprite loader supports per-clip source images, frame metadata, decode failure isolation and manifest validation
 - Hit, victory and defeat animation clocks and state routing are integrated; matching approved artwork remains pending
 - Round and full-match reset clear transient combat and terminal presentation state
-- Dependency-free sprite manifest preflight validates safe paths, PNG signature, alpha-capable PNG encoding, and frame-grid bounds
+- Dependency-free sprite manifest preflight validates safe paths, PNG signature, alpha-capable PNG encoding, frame-grid bounds, integer frame metadata, and explicit loop flags
 
 ## Controls
 - Player 1: A/D move, W Jump, X Crouch, S Block, F Punch, G Kick, H Special Attacks
@@ -41,7 +41,7 @@
 
 ## Verification boundary
 - GitHub Actions run #245 for commit `c40793a5ad2f730703fd3400d2acb76bd387baf8` completed successfully.
-- The current manifest preflight checks that registered PNGs use an alpha-capable color type (grayscale+alpha or RGBA); it does not decode image pixels to prove that at least one pixel is transparent.
+- The current manifest preflight checks that registered PNGs use an alpha-capable color type (grayscale+alpha or RGBA); it does not decode image pixels to prove that at least one pixel is transparent. It also validates integer frame metadata and explicit loop flags.
 - Browser playtesting and visual QA have not yet been confirmed. Do not claim full release readiness until those checks are completed.
 
 ## Remaining
