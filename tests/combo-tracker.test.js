@@ -42,3 +42,17 @@ test("rejects out-of-order hit timestamps without changing the active combo", ()
   assert.equal(entry.count, 1);
   assert.equal(entry.damage, 6);
 });
+
+test("rejects combo maintenance time rollback without expiring or mutating entries", () => {
+  const tracker = createComboTracker();
+  recordComboHit(tracker, { attackerId: "p1", defenderId: "p2", damage: 8, time: 3 });
+  assert.throws(() => updateComboTracker(tracker, 2.5), RangeError);
+  const [entry] = updateComboTracker(tracker, 3);
+  assert.deepEqual(entry, {
+    attackerId: "p1",
+    defenderId: "p2",
+    count: 1,
+    damage: 8,
+    lastHitAt: 3
+  });
+});
