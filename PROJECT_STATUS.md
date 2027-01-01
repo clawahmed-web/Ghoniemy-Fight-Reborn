@@ -30,6 +30,7 @@
 - Round and full-match reset clear transient combat and terminal presentation state
 - Dependency-free sprite manifest preflight validates safe paths, PNG signature, alpha-capable PNG encoding, frame-grid bounds, integer frame metadata, and explicit loop flags
 - Unapproved sprite intake validates PNG chunk bounds, CRCs, IHDR dimensions, required IDAT/IEND chunks and exact end-of-file; IDAT chunks must now also remain consecutive
+- Character selection preview displays multi-hit Special Attacks using total potential damage (`damage × hitCount`) while preserving single-hit display values
 
 ## Controls
 - Player 1: A/D move, W Jump, X Crouch, S Block, F Punch, G Kick, H Special Attacks
@@ -41,8 +42,8 @@
 - Ghoniemy is available as a selectable fighter with the approved combat definition and five original source-sheet animations.
 
 ## Verification boundary
-- GitHub Actions Tests run #277 completed successfully on commit `ff41423d0a0168597fd0fce18f8011f2f93ec829`.
-- The previous PNG intake validator checked chunk boundaries and CRCs, required IHDR/IDAT/IEND and exact EOF. This increment additionally rejects non-consecutive IDAT chunks while allowing compressed data to be split across adjacent IDAT chunks.
+- GitHub Actions Tests run #284 completed successfully on commit `e06fcd41508ad7aa4236fcc93ed84c11730682b5`, the HEAD before this increment.
+- This increment changes only character-select preview arithmetic and its regression test; the latest commit still requires a new workflow result.
 - PNG intake still does not fully decompress image pixels or prove that any pixel is actually transparent.
 - Browser playtesting and visual QA have not yet been confirmed. Do not claim full release readiness until those checks are completed.
 
@@ -59,3 +60,9 @@
 - Added regression cases proving adjacent split IDAT chunks remain accepted and an intervening ancillary chunk causes rejection.
 - Sprite Asset Intake run #12 passed the Python packager regression suite and cumulative archive/artifact steps on commit `032ad523`; Tests run #282 passed on commit `6b03283`.
 - No production sprite or stage artwork was changed.
+
+## 2027-01-01 fighter preview damage totals
+- Updated `src/systems/character-select.js` so a multi-hit attack preview reports `damage × hitCount`; attacks without a positive integer hitCount still display their configured single-hit damage.
+- Updated `tests/character-select.test.js` to verify Ghoniemy's Punch/Kick/Special Attacks preview reads `11 / 16 / 24`, while a single-hit temporary fighter remains `6 / 9 / 14`.
+- No combat damage, attack timing, character identity, or artwork was changed.
+- The new regression and full test suite are pending GitHub Actions verification on the latest HEAD.
