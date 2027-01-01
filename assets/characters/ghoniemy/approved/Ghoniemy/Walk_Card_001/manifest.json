@@ -1,0 +1,124 @@
+{
+  "project": "Ghoniemy Fight Reborn",
+  "character": "Ghoniemy",
+  "asset": "Walk Card 001",
+  "approval": "User-approved",
+  "frame_count": 6,
+  "style": "Modern 2D hand-drawn with subtle pixel texture",
+  "background": "Transparent RGBA",
+  "cut_method": "Each frame cropped to its own connected alpha silhouette bounds; not rectangular tile slicing.",
+  "reference": "Approved Ghoniemy character design; appearance and outfit retained.",
+  "frames": [
+    {
+      "frame": 1,
+      "file": "ghoniemy_walk_f01.png",
+      "crop_bounds_source_px": [
+        5,
+        12,
+        378,
+        706
+      ],
+      "size_px": [
+        373,
+        694
+      ],
+      "alpha": "preserved; tight silhouette crop"
+    },
+    {
+      "frame": 2,
+      "file": "ghoniemy_walk_f02.png",
+      "crop_bounds_source_px": [
+        399,
+        18,
+        698,
+        709
+      ],
+      "size_px": [
+        299,
+        691
+      ],
+      "alpha": "preserved; tight silhouette crop"
+    },
+    {
+      "frame": 3,
+      "file": "ghoniemy_walk_f03.png",
+      "crop_bounds_source_px": [
+        770,
+        12,
+        1016,
+        707
+      ],
+      "size_px": [
+        246,
+        695
+      ],
+      "alpha": "preserved; tight silhouette crop"
+    },
+    {
+      "frame": 4,
+      "file": "ghoniemy_walk_f04.png",
+      "crop_bounds_source_px": [
+        1033,
+        22,
+        1499,
+        709
+      ],
+      "size_px": [
+        466,
+        687
+      ],
+      "alpha": "preserved; tight silhouette crop"
+    },
+    {
+      "frame": 5,
+      "file": "ghoniemy_walk_f05.png",
+      "crop_bounds_source_px": [
+        1493,
+        30,
+        1774,
+        710
+      ],
+      "size_px": [
+        281,
+        680
+      ],
+      "alpha": "preserved; tight silhouette crop"
+    },
+    {
+      "frame": 6,
+      "file": "ghoniemy_walk_f06.png",
+      "crop_bounds_source_px": [
+        1853,
+        24,
+        2157,
+        707
+      ],
+      "size_px": [
+        304,
+        683
+      ],
+      "alpha": "preserved; tight silhouette crop"
+    }
+  ],
+  "status": "APPROVED",
+  "approved": true,
+  "technical_repair_v7": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "alpha": "RGBA transparent background retained",
+    "alignment": "consistent card canvas; ground cards share baseline; airborne/fall cards centered",
+    "cleanup": "removed small disconnected neighboring sprite fragments where detected",
+    "status": "repaired_assets_pending_visual_QA"
+  },
+  "technical_repair_v8": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "alignment": "consistent canvas; ground baseline aligned",
+    "alpha": "transparent RGBA",
+    "cleanup": "disconnected stray components removed"
+  }
+}

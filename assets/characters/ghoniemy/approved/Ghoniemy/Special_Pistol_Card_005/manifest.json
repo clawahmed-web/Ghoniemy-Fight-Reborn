@@ -1,0 +1,37 @@
+{
+  "character": "Ghoniemy",
+  "card_id": "005",
+  "action": "Special — Pistol",
+  "status": "APPROVED",
+  "frame_count": 6,
+  "frames": [
+    "ghoniemy_pistol_f01.png",
+    "ghoniemy_pistol_f02.png",
+    "ghoniemy_pistol_f03.png",
+    "ghoniemy_pistol_f04.png",
+    "ghoniemy_pistol_f05.png",
+    "ghoniemy_pistol_f06.png"
+  ],
+  "crop": "tight per-frame silhouette bounds; transparent PNG alpha",
+  "note": "Draft only. Original specification describes a dedicated pistol frame and three shots; original source sheet unavailable.",
+  "approved": true,
+  "technical_repair_v7": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "alpha": "RGBA transparent background retained",
+    "alignment": "consistent card canvas; ground cards share baseline; airborne/fall cards centered",
+    "cleanup": "removed small disconnected neighboring sprite fragments where detected",
+    "status": "repaired_assets_pending_visual_QA"
+  },
+  "technical_repair_v8": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "alignment": "consistent canvas; ground baseline aligned",
+    "alpha": "transparent RGBA",
+    "cleanup": "disconnected stray components removed"
+  }
+}

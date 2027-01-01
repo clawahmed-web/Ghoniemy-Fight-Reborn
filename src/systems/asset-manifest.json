@@ -1,15 +1,189 @@
 {
   "schemaVersion": 2,
-  "policy": "No production sprite sheets are currently registered. Preserve every newly approved user asset unchanged and register it only after approval.",
+  "policy": "User-approved Ghoniemy frames are registered as separate PNG sequences. Original approved files remain unchanged.",
   "spriteFormat": {
     "image": "PNG",
-    "layout": "row-major grid",
+    "layout": "ordered frame sequence",
     "frameOrigin": "top-left",
     "units": "pixels",
-    "animationFields": ["src", "frameWidth", "frameHeight", "frameCount", "fps", "loop", "columns"]
+    "animationFields": [
+      "frames",
+      "frameWidth",
+      "frameHeight",
+      "frameCount",
+      "fps",
+      "loop",
+      "columns"
+    ]
   },
   "locations": {},
-  "characters": {},
+  "characters": {
+    "ghoniemy": {
+      "name": "Ghoniemy",
+      "animations": {
+        "walk": {
+          "frames": [
+            "assets/characters/ghoniemy/approved/Ghoniemy/Walk_Card_001/ghoniemy_walk_f01.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Walk_Card_001/ghoniemy_walk_f02.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Walk_Card_001/ghoniemy_walk_f03.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Walk_Card_001/ghoniemy_walk_f04.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Walk_Card_001/ghoniemy_walk_f05.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Walk_Card_001/ghoniemy_walk_f06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 9,
+          "loop": true,
+          "columns": 1
+        },
+        "punch": {
+          "frames": [
+            "assets/characters/ghoniemy/approved/Ghoniemy/Punch_Tissues_Card_002/ghoniemy_punch_tissues_f01.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Punch_Tissues_Card_002/ghoniemy_punch_tissues_f02.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Punch_Tissues_Card_002/ghoniemy_punch_tissues_f03.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Punch_Tissues_Card_002/ghoniemy_punch_tissues_f04.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Punch_Tissues_Card_002/ghoniemy_punch_tissues_f05.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Punch_Tissues_Card_002/ghoniemy_punch_tissues_f06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "columns": 1
+        },
+        "kick": {
+          "frames": [
+            "assets/characters/ghoniemy/approved/Ghoniemy/Kick_Earthquake_Card_003/ghoniemy_kick_earthquake_f01.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Kick_Earthquake_Card_003/ghoniemy_kick_earthquake_f02.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Kick_Earthquake_Card_003/ghoniemy_kick_earthquake_f03.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Kick_Earthquake_Card_003/ghoniemy_kick_earthquake_f04.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Kick_Earthquake_Card_003/ghoniemy_kick_earthquake_f05.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Kick_Earthquake_Card_003/ghoniemy_kick_earthquake_f06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 16,
+          "loop": false,
+          "columns": 1
+        },
+        "block": {
+          "frames": [
+            "assets/characters/ghoniemy/approved/Ghoniemy/Block_Card_004/ghoniemy_block_f01.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Block_Card_004/ghoniemy_block_f02.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Block_Card_004/ghoniemy_block_f03.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Block_Card_004/ghoniemy_block_f04.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Block_Card_004/ghoniemy_block_f05.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Block_Card_004/ghoniemy_block_f06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 10,
+          "loop": true,
+          "columns": 1
+        },
+        "pistol": {
+          "frames": [
+            "assets/characters/ghoniemy/approved/Ghoniemy/Special_Pistol_Card_005/ghoniemy_pistol_f01.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Special_Pistol_Card_005/ghoniemy_pistol_f02.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Special_Pistol_Card_005/ghoniemy_pistol_f03.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Special_Pistol_Card_005/ghoniemy_pistol_f04.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Special_Pistol_Card_005/ghoniemy_pistol_f05.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Special_Pistol_Card_005/ghoniemy_pistol_f06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "columns": 1
+        },
+        "jump": {
+          "frames": [
+            "assets/characters/ghoniemy/approved/Ghoniemy/Jump_Card_006/ghoniemy_jump_f01.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Jump_Card_006/ghoniemy_jump_f02.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Jump_Card_006/ghoniemy_jump_f03.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Jump_Card_006/ghoniemy_jump_f04.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Jump_Card_006/ghoniemy_jump_f05.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Jump_Card_006/ghoniemy_jump_f06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "columns": 1
+        },
+        "defeat": {
+          "frames": [
+            "assets/characters/ghoniemy/approved/Ghoniemy/Fall_KO_Card_007/ghoniemy_fall_ko_f01.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Fall_KO_Card_007/ghoniemy_fall_ko_f02.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Fall_KO_Card_007/ghoniemy_fall_ko_f03.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Fall_KO_Card_007/ghoniemy_fall_ko_f04.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Fall_KO_Card_007/ghoniemy_fall_ko_f05.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Fall_KO_Card_007/ghoniemy_fall_ko_f06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "columns": 1
+        },
+        "idle": {
+          "frames": [
+            "assets/characters/ghoniemy/approved/Ghoniemy/Idle_Card_008/ghoniemy_idle_breath_f01.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Idle_Card_008/ghoniemy_idle_breath_f02.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Idle_Card_008/ghoniemy_idle_breath_f03.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Idle_Card_008/ghoniemy_idle_breath_f04.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Idle_Card_008/ghoniemy_idle_breath_f05.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Idle_Card_008/ghoniemy_idle_breath_f06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 6,
+          "loop": true,
+          "columns": 1
+        },
+        "victory": {
+          "frames": [
+            "assets/characters/ghoniemy/approved/Ghoniemy/Victory_Card_009/ghoniemy_victory_f01.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Victory_Card_009/ghoniemy_victory_f02.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Victory_Card_009/ghoniemy_victory_f03.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Victory_Card_009/ghoniemy_victory_f04.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Victory_Card_009/ghoniemy_victory_f05.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Victory_Card_009/ghoniemy_victory_f06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 8,
+          "loop": true,
+          "columns": 1
+        },
+        "ability": {
+          "frames": [
+            "assets/characters/ghoniemy/approved/Ghoniemy/Special_Ability_Card_010/ghoniemy_special_ability_f01.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Special_Ability_Card_010/ghoniemy_special_ability_f02.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Special_Ability_Card_010/ghoniemy_special_ability_f03.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Special_Ability_Card_010/ghoniemy_special_ability_f04.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Special_Ability_Card_010/ghoniemy_special_ability_f05.png",
+            "assets/characters/ghoniemy/approved/Ghoniemy/Special_Ability_Card_010/ghoniemy_special_ability_f06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "columns": 1
+        }
+      }
+    }
+  },
   "effects": {},
   "audio": {}
 }

@@ -15,6 +15,7 @@
 </div>
 <div class="mode-row"><label>GAME MODE<select id="mode-select"><option value="local">LOCAL TWO PLAYERS</option><option value="ai">PLAYER VS CPU</option></select></label><label id="difficulty-wrap" hidden>CPU DIFFICULTY<select id="difficulty"><option value="easy">EASY</option><option value="normal" selected>NORMAL</option><option value="hard">HARD</option></select></label></div>
 <button id="start-match" class="primary">START FIGHT</button>
+<button id="open-gallery" class="secondary gallery-open" type="button">OPEN CHARACTER ANIMATION GALLERY</button>
 <div class="roster">
 <article class="fighter-card ghoniemy-card"><div class="mini-fighter ghoniemy-mini"></div><b>GHONIEMY</b><span>Armored pistol fighter</span><small>120 HEALTH · 0.85 ARMOR</small></article>
 <article class="fighter-card ember-card"><div class="mini-fighter ember-mini"></div><b>EMBER</b><span>Balanced striker</span><small>100 HEALTH · 250 SPEED</small></article>
@@ -22,6 +23,15 @@
 <article class="fighter-card onyx-card"><div class="mini-fighter onyx-mini"></div><b>ONYX</b><span>Heavy fighter</span><small>112 HEALTH · 215 SPEED</small></article>
 </div>
 <p class="temporary-note">TEMPORARY ORIGINAL PLACEHOLDER DESIGNS · REPLACEABLE WITH YOUR ART</p>
+</section>
+
+<section id="character-gallery" class="gallery-panel" hidden aria-labelledby="gallery-title">
+  <div class="gallery-heading"><div><span class="eyebrow">CHARACTER LIBRARY</span><h2 id="gallery-title">Animation Gallery</h2><p>Select a fighter, then preview each available move.</p></div><button id="gallery-back" class="secondary" type="button">BACK TO FIGHTER SELECT</button></div>
+  <div id="gallery-roster" class="gallery-roster" aria-label="Characters"></div>
+  <div class="gallery-workspace">
+    <div class="gallery-stage"><canvas id="gallery-canvas" width="640" height="440" aria-label="Selected character animation preview"></canvas><div id="gallery-status" class="gallery-status" role="status">Select a character to inspect its animations.</div></div>
+    <aside class="gallery-details"><span class="eyebrow">SELECTED CHARACTER</span><h3 id="gallery-character-name">GHONIEMY</h3><p id="gallery-character-role">Armored pistol fighter</p><div id="gallery-animation-list" class="gallery-animation-list" aria-label="Animation choices"></div><p class="gallery-note">Preview only. Combat behaviour and hitboxes are controlled separately by the fight system.</p></aside>
+  </div>
 </section>
 <section id="game-shell" hidden>
 <section class="match-hud" aria-label="Match status">

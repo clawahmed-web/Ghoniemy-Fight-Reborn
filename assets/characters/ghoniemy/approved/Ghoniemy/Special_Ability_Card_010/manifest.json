@@ -1,0 +1,32 @@
+{
+  "character": "Ghoniemy",
+  "card_id": "010",
+  "action": "Special Ability — Energy Ring",
+  "status": "APPROVED",
+  "frame_count": 6,
+  "frames": [
+    "ghoniemy_special_ability_f01.png",
+    "ghoniemy_special_ability_f02.png",
+    "ghoniemy_special_ability_f03.png",
+    "ghoniemy_special_ability_f04.png",
+    "ghoniemy_special_ability_f05.png",
+    "ghoniemy_special_ability_f06.png"
+  ],
+  "sequence": [
+    "Grounded stance / charge start",
+    "Eyes glow",
+    "Lift into the air",
+    "Energy ring forms",
+    "Energy ring expands",
+    "Land in a low stance"
+  ],
+  "background": "transparent RGBA",
+  "crop": "per-frame alpha bounds; all disconnected energy aura/ring components retained",
+  "canvas_px": [
+    512,
+    768
+  ],
+  "format": "six separate PNG frames; no GIF",
+  "approved": true,
+  "approval_note": "User explicitly approved Special Ability Card 010."
+}

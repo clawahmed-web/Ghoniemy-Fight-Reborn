@@ -37,7 +37,7 @@ test("routes every supported combat and terminal action to its sprite clip", () 
   { characterId: "ghoniemy", x: 700, action: "idle", defeated: true, actionTime: 0.2 }
  ];
  drawFighters(c, fighters, { assets, time: 1 });
- assert.deepEqual(names, ["punch", "kick", "special", "hit", "block", "victory", "defeat"]);
+ assert.deepEqual(names, ["punch", "kick", "pistol", "hit", "block", "victory", "defeat"]);
 });
 
 test("uses neutral line-dummy placeholders with readable labels until approved art exists", () => {

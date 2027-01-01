@@ -1,0 +1,24 @@
+{
+  "character": "Ghoniemy",
+  "approved_cards": [
+    "001 Walk",
+    "002 Punch - Tissues",
+    "003 Kick - Earthquake",
+    "004 Block",
+    "005 Special - Pistol",
+    "006 Jump",
+    "007 Fall / KO",
+    "008 Idle / Standing — Breathing",
+    "009 Victory Loop",
+    "010 Special Ability — Energy Ring"
+  ],
+  "approved_card_count": 10,
+  "status": "APPROVED",
+  "note": "All approved animation cards use six separate transparent PNG frames; no GIF animation files are shipped.",
+  "technical_review": "V8: normalized card canvases, removed disconnected fragments, replaced Victory with clean six-frame source, fixed Jump F01 extra pose. In-engine integration still pending.",
+  "special_ability_010": {
+    "frames": 6,
+    "format": "separate transparent PNG files",
+    "gif": false
+  }
+}

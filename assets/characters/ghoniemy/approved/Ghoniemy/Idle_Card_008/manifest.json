@@ -1,0 +1,39 @@
+{
+  "character": "Ghoniemy",
+  "card": "Idle / Standing — Breathing",
+  "card_number": 8,
+  "status": "APPROVED",
+  "frame_count": 6,
+  "frames": [
+    "ghoniemy_idle_breath_f01.png",
+    "ghoniemy_idle_breath_f02.png",
+    "ghoniemy_idle_breath_f03.png",
+    "ghoniemy_idle_breath_f04.png",
+    "ghoniemy_idle_breath_f05.png",
+    "ghoniemy_idle_breath_f06.png"
+  ],
+  "background": "transparent RGBA",
+  "format": "six separate transparent PNG frames; no GIF",
+  "preview": "idle_breathing_card_008_preview.jpg",
+  "animation": "subtle 6-frame looping breathing; feet baseline anchored; subtle 0.6% body rise at peak",
+  "source_note": "Original spec calls for one standing frame with continuous subtle breathing about 1.6px; these six frames implement that loop without inventing a new action.",
+  "technical_repair_v7": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "alpha": "RGBA transparent background retained",
+    "alignment": "consistent card canvas; ground cards share baseline; airborne/fall cards centered",
+    "cleanup": "removed small disconnected neighboring sprite fragments where detected",
+    "status": "repaired_assets_pending_visual_QA"
+  },
+  "technical_repair_v8": {
+    "canvas_px": [
+      512,
+      768
+    ],
+    "alignment": "consistent canvas; ground baseline aligned",
+    "alpha": "transparent RGBA",
+    "cleanup": "disconnected stray components removed"
+  }
+}
