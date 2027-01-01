@@ -176,3 +176,31 @@ test("redesigned interface stays usable on mobile and desktop", async ({ page })
   expect(desktopColumnCount).toBeGreaterThanOrEqual(2);
   expect(desktopColumnCount).toBeLessThanOrEqual(6);
 });
+
+
+test("CPU mode exposes all difficulty levels and advances the opponent AI", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#mode-select").selectOption("ai");
+  await expect(page.locator("#difficulty-wrap")).toBeVisible();
+  await expect(page.locator("#difficulty option")).toHaveCount(3);
+  await expect(page.locator("#difficulty option").evaluateAll(options => options.map(option => option.value)))
+    .resolves.toEqual(["easy", "normal", "hard"]);
+
+  for (const difficulty of ["easy", "normal", "hard"]) {
+    await page.locator("#difficulty").selectOption(difficulty);
+    await page.locator("#start-match").click();
+    await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+    const initial = await page.evaluate(() => ({
+      x: window.GhoniemyFoundation.match.fighters[1].x,
+      controlled: window.GhoniemyFoundation.controls.aiControlled
+    }));
+    expect(initial.controlled).toBe(true);
+    await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].x), {
+      timeout: 2500
+    }).toBeLessThan(initial.x);
+    await page.locator("#back-setup").click();
+  }
+
+  await page.locator("#mode-select").selectOption("local");
+  await expect(page.locator("#difficulty-wrap")).toBeHidden();
+});
