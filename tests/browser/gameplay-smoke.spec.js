@@ -27,10 +27,10 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
   const beforeMove = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x);
   await page.keyboard.down("d");
-  await page.waitForTimeout(220);
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x), { timeout: 3000 }).toBeGreaterThan(beforeMove);
   await page.keyboard.up("d");
-  const afterMove = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x);
-  expect(afterMove).toBeGreaterThan(beforeMove);
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(false);
 
   async function winRound() {
     await page.evaluate(() => {
