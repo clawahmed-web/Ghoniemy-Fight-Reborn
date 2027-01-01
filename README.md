@@ -1,6 +1,6 @@
 # Ghoniemy Fight Reborn
 
-A lightweight browser-based 2D fighting game built with HTML, CSS, JavaScript and Canvas. The current playable build uses temporary vector-rendered fighters for exercising the combat loop. The canonical nine-character roster and move identities are documented below and in `GAMEPLAY_SPEC.md`; final character art and complete animation integration remain in progress.
+A lightweight browser-based 2D fighting game built with HTML, CSS, JavaScript and Canvas. The current playable build uses temporary vector-rendered fighters for exercising the combat loop. The canonical ten-character roster and move identities are documented below and in `GAMEPLAY_SPEC.md`; final character art and complete animation integration remain in progress. The approved target visual direction is Modern 2D Hand-Drawn, not Pixel Art.
 
 ## Run
 
@@ -18,7 +18,7 @@ Open http://localhost:8080.
 npm test
 ```
 
-## Canonical roster — nine fighters
+## Canonical roster — ten fighters
 
 The following names, move identities, descriptions and special conditions are the approved design baseline. Damage values and numeric tuning may be adjusted during balancing, but do not rename, replace or silently reinterpret the moves or their conditions. Full details and unresolved values remain in [GAMEPLAY_SPEC.md](GAMEPLAY_SPEC.md).
 
@@ -46,7 +46,7 @@ The following names, move identities, descriptions and special conditions are th
 - **Evil Yasmin:** disable kick locks opponent buttons for 0.7 seconds. Devil laugh sends 14 crows, each dealing 6 damage (84 total if all connect).
 - **Dead Mahmoud:** in solo-vs-CPU only, dies 5 seconds after round one begins and loses that round. During round one, every hit from him removes one-third of the opponent's current health. During round two, his first hit starts a bleed that removes 25 health over 5 seconds. These special rules override ordinary damage for the specified round events.
 
-## Current temporary playable roster
+| Grandma Yasmin | TBD | TBD | TBD | TBD | TBD — define with the user before implementation; no stats or moves are assumed. |\n\nGrandma Yasmin is included in the roster and must receive her own character card. Her reference and gameplay definition are pending user input.\n\n## Current temporary playable roster
 
 - EMBER — balanced striker.
 - VOLT — faster movement, lower health.
@@ -135,7 +135,7 @@ The following are approved development goals to be evaluated and implemented inc
 - Performance and memory optimization.
 - Reproducible build and CI verification.
 
-## Sprite asset integration
+## Approved visual direction and planning\n\nModern 2D Hand-Drawn (smooth, detailed 2D sprite artwork; not Pixel Art). The first release targets five arenas. Ask the user to define each move/animation appearance before designing or implementing it. See [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).\n\n## Sprite asset integration
 
 The game reads `src/systems/asset-manifest.json` at startup. Character entries can point to local PNG sprite sheets and define per-state clips. Missing or invalid sheets are isolated and the procedural fighter renderer remains available as a fallback. The latest load report is exposed as `window.GhoniemySpriteLoadReport`.
 
@@ -147,4 +147,4 @@ The live camera uses an 18% horizontal dead zone on each side of the viewport an
 
 ## Official gameplay specification
 
-See [GAMEPLAY_SPEC.md](GAMEPLAY_SPEC.md) for the full combat rules, nine-character roster, special conditions, match modes and unresolved tuning values. Preserve each character's move names, identity, descriptions and special conditions when balancing numeric damage values. Do not invent values for unresolved specification items.
+See [GAMEPLAY_SPEC.md](GAMEPLAY_SPEC.md) for the full combat rules and the original nine-character gameplay definitions; Grandma Yasmin is added to the ten-character roster but her definition is pending. Also see [DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) for the approved visual direction and production workflow. The full combat rules and original nine-character roster, special conditions, match modes and unresolved tuning values. Preserve each character's move names, identity, descriptions and special conditions when balancing numeric damage values. Do not invent values for unresolved specification items.
