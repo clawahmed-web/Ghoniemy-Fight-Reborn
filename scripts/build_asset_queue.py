@@ -91,7 +91,7 @@ def main() -> int:
         else:
             entries.append({"path": rel, "size_bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
     if errors:
-        print("\\n".join(errors), file=sys.stderr)
+        print("\n".join(errors), file=sys.stderr)
         return 2
     manifest = {
         "schema_version": 1,
@@ -101,13 +101,13 @@ def main() -> int:
         "assets": entries,
         "notice": "Unapproved intake only; do not integrate or overwrite production assets without user approval."
     }
-    manifest_bytes = (json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n").encode()
+    manifest_bytes = (json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode()
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for entry in entries:
             archive.write(root / entry["path"], entry["path"])
         archive.writestr("ASSET-QUEUE-MANIFEST.json", manifest_bytes)
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
-    output.with_suffix(".sha256").write_text(f"{digest}  {output.name}\\n", encoding="utf-8")
+    output.with_suffix(".sha256").write_text(f"{digest}  {output.name}\n", encoding="utf-8")
     output.with_suffix(".json").write_bytes(manifest_bytes)
     print(f"Packaged {len(entries)} image(s): {output}")
     print(f"SHA-256: {digest}")
