@@ -212,3 +212,83 @@ test("local two-player mode keeps both keyboard control sets independent", async
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });
+
+
+test("mobile touch controls operate jump, crouch, block and all attack actions", async ({ page }) => {
+  const pageErrors = [];
+  const consoleErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#start-match").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+
+  async function touch(key, phase) {
+    const button = page.locator(`#touch-controls [data-game-key="${key}"]`);
+    await expect(button).toBeVisible();
+    await button.dispatchEvent(phase, {
+      pointerId: 71,
+      pointerType: "touch",
+      isPrimary: true,
+      bubbles: true,
+      cancelable: true
+    });
+    return button;
+  }
+
+  await touch("w", "pointerdown");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].pose)).toBe("jump");
+  await touch("w", "pointerup");
+  await touch("x", "pointerdown");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].pose)).toBe("crouch");
+  await touch("x", "pointerup");
+  await touch("s", "pointerdown");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].blocking)).toBe(true);
+  await touch("s", "pointerup");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].blocking)).toBe(false);
+
+  for (const [key, move] of [["f", "Punch"], ["g", "Kick"], ["h", "Special Attacks"]]) {
+    if (key !== "f") {
+      await page.goto("/");
+      await page.locator("#start-match").click();
+      await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+    }
+    await page.evaluate(() => {
+      const [first, second] = window.GhoniemyFoundation.match.fighters;
+      first.x = 360;
+      second.x = 400;
+      first.y = 0;
+      second.y = 0;
+      first.vx = 0;
+      second.vx = 0;
+      first.hitstun = 0;
+      first.action = "idle";
+      first.cooldown = 0;
+      second.health = second.maxHealth;
+      second.defeated = false;
+      second.hitstun = 0;
+      second.vx = 0;
+      second.action = "idle";
+      window.GhoniemyFoundation.input.clear();
+      window.GhoniemyFoundation.controls.previous.forEach(keys => keys.clear());
+    });
+    const beforeHealth = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].health);
+    await touch(key, "pointerdown");
+    await expect.poll(
+      () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].health),
+      { timeout: 1800 }
+    ).toBeLessThan(beforeHealth);
+    await touch(key, "pointerup");
+    await expect.poll(
+      () => page.evaluate(pressedKey => window.GhoniemyFoundation.input.isDown(pressedKey), key)
+    ).toBe(false);
+    console.log(`Touch ${move} resolved a live hit`);
+  }
+
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});
