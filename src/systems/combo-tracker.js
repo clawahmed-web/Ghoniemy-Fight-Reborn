@@ -30,6 +30,9 @@ export function updateComboTracker(tracker, time) {
   if (!tracker || !(tracker.entries instanceof Map) || !Number.isFinite(time) || time < 0) {
     throw new TypeError("Valid combo tracker and time are required");
   }
+  for (const entry of tracker.entries.values()) {
+    if (time < entry.lastHitAt) throw new RangeError("Combo update time must not move backwards");
+  }
   for (const [id, entry] of tracker.entries) {
     if (time - entry.lastHitAt > tracker.windowSeconds) tracker.entries.delete(id);
   }
