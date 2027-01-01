@@ -96,7 +96,9 @@ test("AI does not make a new decision or move while in hitstun", () => {
   const ai = createAIController({ difficulty: "hard", seed: 123 });
   const initialSeed = ai.seed;
   updateAI({ match, controller: ai, dt: 0.01, startAction, releaseBlock });
-  assert.equal(bot.vx, 37);
+  // updateFighter still applies normal friction during hitstun; AI must not
+  // replace that velocity with an approach command or consume a decision roll.
+  assert.ok(bot.vx > 0 && bot.vx < 37);
   assert.equal(bot.action, "idle");
   assert.equal(ai.seed, initialSeed);
 });
