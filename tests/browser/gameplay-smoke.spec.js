@@ -126,3 +126,47 @@ test("starts CPU matches and verifies movement for Easy, Normal and Hard", async
     ).toBeLessThan(initialCpuX);
   }
 });
+
+
+test("mobile viewport exposes and operates touch controls", async ({ page }) => {
+  const pageErrors = [];
+  const consoleErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#start-match").click();
+  await expect(page.locator("#game-shell")).toBeVisible();
+
+  const controls = page.locator("#touch-controls");
+  await expect(controls).toBeVisible();
+  const moveRight = controls.locator('[data-game-key="d"]');
+  await expect(moveRight).toBeVisible();
+
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  const before = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x);
+  await moveRight.dispatchEvent("pointerdown", {
+    pointerId: 41,
+    pointerType: "touch",
+    isPrimary: true,
+    bubbles: true
+  });
+  await expect(moveRight).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(
+    () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x),
+    { timeout: 1500 }
+  ).toBeGreaterThan(before);
+  await moveRight.dispatchEvent("pointerup", {
+    pointerId: 41,
+    pointerType: "touch",
+    isPrimary: true,
+    bubbles: true
+  });
+  await expect(moveRight).toHaveAttribute("aria-pressed", "false");
+
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});
