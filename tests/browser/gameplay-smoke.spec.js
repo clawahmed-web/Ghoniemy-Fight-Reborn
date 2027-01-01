@@ -124,3 +124,39 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });
+
+
+test("redesigned interface stays usable on mobile and desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator("header")).toBeVisible();
+  await expect(page.locator("#start-match")).toBeVisible();
+  await expect(page.locator(".fighter-card")).toHaveCount(6);
+  const mobileLayout = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+    rosterColumns: getComputedStyle(document.querySelector(".roster")).gridTemplateColumns,
+    buttonWidth: document.querySelector("#start-match").getBoundingClientRect().width
+  }));
+  expect(mobileLayout.document).toBeLessThanOrEqual(mobileLayout.viewport + 1);
+  expect(mobileLayout.buttonWidth).toBeGreaterThan(250);
+
+  await page.locator("#open-gallery").click();
+  await expect(page.locator("#character-gallery")).toBeVisible();
+  await expect(page.locator(".gallery-character")).toHaveCount(6);
+  await page.locator(".gallery-character").filter({ hasText: "NADEEN" }).click();
+  await expect(page.locator("#gallery-character-name")).toHaveText("NADEEN");
+  await page.locator("#gallery-back").click();
+  await page.locator("#start-match").click();
+  await expect(page.locator("#game-shell")).toBeVisible();
+  await expect(page.locator(".touch-controls")).toBeVisible();
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desktopLayout = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+    rosterColumns: getComputedStyle(document.querySelector(".roster")).gridTemplateColumns
+  }));
+  expect(desktopLayout.document).toBeLessThanOrEqual(desktopLayout.viewport + 1);
+  expect(desktopLayout.rosterColumns.split(" ").length).toBe(6);
+});
