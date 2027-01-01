@@ -6,18 +6,18 @@ This file is the handoff point for future continuation. Work from the existing H
 - [x] Keep the existing HTML/CSS/JavaScript project and architecture.
 - [x] Add a requirements reference document.
 - [x] Add a capability/tooling reference document.
-- [x] Archive the five original Ghoniemy source sheets in GitHub.
-- [x] Keep the multi-source sprite loader and animation manifest in the codebase.
-- [x] Verify all five original source-sheet SHA-256 checksums against the uploaded PNGs in the current session; all five match exactly.
+- [ ] Rebuild an approved Ghoniemy source-sheet set from the user's supplied references; the five previous originals were explicitly deleted from `main` on 2027-01-01.
+- [x] Keep the multi-source sprite loader and animation manifest infrastructure in the codebase.
+- [ ] Re-verify checksums and measured frame metadata for every newly approved sheet.
 - [x] Harden the archive workflow: manual-only trigger, verify each download against its pinned SHA-256 before replacing any tracked asset, then verify the repository checksum manifest.
 - [ ] Locate the original Khaled character sheets from the prior work and archive them unchanged. Current repository tree has no Khaled asset files; do not invent them.
 
 ## P1 — Complete Ghoniemy animation set
-- [x] Idle source sheet.
-- [x] Walk source sheet.
-- [x] Jump source sheet.
-- [x] Crouch source sheet.
-- [x] Block source sheet.
+- [ ] Idle source sheet (previous original removed; replacement pending approval).
+- [ ] Walk source sheet (previous original removed; replacement pending approval).
+- [ ] Jump source sheet (previous original removed; replacement pending approval).
+- [ ] Crouch source sheet (previous original removed; replacement pending approval).
+- [ ] Block source sheet (previous original removed; replacement pending approval).
 - [ ] Punch sprite sheet.
 - [ ] Kick sprite sheet.
 - [ ] Special attack sprite sheet.
@@ -136,3 +136,10 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Detect duplicate HTML IDs and preserve required match, mode, difficulty, touch-control and health accessibility hooks.
 - [x] Verify with GitHub Actions Tests run #301 on `6200193f18aa0c0b1342ba46dfc3c5e03c4b3102`; syntax check and full `npm test` passed.
 - [ ] Real-browser gameplay smoke tests remain outstanding; static DOM contract coverage is not a substitute.
+
+
+## 2027-01-01 source-sheet removal recovery
+- User explicitly requested deletion of the five original Ghoniemy source sheets; they are no longer in `main`.
+- Tests run #308 failed because the manifest still referenced the removed idle PNG (120 passed, 1 failed).
+- Patch 302 clears stale manifest registrations and tests the empty-manifest procedural fallback.
+- The next roadmap code task remains browser-level smoke coverage for fighter selection and a complete round. Sprite replacements must follow the user-approved reference/animation review process.
