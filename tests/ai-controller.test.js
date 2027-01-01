@@ -48,3 +48,39 @@ test("AI decision rejects invalid inputs", () => {
   const settings = createAIController().settings;
   assert.throws(() => chooseAIAction({ distance: -1, roll: 0.5, opponentAttacking: false, settings }), /Valid/);
 });
+
+
+test("AI enters Block when a close opponent is attacking", () => {
+  const match = createMatch();
+  const [human, bot] = match.fighters;
+  human.x = 500;
+  bot.x = 560;
+  human.action = "Punch";
+  const ai = createAIController({ difficulty: "hard", seed: 1 });
+  updateAI({ match, controller: ai, dt: 0.01, startAction, releaseBlock });
+  assert.equal(bot.action, "Block");
+  assert.equal(bot.blocking, true);
+});
+
+test("AI starts a Special Attack when a close-range decision selects it", () => {
+  const match = createMatch();
+  const [human, bot] = match.fighters;
+  human.x = 500;
+  bot.x = 620;
+  const ai = createAIController({ difficulty: "hard", seed: 4448 });
+  updateAI({ match, controller: ai, dt: 0.01, startAction, releaseBlock });
+  assert.equal(bot.action, "Special Attacks");
+});
+
+test("AI releases Block when its next decision is idle", () => {
+  const match = createMatch();
+  const [human, bot] = match.fighters;
+  human.x = 500;
+  bot.x = 560;
+  bot.action = "Block";
+  bot.blocking = true;
+  const ai = createAIController({ difficulty: "hard", seed: 42000 });
+  updateAI({ match, controller: ai, dt: 0.01, startAction, releaseBlock });
+  assert.equal(bot.action, "idle");
+  assert.equal(bot.blocking, false);
+});
