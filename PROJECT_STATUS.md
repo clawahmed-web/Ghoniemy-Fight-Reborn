@@ -175,3 +175,13 @@
 - Commits: `33ea968` (HTML), `8f528a6` (CSS), `e55e70e` (sprite preview integration), `c0119a3` (browser assertions).
 - Verification boundary: no Actions run was returned for the latest test commit at the time of this note. Do not mark browser verification complete until CI runs on `c0119a3` and passes.
 - Gameplay combat rules and hitboxes were not changed. This patch connects existing approved idle art to character select; it does not claim the complete roster or all combat animations are finished.
+
+
+## 2027-01-02 — approved combat animation fallback and timing
+- Updated the fighter renderer so a character with registered approved Idle artwork never falls back to the invented line-dummy renderer merely because a particular action clip is missing; the approved Idle clip is held until the missing action art is supplied and approved.
+- Locomotion now selects a registered Run clip when available, otherwise Walk.
+- Added `khodBox` to the action-clock animation set so Nadeen's tissue-box action advances from its own actionTime rather than global match time.
+- Added renderer regressions for missing-action fallback and Nadeen Khod Box timing.
+- Commits: `ccba969` renderer; `3dbae98` tests.
+- CI status: no workflow run was returned for `3dbae98cbc03662619244d09ee450a38dcde02c5` at the time of this update. Do not mark this patch verified until Actions completes successfully.
+- No combat damage, attack timing, hitboxes, approved art files, or arena rendering were changed.
