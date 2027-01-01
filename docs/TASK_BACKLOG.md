@@ -263,3 +263,15 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Verify the new mobile touch combat test and full Node/Chromium workflow on commit `748a172320936f0247d79cf4121081e8b0d20c99`.
 - [ ] Add two-player touch layout/control ownership coverage after confirming the current single-player touch action set.
 - No gameplay code, damage values, move names, character art, arena backgrounds, or line-dummy rendering changed.
+
+
+## 2027-01-02 UI roadmap approval and Patch 313
+- User approved the complete UI roadmap, Patch 313–331, with the Hybrid direction (AAA presentation with arcade fighting-game identity).
+- Execution is staged on ui/hybrid-redesign; do not merge to main without explicit user approval.
+- [x] Patch 313: add a responsive hybrid cinematic main menu.
+- [x] Patch 313: wire Quick Fight to the current default local match and Character Select to the existing setup screen.
+- [x] Patch 313: update Chromium browser flows to navigate through the new main menu.
+- [ ] Patch 313: verify Node and real Chromium workflows on the exact branch head.
+- [ ] Patch 314: redesign the character selection screen and cards without changing character identities, approved art, or gameplay definitions.
+- Remaining approved sequence: Patch 315 Versus Screen; 316 In-Game HUD; 317 Mobile Controls UI; 318 Results Screen; 319 Settings; 320 transitions; 321 fighter preview/cards; 322 arena presentation; 323 HUD/combo effects; 324 visual-system consistency; 325 responsive refinement; 326–331 desktop/mobile/gameplay regression, fixes, final visual QA and documentation.
+- Preserve current arena backgrounds and temporary line dummies. Do not invent character art, moves, choreography, arena themes, or unresolved character stats.
