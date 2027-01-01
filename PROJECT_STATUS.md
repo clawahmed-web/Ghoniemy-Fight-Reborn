@@ -175,3 +175,10 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Added a multi-attacker regression test proving that a rejected backwards maintenance timestamp cannot partially expire earlier map entries before a later entry triggers the validation error.
 - The existing implementation validates all timestamps before mutating the map; this change adds explicit regression coverage without changing runtime behavior.
 - GitHub Actions verification is pending for this commit.
+
+
+## Sprite manifest integrity preflight (2027-01-01)
+- Added `tests/asset-manifest-integrity.test.js` using Node built-ins only; no package dependencies were added.
+- The test checks manifest schema/format, non-empty registered animation entries, repository-contained relative paths, file presence, PNG signature, positive frame metadata, and that each frame grid fits within the PNG dimensions recorded in its header.
+- This validates the five currently registered original Ghoniemy sheets without modifying or recompressing any source artwork.
+- The test has been committed; repository CI is the verification gate. It does not claim browser playtesting or visual QA.
