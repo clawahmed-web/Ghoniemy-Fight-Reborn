@@ -139,3 +139,12 @@
 - Added the existing player controller to the read-only `window.GhoniemyFoundation` diagnostic surface so browser failures can report the active input map, speed, action and velocity without changing combat behavior.
 - Updated the browser smoke test to click the visible arena before keyboard input and pass the recorded movement baseline into the browser polling callback.
 - The latest browser run must still prove movement and the complete round/replay sequence before Patch 304 can be marked complete. This patch is a diagnostic/test correction, not a claim that movement has been fixed.
+
+
+## Patch 304 — Chromium fixed-step loop root cause and fix
+
+- Chromium run #346 showed `loop.running=true` and keyboard input was captured, but the fixed-step update count remained zero and the fighter stayed at x=360.
+- Root cause: `requestAnimationFrame` and `cancelAnimationFrame` were stored as unbound function references and invoked as GameLoop instance properties. Browser Web IDL methods require the Window/global receiver, so scheduling failed before the first update.
+- Updated the default callbacks in `src/core/game-loop.js` to call `globalThis.requestAnimationFrame` and `globalThis.cancelAnimationFrame`, preserving the global receiver.
+- Added a regression test that verifies both default callbacks execute with `globalThis` as their receiver.
+- The latest Chromium workflow must still confirm live movement and the full round/replay flow before Browser QA is marked complete.
