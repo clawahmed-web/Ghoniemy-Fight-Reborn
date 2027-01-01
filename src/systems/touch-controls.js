@@ -15,7 +15,7 @@ export function bindTouchControls(input, root) {
         try { button.setPointerCapture?.(event.pointerId); } catch {}
         active.set(button, event.pointerId);
       }
-      input.press(key);
+      input.press(key, "touch");
       button.classList?.add("is-pressed");
       button.setAttribute?.("aria-pressed", "true");
     };
@@ -23,7 +23,7 @@ export function bindTouchControls(input, root) {
       event.preventDefault?.();
       if (active.has(button) && event.pointerId !== undefined && active.get(button) !== event.pointerId) return;
       active.delete(button);
-      input.release(key);
+      input.release(key, "touch");
       button.classList?.remove("is-pressed");
       button.setAttribute?.("aria-pressed", "false");
     };
@@ -36,7 +36,7 @@ export function bindTouchControls(input, root) {
       button.removeEventListener("pointerup", up);
       button.removeEventListener("pointercancel", up);
       button.removeEventListener("lostpointercapture", up);
-      input.release(key);
+      input.release(key, "touch");
     });
   }
   return () => cleanups.forEach(cleanup => cleanup());
