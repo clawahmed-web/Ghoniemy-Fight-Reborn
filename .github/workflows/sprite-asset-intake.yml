@@ -5,6 +5,7 @@ on:
     paths:
       - "assets/inbox/**"
       - "scripts/build_asset_queue.py"
+      - "tests/test_asset_queue.py"
       - ".github/workflows/sprite-asset-intake.yml"
   workflow_dispatch:
   schedule:
