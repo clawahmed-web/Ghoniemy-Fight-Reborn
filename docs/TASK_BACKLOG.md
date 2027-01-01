@@ -73,3 +73,7 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Reject combo-maintenance updates whose timestamp predates any active entry's last hit; the rejected update leaves entries untouched.
 - [x] Add regression coverage for rollback rejection and subsequent valid maintenance at the original timestamp.
 - [ ] Verify the pushed change with the full GitHub Actions test workflow.
+
+## 2027-01-01 combo maintenance atomicity regression
+- [x] Added a regression test proving timestamp rollback is validated across all active combo entries before any expired entry is removed.
+- [ ] Verify the regression with the full GitHub Actions test workflow.
