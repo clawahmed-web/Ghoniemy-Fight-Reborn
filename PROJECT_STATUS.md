@@ -164,3 +164,9 @@ GitHub Actions is configured to run `npm test`. Browser playtesting and visual Q
 - Added a regression test covering timestamp rollback rejection and preservation of the existing entry.
 - The change is committed to main; full CI verification is pending.
 - Browser playtesting remains unverified. The next priority is an end-to-end browser smoke test for both match modes, then integrating the remaining original Ghoniemy action sheets when approved artwork exists.
+
+
+## 2027-01-01 combo maintenance clock validation
+- [x] Reject combo-maintenance updates whose timestamp predates any active entry's last hit; the rejected update leaves entries untouched.
+- [x] Add regression coverage for rollback rejection and subsequent valid maintenance at the original timestamp.
+- [ ] Verify the pushed change with the full GitHub Actions test workflow.
