@@ -279,3 +279,13 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Immediate next implementation task: inspect and fix the failed exact-head CI for draft PR #5 / Patch 313 Main Menu; rerun Node and real Chromium checks on the PR head.
 - [ ] Do not start Patch 314 until Patch 313 acceptance passes.
 - [ ] Keep PRs #1–#5 unmerged until explicit user approval.
+
+
+## 2027-01-02 — Patch 313 CI failure corrected in PR branch
+- [x] Inspect failed run #483 and identify both browser failures as stale navigation setup in tests, not game runtime failures.
+- [x] Update Local Two-Player test to enter Character Select before clicking Start Fight.
+- [x] Update extended mobile touch test and its repeated match resets to use Quick Fight.
+- [x] Push corrections to PR #5 branch: `c46e4a97fe578117be971e1095b138f9588f3130`, then `5c4c044ad35ed21083df8b09ff390c577edfd2e1`.
+- [ ] Verify Node and real Chromium suites on exact PR head `5c4c044ad35ed21083df8b09ff390c577edfd2e1`; no workflow run for this head was visible at handoff.
+- Main documentation workflow runs #487–#490 all passed; latest main HEAD is `b31867e298899c57baeb97246c77becfce4b68ab`.
+- PR #5 remains draft/unmerged. Do not begin Patch 314 until Patch 313's exact-head browser suite passes.
