@@ -401,3 +401,10 @@
 - Verifies the manifest loader reports the request failure, the browser page has no uncaught error, and Quick Fight still reaches an active match with the existing procedural fighter fallback visible.
 - Test-only change; production manifest, approved sprite assets, character definitions, rendering rules and combat values are unchanged.
 - Verified: GitHub Actions run #603 passed on exact final docs HEAD `e7259c998c8b8242e616a67a8d988568d4f33844`; code/test HEAD passed in run #601.
+
+
+## 2027-01-02 Patch 329 — valid sprite-sheet browser integration
+- Added a self-contained test PNG fixture generated in the Playwright test; it is served only through a route interception and is not written into the repository's production asset folders.
+- The intercepted manifest registers `idle` and `walk` clips from the same sheet. Chromium verifies both clips resolve to the same decoded image and that the actual fighter renderer draws the sprite pixels during a live match instead of the procedural dummy.
+- No production manifest entries, approved artwork, source sheets, character data, move choreography or gameplay values were changed.
+- GitHub Actions verification is pending on the exact latest branch HEAD.
