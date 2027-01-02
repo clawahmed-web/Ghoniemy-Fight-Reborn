@@ -478,3 +478,11 @@
 - Verified the final pointer cancellation clears the mapped key and pressed state; a subsequent lost-pointer-capture event also releases the control.
 - No production input code or gameplay behavior changed.
 - Verified GitHub Actions Tests run #652 on exact code/test HEAD `1d77441684faf6a2f09bf1e95e43c7fa93129ddc`: Node syntax, npm tests and all 34 real-Chromium tests passed.
+
+
+## 2027-01-02 Patch 339 — touch-state cleanup across match navigation (verified)
+- Added an explicit reset operation to the touch-control binding so active pointer ownership, mapped input keys and `aria-pressed` feedback can be cleared without removing listeners.
+- Reset both Player 1 and Player 2 touch decks when leaving the active match for fighter selection and when the document becomes hidden.
+- Updated pagehide cleanup to dispose both touch-control bindings, including Player 2.
+- Added real-Chromium coverage that holds both players' movement controls, navigates back to fighter selection, verifies both keys and pressed states clear, then starts another match and confirms Player 2 touch input still works.
+- Verified GitHub Actions Tests run #657 on exact code/test HEAD `64227689ed0729afac7d1a618983b0fd5e661873`: Node syntax, npm tests and all 35 real-Chromium tests passed.
