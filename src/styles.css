@@ -311,3 +311,184 @@ html.reduced-motion *,html.reduced-motion *::before,html.reduced-motion *::after
 .touch-player-two:not([hidden]){display:flex}
 .touch-player-heading{align-self:center;min-width:54px;color:#8ed4f1;font:900 10px system-ui,sans-serif;letter-spacing:.1em}
 @media(max-width:760px),(pointer:coarse){.touch-player-two:not([hidden]){display:flex;flex-wrap:wrap}.touch-player-two .touch-movement,.touch-player-two .touch-actions{flex:1;min-width:0}.touch-player-two button{min-width:42px;min-height:48px;padding:8px 5px;font-size:10px}}
+
+
+
+/* Patch 340 — full visual rebuild: fighting-game identity, character-led layout */
+:root{
+  --gold:#f0bd58;--gold-hot:#ffd47c;--red:#d84b43;--ink:#080b12;
+  --panel:#111824;--panel2:#182232;--line:#ffffff20;--muted:#9ba8b8;
+}
+html,body{background:#080b12}
+body{
+  display:block;min-height:100svh;padding:0;
+  background:
+    radial-gradient(ellipse at 50% -15%,#25364d 0,transparent 48%),
+    radial-gradient(ellipse at 100% 75%,#321b20 0,transparent 35%),#080b12;
+}
+.shell{width:min(1440px,100%);margin:0 auto;padding:22px clamp(14px,3vw,44px) 28px;gap:20px}
+header{
+  min-height:76px;padding:0 4px 16px;border-bottom:1px solid #ffffff18;
+  gap:15px;position:relative;
+}
+.mark{
+  width:58px;height:58px;border:1px solid #f0bd5877;border-radius:16px;
+  background:linear-gradient(145deg,#25364d,#101722);font-size:21px;
+  box-shadow:0 8px 30px #0008,inset 0 1px #ffffff25;
+}
+h1{font-size:clamp(19px,2vw,26px);line-height:.95;letter-spacing:.11em}
+h1 b{display:block;color:var(--gold);margin-top:4px}
+header small{font-size:9px;letter-spacing:.24em;margin-top:7px}
+.build{border:1px solid #ffffff22;background:#101722;border-radius:5px;color:#c2cbd7;font-weight:800;letter-spacing:.13em;padding:10px 14px}
+.main-menu{
+  min-height:clamp(520px,68vh,720px);padding:clamp(28px,5vw,72px);
+  grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);
+  border:1px solid #ffffff24;border-radius:5px;
+  background:
+    linear-gradient(90deg,#0c121df7 0%,#0c121de8 45%,#0c121d66 100%),
+    radial-gradient(ellipse at 76% 45%,#6c3b2a66,transparent 42%),
+    linear-gradient(145deg,#26354a,#101723 58%,#1c202b);
+  box-shadow:0 28px 90px #0009,inset 0 0 0 1px #ffffff08;
+}
+.main-menu:before{
+  background:
+    linear-gradient(115deg,transparent 0 57%,#f0bd5812 57.1% 57.25%,transparent 57.35%),
+    repeating-linear-gradient(135deg,transparent 0 42px,#ffffff06 43px 44px,transparent 45px 86px);
+}
+.menu-copy{max-width:650px}
+.menu-kicker{font-size:12px;letter-spacing:.28em;color:#f2c66e}
+.menu-kicker:before{background:var(--red);width:42px;height:3px}
+.menu-copy h2{
+  font-family:Impact,"Arial Narrow",system-ui,sans-serif;
+  font-size:clamp(58px,8.5vw,112px);line-height:.82;letter-spacing:.005em;
+  margin:25px 0 22px;text-transform:uppercase;
+}
+.menu-copy h2 em{color:var(--gold);text-shadow:0 5px 30px #e8a83d44}
+.menu-copy h2 span{font-size:.68em;letter-spacing:.22em;color:#d6dfeb}
+.menu-copy>p{font-size:clamp(16px,1.6vw,21px);letter-spacing:.03em;color:#bdc7d3}
+.menu-actions{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(150px,1fr);max-width:490px;gap:10px;margin-top:35px}
+.menu-actions button{min-height:58px;border-radius:4px;font-size:12px;letter-spacing:.17em}
+.menu-primary{grid-row:span 2;min-height:126px!important;text-align:left;padding:22px!important;position:relative}
+.menu-primary span{position:absolute;right:22px;bottom:18px;font-size:24px}
+.menu-secondary{border-color:#ffffff28;background:#141e2c;color:#e3e9f0}
+.menu-secondary:hover{background:#202d3e;border-color:#f0bd5866}
+.menu-meta{margin-top:42px;font-size:10px;color:#8492a4;letter-spacing:.18em}
+.menu-emblem{min-width:0;display:grid;justify-items:center;align-content:center;position:relative}
+.hero-art-frame{
+  position:relative;width:min(100%,490px);height:clamp(330px,48vw,540px);
+  display:grid;place-items:end center;overflow:hidden;
+  border:1px solid #ffffff20;border-radius:3px;
+  background:linear-gradient(180deg,#182436aa,#080d16 92%);
+  box-shadow:0 25px 70px #0009,inset 0 0 50px #e9b95b0d;
+}
+.hero-art-frame:before{
+  content:"";position:absolute;inset:12px;border:1px solid #f0bd5833;z-index:1;pointer-events:none;
+  clip-path:polygon(0 0,24% 0,24% 1px,1px 1px,1px 24%,0 24%,0 0,100% 0,100% 24%,calc(100% - 1px) 24%,calc(100% - 1px) 1px,76% 1px,76% 0,100% 0,100% 100%,76% 100%,76% calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) 76%,100% 76%,100% 100%,0 100%,0 76%,1px 76%,1px calc(100% - 1px),24% calc(100% - 1px),24% 100%);
+}
+.hero-art-glow{position:absolute;inset:12% 4% 0;border-radius:50%;background:radial-gradient(ellipse,#e5a94c38,transparent 68%);filter:blur(16px)}
+.hero-fighter-art{
+  position:relative;z-index:2;display:block;height:96%;width:100%;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(0 15px 20px #000b);
+  animation:hero-idle 4s ease-in-out infinite;
+}
+@keyframes hero-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hero-art-label{
+  position:absolute;z-index:3;left:14px;bottom:14px;padding:9px 12px;
+  border-left:3px solid var(--gold);background:#080d16e8;color:#e9edf3;
+  font-size:9px;font-weight:900;letter-spacing:.2em;
+}
+.emblem-side{margin-top:12px;color:#9aa7b8;font-size:9px;letter-spacing:.28em}
+footer{
+  padding:4px 5px 0;color:#78869a;font-size:9px;letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.setup,.settings-screen,.results-screen,.versus-screen{
+  padding:clamp(18px,3vw,34px);border:1px solid #ffffff20;border-radius:5px;
+  background:linear-gradient(145deg,#151f2e,#0e1520 75%);
+  box-shadow:0 20px 60px #0006;
+}
+.setup-title{text-align:left;border-bottom:1px solid #ffffff18;padding-bottom:20px}
+.setup-title>span,.settings-heading>span{font-size:10px;font-weight:900;letter-spacing:.25em;color:var(--gold)}
+.setup-title h2,.settings-heading h2{font-size:clamp(28px,4vw,42px);letter-spacing:.015em;text-transform:uppercase}
+.setup-title p{color:#a8b4c4;font-size:13px;line-height:1.6}
+.select-grid{margin-top:22px}
+.setup label{font-size:9px;font-weight:900;letter-spacing:.17em;color:#aeb9c9}
+.setup select{
+  min-height:48px;padding:0 14px;border-radius:4px;border:1px solid #ffffff24;
+  background:#0a111c;color:#f3f5f7;font-size:12px;font-weight:700;letter-spacing:.04em;
+}
+.fighter-preview{border-radius:4px;background:#0b121d;border:1px solid #ffffff1c;padding:20px}
+.preview-side{gap:9px}
+.preview-side strong{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(22px,3vw,32px);letter-spacing:.06em}
+.preview-vs{width:42px;height:42px;display:grid;place-items:center;border:1px solid #f0bd5866;border-radius:50%;color:var(--gold);font-size:13px}
+.primary,.secondary{border-radius:4px;min-height:48px}
+.primary{background:linear-gradient(110deg,#f5c96f,#d9983f);box-shadow:0 8px 25px #d99b3b25}
+.roster-section{margin-top:30px;padding-top:24px;border-top:1px solid #ffffff20}
+.roster-heading h3{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(25px,3vw,36px);letter-spacing:.06em}
+.roster{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.fighter-card{
+  position:relative;min-width:0;overflow:hidden;justify-items:start;align-content:start;
+  padding:10px;border-radius:4px;border:1px solid #ffffff20;
+  background:linear-gradient(155deg,#1b293a,#0b121d 72%);
+  transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+.fighter-card:hover{transform:translateY(-4px);border-color:#f0bd5877;background:linear-gradient(155deg,#27364a,#0d1521 72%)}
+.card-art-placeholder{
+  width:100%;height:clamp(120px,15vw,190px);display:grid;place-items:center;
+  margin:0 0 10px;border:1px solid #ffffff14;border-radius:2px;
+  background:radial-gradient(ellipse at 50% 65%,#45536b 0,transparent 48%),linear-gradient(145deg,#1b2a3d,#0a111a);
+}
+.card-art-placeholder span{font-family:Impact,sans-serif;font-size:clamp(34px,5vw,56px);color:#ffffff24}
+.card-copy b{font-size:15px;letter-spacing:.08em}
+.card-copy span{font-size:10px;color:#c3ccd8}
+.card-status{margin-top:8px}
+.temporary-note{font-size:9px;text-align:left;letter-spacing:.08em}
+.settings-screen{min-height:440px}
+.settings-heading{text-align:left}
+.settings-options{max-width:760px;margin:26px 0}
+.setting-row{border:1px solid #ffffff1c;border-radius:4px;background:#0b121d;padding:18px}
+.settings-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:800px){
+  .main-menu{grid-template-columns:1fr minmax(220px,.7fr);padding:28px;min-height:540px}
+  .hero-art-frame{height:390px}
+  .menu-copy h2{font-size:clamp(50px,8vw,76px)}
+  .roster{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  body{padding:0}
+  .shell{padding:12px 12px 22px;gap:13px}
+  header{min-height:60px;padding-bottom:12px;gap:9px}
+  .mark{width:44px;height:44px;border-radius:11px;font-size:17px}
+  h1{font-size:17px}
+  header small{font-size:7px;letter-spacing:.15em}
+  .build{max-width:108px;font-size:7px;line-height:1.35;padding:7px;text-align:center}
+  .main-menu{
+    min-height:unset;display:flex;flex-direction:column;align-items:stretch;
+    padding:23px 17px 16px;gap:16px;
+  }
+  .menu-copy h2{font-size:clamp(49px,14vw,72px);margin:20px 0 13px}
+  .menu-kicker{font-size:9px;letter-spacing:.18em}
+  .menu-copy>p{font-size:14px;line-height:1.45}
+  .menu-actions{grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+  .menu-actions button{min-height:48px;padding:0 10px;font-size:9px;letter-spacing:.1em}
+  .menu-primary{grid-column:1/-1;grid-row:auto;min-height:54px!important;text-align:center}
+  .menu-primary span{right:13px;bottom:12px;font-size:18px}
+  .menu-meta{margin-top:20px;font-size:7px;gap:7px;letter-spacing:.09em}
+  .menu-emblem{width:100%}
+  .hero-art-frame{width:100%;height:clamp(270px,78vw,390px)}
+  .hero-fighter-art{height:98%}
+  .emblem-side{font-size:7px;margin-top:7px}
+  .setup{padding:17px 12px}
+  .setup-title h2{font-size:29px}
+  .select-grid,.mode-row{grid-template-columns:1fr;gap:10px}
+  .fighter-preview{padding:12px;gap:8px}
+  .preview-side strong{font-size:18px}
+  .roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card-art-placeholder{height:clamp(110px,36vw,160px)}
+  .fighter-card{padding:8px}
+  .card-copy b{font-size:12px}
+  .card-copy span,.card-copy small{font-size:9px}
+  .settings-screen{padding:20px 14px}
+  footer{font-size:7px;gap:5px;line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){.hero-fighter-art{animation:none}.fighter-card{transition:none}}
