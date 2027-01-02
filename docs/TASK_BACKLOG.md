@@ -388,3 +388,17 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add mobile overlay geometry coverage.
 - [ ] Verify full Node + Chromium workflow on latest exact branch HEAD.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 322 — arena presentation (verified)
+- [x] Add restrained presentation overlays for the temporary stage and renderer status.
+- [x] Preserve canvas, stage renderer, floor, camera, parallax and neutral test dummies.
+- [x] Verify mobile overlay bounds in Chromium (run #557); latest Patch 322 documentation HEAD passed in run #559.
+
+## 2027-01-02 Patch 323 — HUD and combo effects
+- [x] Connect the existing combo tracker to the live HUD without changing combo rules or combat values.
+- [x] Show consecutive hit count and accumulated damage; hide the callout after combo expiry.
+- [x] Respect reduced-motion settings in combo callout styling.
+- [x] Add browser integration coverage for combo display and expiry.
+- [ ] Verify full Node + Chromium workflow on latest exact branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
