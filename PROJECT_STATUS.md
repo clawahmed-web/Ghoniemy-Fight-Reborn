@@ -428,4 +428,4 @@
 - Made the Start Fight and Back to Fighter Select controls explicit `type="button"` elements.
 - Added real-Chromium checks for accessible names on the primary screens, buttons, form controls and health progress meters.
 - Added keyboard-only navigation coverage for the three main-menu actions and Enter activation of Character Select.
-- No visual redesign, game logic, combat behavior or character data changed. GitHub Actions verification is pending.
+- No visual redesign, game logic, combat behavior or character data changed. Verified: GitHub Actions run #623 passed on exact final docs HEAD `eff3ce1a978490d5ba5f5c4b1f58d607d8276dfe`; the Node and real-Chromium suites passed.
