@@ -495,5 +495,5 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Require the approved PNG sheet format in every production manifest path.
 - [x] Reject test, fixture, mock and test-runner directory segments from production sprite paths.
 - [x] Leave the production manifest and all approved assets untouched.
-- [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD.
+- [x] Verify full Node + Chromium workflow in GitHub Actions run #617 on exact final docs HEAD `71f453dbb1c8c8fc81b4719562ab27f3d3162cea`.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
