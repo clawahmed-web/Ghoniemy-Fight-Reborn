@@ -421,3 +421,11 @@
 - Rejects production manifest references to `test`, `tests`, `fixture`, `fixtures`, `__tests__`, `mock` or `mocks` path segments, so in-memory browser fixtures cannot be registered as game art.
 - The current production manifest remains unchanged and empty; no approved art, game behavior, character definitions or animations were modified.
 - Verified: GitHub Actions run #617 passed on exact final docs HEAD `71f453dbb1c8c8fc81b4719562ab27f3d3162cea`; Node and Chromium suites passed.
+
+
+## 2027-01-02 Patch 332 — accessibility semantics and keyboard menu navigation
+- Added an explicit accessible label to the live-match shell and connected the setup section to its visible heading.
+- Made the Start Fight and Back to Fighter Select controls explicit `type="button"` elements.
+- Added real-Chromium checks for accessible names on the primary screens, buttons, form controls and health progress meters.
+- Added keyboard-only navigation coverage for the three main-menu actions and Enter activation of Character Select.
+- No visual redesign, game logic, combat behavior or character data changed. GitHub Actions verification is pending.
