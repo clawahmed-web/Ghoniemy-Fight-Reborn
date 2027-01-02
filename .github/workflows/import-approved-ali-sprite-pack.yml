@@ -57,7 +57,7 @@ jobs:
                   raise SystemExit("QA report does not match approved Ali package")
               if len(qa.get("moves", [])) != 11 or any(not m.get("frames_complete") or not m.get("has_spritesheet") for m in qa["moves"]):
                   raise SystemExit("QA report move/frame/spritesheet validation failed")
-              if index.get("character") != "Ali" or index.get("status") != "approved":
+              if index.get("character") != "Ali" or index.get("status") != "final_visual_qa_completed" or len(index.get("approved_moves", [])) != 11:
                   raise SystemExit("Approved index does not identify an approved Ali package")
               for name in pngs:
                   info = z.getinfo(name)
