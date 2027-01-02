@@ -363,3 +363,20 @@ test("pre-match versus screen identifies both selected fighters and clears after
   await expect(page.locator("#game-shell")).toBeVisible();
   await expect(page.locator("#round-label")).toHaveText("ROUND 1");
 });
+
+
+test("in-game HUD shows live numeric vitality alongside accessible health bars", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#menu-quick-fight").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  await expect(page.locator("#p1-health-value")).toHaveText(/\d+ \/ \d+/);
+  await expect(page.locator("#p2-health-value")).toHaveText(/\d+ \/ \d+/);
+  const values = await page.evaluate(() => ({
+    p1: document.querySelector("#p1-health-value").textContent,
+    p2: document.querySelector("#p2-health-value").textContent,
+    max1: window.GhoniemyFoundation.match.fighters[0].maxHealth,
+    max2: window.GhoniemyFoundation.match.fighters[1].maxHealth
+  }));
+  expect(values.p1).toBe(`${values.max1} / ${values.max1}`);
+  expect(values.p2).toBe(`${values.max2} / ${values.max2}`);
+});
