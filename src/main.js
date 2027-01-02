@@ -22,6 +22,17 @@ import{createComboTracker,recordComboHit,updateComboTracker,clearComboTracker}fr
 import{bindTouchControls}from"./systems/touch-controls.js";
 
 const $=id=>document.getElementById(id);
+function showScreen(targetId,hideIds=[]){
+ for(const id of hideIds){const panel=$(id);if(panel)panel.hidden=true}
+ const target=$(targetId);if(!target)return;
+ target.hidden=false;
+ target.classList.remove("screen-enter");
+ void target.offsetWidth;
+ target.classList.add("screen-enter");
+ target.addEventListener("animationend",event=>{
+  if(event.target===target&&event.animationName==="screen-enter")target.classList.remove("screen-enter");
+ },{once:true});
+}
 const canvas=$("game"),ctx=canvas.getContext("2d",{alpha:false});
 const stage=new Stage(),input=new InputManager(),scenes=new SceneManager(),assets=new AssetRegistry(),camera=new Camera2D();
 const viewport=new Viewport({logicalWidth:960,logicalHeight:540});
@@ -94,26 +105,26 @@ function applySettings(){
  $("settings-save-status").textContent=saved?"Preferences saved on this device.":"Preferences apply for this session; device storage is unavailable.";
 }
 function openSettings(){
- $("main-menu").hidden=true;$("setup").hidden=true;$("settings-screen").hidden=false;
+ showScreen("settings-screen",["main-menu","setup"]);
  $("setting-reduced-motion").checked=readSetting(settingsKeys.reducedMotion);
  $("setting-high-contrast").checked=readSetting(settingsKeys.highContrast);
  document.documentElement.classList.toggle("reduced-motion",$("setting-reduced-motion").checked);
  document.documentElement.classList.toggle("high-contrast",$("setting-high-contrast").checked);
 }
 $("menu-settings").addEventListener("click",openSettings);
-$("settings-back").addEventListener("click",()=>{$("settings-screen").hidden=true;$("main-menu").hidden=false});
+$("settings-back").addEventListener("click",()=>showScreen("main-menu",["settings-screen"]));
 $("settings-reset").addEventListener("click",()=>{
  $("setting-reduced-motion").checked=false;$("setting-high-contrast").checked=false;applySettings();
 });
 $("setting-reduced-motion").addEventListener("change",applySettings);
 $("setting-high-contrast").addEventListener("change",applySettings);
 
-const openSetup=()=>{$("main-menu").hidden=true;$("setup").hidden=false};
+const openSetup=()=>showScreen("setup",["main-menu","settings-screen"]);
 $("menu-character-select").addEventListener("click",openSetup);
-$("menu-quick-fight").addEventListener("click",()=>{$("main-menu").hidden=true;$("setup").hidden=true;$("game-shell").hidden=false;makeMatch()});
-$("start-match").addEventListener("click",()=>{$("setup").hidden=true;$("game-shell").hidden=false;makeMatch()});
+$("menu-quick-fight").addEventListener("click",()=>{showScreen("game-shell",["main-menu","setup","settings-screen"]);makeMatch()});
+$("start-match").addEventListener("click",()=>{showScreen("game-shell",["setup","main-menu","settings-screen"]);makeMatch()});
 $("continue-match").addEventListener("click",continueMatch);
-$("back-setup").addEventListener("click",()=>{window.clearTimeout(versusTimer);$("versus-screen").hidden=true;$("game-shell").hidden=true;$("setup").hidden=false});
+$("back-setup").addEventListener("click",()=>{window.clearTimeout(versusTimer);$("versus-screen").hidden=true;showScreen("setup",["game-shell"]);});
 $("mode-select").addEventListener("change",()=>{$("difficulty-wrap").hidden=$("mode-select").value!=="ai"});
 const loop=new GameLoop({
  update:dt=>{
