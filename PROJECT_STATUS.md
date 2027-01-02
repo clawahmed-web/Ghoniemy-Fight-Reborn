@@ -386,4 +386,4 @@
 ## Patch 326 — canvas resize root-cause correction
 - Chromium proved the resize mismatch came from `getBoundingClientRect()` reading the `screen-enter` animation's temporary `scale(.992)` transform. The Canvas backing dimensions were therefore calculated from transformed bounds rather than the layout size.
 - Updated the resize path to use the canvas layout dimensions (`clientWidth` / `clientHeight`), which are not affected by presentation transforms. The high-DPI browser test now checks the same untransformed dimensions while still verifying pointer mapping through the transformed client rect.
-- Final verification remains pending; the earlier Patch 326 runs exposed this issue and must not be recorded as successful.
+- Verified: GitHub Actions run #593 passed on the exact final documentation HEAD `1ab27abc325a9979072c0cb11eebaab136d89e72`; the preceding code/test HEAD also passed in run #591. Earlier failed runs were used to diagnose and correct the transition-transform measurement bug.
