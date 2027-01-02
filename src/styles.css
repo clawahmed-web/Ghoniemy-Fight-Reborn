@@ -247,3 +247,6 @@ button:disabled{cursor:not-allowed;opacity:.58}
 html.reduced-motion *,html.reduced-motion *::before,html.reduced-motion *::after{
   scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important
 }
+
+/* Patch 324 follow-up — keep the menu's explicit focus treatment aligned with the shared focus token. */
+.menu-actions button:focus-visible{outline:2px solid var(--ui-focus);outline-offset:4px}
