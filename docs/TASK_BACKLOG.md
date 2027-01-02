@@ -488,3 +488,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Keep all gameplay inputs and move definitions unchanged; test-only.
 - [ ] Verify the full Node + Chromium workflow on the exact latest branch HEAD.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 331 — production sprite manifest boundary guard
+- [x] Add a regression test requiring production sprite references to use safe relative paths under `assets/`.
+- [x] Require the approved PNG sheet format in every production manifest path.
+- [x] Reject test, fixture, mock and test-runner directory segments from production sprite paths.
+- [x] Leave the production manifest and all approved assets untouched.
+- [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
