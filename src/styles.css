@@ -305,3 +305,9 @@ html.reduced-motion *,html.reduced-motion *::before,html.reduced-motion *::after
   .match-hud{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr)}
   .round-panel strong{font-size:9px}
 }
+
+/* Patch 335 — independent local Player 2 touch deck */
+.touch-player-two{display:none;gap:12px;align-items:end;padding-top:10px;border-top:1px solid #ffffff20;touch-action:none;user-select:none;-webkit-user-select:none}
+.touch-player-two:not([hidden]){display:flex}
+.touch-player-heading{align-self:center;min-width:54px;color:#8ed4f1;font:900 10px system-ui,sans-serif;letter-spacing:.1em}
+@media(max-width:760px),(pointer:coarse){.touch-player-two:not([hidden]){display:flex;flex-wrap:wrap}.touch-player-two .touch-movement,.touch-player-two .touch-actions{flex:1;min-width:0}.touch-player-two button{min-width:42px;min-height:48px;padding:8px 5px;font-size:10px}}
