@@ -153,6 +153,16 @@ const loop=new GameLoop({
  }
 });
 window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,controls,get updateCount(){return updateCount},get match(){return match},get elapsed(){return elapsed},comboTracker,roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch,updateRoundPresentation}),createAIController,updateAI});
+function handleVisibilityChange(){
+ if(document.hidden){
+  loop.stop();
+  input.clear();
+  controls.previous.forEach(keys=>keys.clear());
+ }else if(!loop.running){
+  loop.start();
+ }
+}
+document.addEventListener("visibilitychange",handleVisibilityChange);
 loop.start();
 void loadSpriteManifest("./src/systems/asset-manifest.json",assets).then(report=>{window.GhoniemySpriteLoadReport=report}).catch(error=>{window.GhoniemySpriteLoadReport={loaded:[],failed:[{id:"manifest",reason:error.message}],skipped:[]}});
 window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect();touchControlsCleanup()},{once:true});
