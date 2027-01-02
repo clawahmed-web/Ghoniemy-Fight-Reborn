@@ -11,10 +11,20 @@
     <div class="menu-actions">
       <button id="menu-quick-fight" class="menu-primary" type="button">QUICK FIGHT <span aria-hidden="true">↗</span></button>
       <button id="menu-character-select" class="menu-secondary" type="button">CHARACTER SELECT</button>
+      <button id="menu-settings" class="menu-secondary" type="button">SETTINGS</button>
     </div>
     <div class="menu-meta"><span>2D ARENA COMBAT</span><i></i><span>LOCAL · CPU</span><i></i><span>REBORN BUILD</span></div>
   </div>
   <div class="menu-emblem" aria-hidden="true"><div class="emblem-ring"><b>GF</b><span>FIGHT</span></div><div class="emblem-side">EST. REBORN</div></div>
+</section>
+<section id="settings-screen" class="settings-screen" aria-labelledby="settings-title" hidden>
+  <div class="settings-heading"><span>GAME PREFERENCES</span><h2 id="settings-title">SETTINGS</h2><p>Adjust presentation preferences for this device.</p></div>
+  <div class="settings-options">
+    <label class="setting-row" for="setting-reduced-motion"><span><b>REDUCED MOTION</b><small>Limit non-essential interface animations.</small></span><input id="setting-reduced-motion" type="checkbox"></label>
+    <label class="setting-row" for="setting-high-contrast"><span><b>HIGH CONTRAST</b><small>Increase contrast on interface panels and text.</small></span><input id="setting-high-contrast" type="checkbox"></label>
+  </div>
+  <div class="settings-actions"><button id="settings-reset" class="secondary" type="button">RESET DEFAULTS</button><button id="settings-back" class="primary" type="button">BACK TO MENU</button></div>
+  <p id="settings-save-status" class="settings-save-status" role="status">Preferences are saved on this device.</p>
 </section>
 <section id="setup" class="setup" hidden>
 <div class="setup-title"><span>FIGHTER SELECT</span><h2>Choose your fighters</h2><p>Select from the approved roster. Test dummies remain separate from canonical fighters.</p></div>
