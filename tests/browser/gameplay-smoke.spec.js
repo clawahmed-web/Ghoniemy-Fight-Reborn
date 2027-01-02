@@ -534,3 +534,29 @@ test("fighter preview clearly labels prototype stats and roster readiness", asyn
   await expect(page.locator(".fighter-card.ali-roster-card .card-status")).toHaveText("ASSETS READY");
   await expect(page.locator(".fighter-card .card-status.pending")).toHaveCount(8);
 });
+
+
+test("arena presentation identifies temporary stage art without changing the live canvas", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#menu-quick-fight").click();
+  const arena=page.locator(".arena");
+  await expect(arena).toBeVisible();
+  await expect(arena.locator("canvas#game")).toBeVisible();
+  await expect(arena.locator(".stage-tag")).toHaveText("ARENA PREVIEW");
+  await expect(arena.locator(".stage-status")).toHaveText("TEMPORARY TEST BACKGROUND");
+  await expect(arena.locator(".stage-overlay-bottom")).toContainText("STAGE ART PENDING APPROVAL");
+  await expect(arena.locator(".stage-overlay-bottom")).toContainText("PARALLAX RENDERER ACTIVE");
+  const geometry=await arena.evaluate(node=>{
+    const r=node.getBoundingClientRect();
+    const overlays=[...node.querySelectorAll(".stage-overlay-top,.stage-overlay-bottom,.arena-footnote")].map(el=>{
+      const b=el.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom};
+    });
+    return {left:r.left,right:r.right,width:r.width,overlays};
+  });
+  expect(geometry.width).toBeGreaterThan(300);
+  for(const overlay of geometry.overlays){
+    expect(overlay.left).toBeGreaterThanOrEqual(geometry.left);
+    expect(overlay.right).toBeLessThanOrEqual(geometry.right);
+  }
+});
