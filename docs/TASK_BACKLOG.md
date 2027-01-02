@@ -402,3 +402,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add browser integration coverage for combo display and expiry.
 - [ ] Verify full Node + Chromium workflow on latest exact branch HEAD.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 324 — visual system consistency
+- [x] Define shared surface, border, radius and focus tokens.
+- [x] Apply shared tokens to existing UI panels without redesigning screens or altering gameplay.
+- [x] Add consistent keyboard focus indicators and reduced-motion safeguards.
+- [x] Add real-browser assertions for token values and visible focus styling.
+- [ ] Verify Node and Chromium on the latest exact branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
