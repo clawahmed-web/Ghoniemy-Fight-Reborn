@@ -462,3 +462,11 @@
 - The test tracks each active pointer ID through its matching release/cancel event, preserving the touch-control ownership contract.
 - Verified GitHub Actions Tests run #644 on exact code/test HEAD `2d5f5b5cb81577e0c80836c799c511f4276b4044`: Node syntax, npm tests and all 32 real-Chromium tests passed.
 - No production gameplay code, character definitions, move damage, cooldowns, artwork, arena backgrounds or stage rendering changed.
+
+
+## 2027-01-02 Patch 337 — independent two-player touch movement (verified)
+- Added a real-Chromium test that presses Player 1 Move Right and Player 2 Move Left simultaneously and verifies both live fighter positions change in the expected directions.
+- Released Player 2 while keeping Player 1 held; verified Player 1 continues moving and Player 2 remains stationary after release.
+- Preserved the existing key mappings, movement speeds, physics and production input implementation; this patch adds regression coverage only.
+- Verified GitHub Actions Tests run #649 on exact code/test HEAD `eedf1ec49466017a390302a493af3f68e3d484f2`: Node syntax, npm tests and all 33 real-Chromium tests passed.
+- No character definitions, move values, cooldowns, approved artwork, arena backgrounds or stage rendering changed.
