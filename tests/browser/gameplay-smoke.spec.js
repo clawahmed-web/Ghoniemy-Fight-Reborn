@@ -698,7 +698,7 @@ test("high-DPI canvas stays capped and pointer mapping survives live viewport re
     { width: 1366, height: 768 }
   ]) {
     await page.setViewportSize(size);
-    const state = await expect.poll(() => page.evaluate(() => {
+    await expect.poll(() => page.evaluate(() => {
       const canvas = document.querySelector("#game");
       const rect = canvas.getBoundingClientRect();
       const game = window.GhoniemyFoundation;
@@ -726,6 +726,26 @@ test("high-DPI canvas stays capped and pointer mapping survives live viewport re
         running: game.loop.running
       };
     }), { timeout: 5000 }).toMatchObject({ matchesViewport: true });
+    const state = await page.evaluate(() => {
+      const canvas = document.querySelector("#game");
+      const rect = canvas.getBoundingClientRect();
+      const game = window.GhoniemyFoundation;
+      return {
+        dpr: window.devicePixelRatio,
+        maxDpr: game.viewport.maxDpr,
+        width: canvas.width,
+        height: canvas.height,
+        cssWidth: rect.width,
+        cssHeight: rect.height,
+        logicalCenter: game.viewport.toLogical(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+          rect
+        ),
+        scale: game.viewport.scale,
+        running: game.loop.running
+      };
+    });
     expect(state.width).toBeLessThanOrEqual(Math.ceil(state.cssWidth * 2));
     expect(state.height).toBeLessThanOrEqual(Math.ceil(state.cssHeight * 2));
     expect(state.logicalCenter.x).toBeCloseTo(480, 4);
