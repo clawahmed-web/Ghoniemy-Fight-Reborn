@@ -344,3 +344,18 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add Chromium coverage for navigation, persistence across reload and reset behavior.
 - [ ] Verify Node and real Chromium suites on the latest exact branch HEAD.
 - [ ] Keep PR #5 open and unmerged pending explicit approval.
+
+
+## 2027-01-02 Patch 319 — settings screen (verified)
+- [x] Add a main-menu Settings entry and responsive preferences panel.
+- [x] Add persistent Reduced Motion and High Contrast preferences, immediate application and Reset Defaults.
+- [x] Cover settings navigation, persistence across reload and reset in Chromium.
+- [x] Verify GitHub Actions Tests runs #536–#541; latest documentation HEAD `b44a736bfe36a696194762ec9b32d2dbbf47ae1b` passed Node and real Chromium checks.
+- [x] Keep PR #5 draft and unmerged.
+
+## 2027-01-02 Patch 320 — screen transitions
+- [x] Add a reusable entry transition to menu, setup, settings and game-shell navigation.
+- [x] Disable non-essential screen transitions when Reduced Motion or the OS reduced-motion preference is active.
+- [x] Add Chromium coverage for normal transition entry and reduced-motion behavior.
+- [ ] Verify full Node + Chromium GitHub Actions workflow on the exact latest branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
