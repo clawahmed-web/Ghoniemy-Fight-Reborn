@@ -317,3 +317,29 @@ test("main menu navigation returns from Quick Fight to fighter selection", async
   await expect(page.locator("#main-menu")).toBeHidden();
   await expect(page.locator("#start-match")).toBeVisible();
 });
+
+
+test("official character select presents all ten canonical fighters without enabling unintegrated entries", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#menu-character-select").click();
+  await expect(page.locator("#roster-heading")).toHaveText("CHOOSE YOUR LEGEND");
+  const cards = page.locator(".roster > .fighter-card");
+  await expect(cards).toHaveCount(10);
+  await expect(cards.nth(0)).toContainText("GHONIEMY");
+  await expect(cards.nth(0)).toContainText("SELECTABLE");
+  await expect(cards.nth(1)).toContainText("MAHMOUD");
+  await expect(cards.nth(2)).toContainText("ALI");
+  await expect(cards.nth(2)).toContainText("ASSETS READY");
+  await expect(cards.nth(2)).toContainText("Gameplay connection pending");
+  await expect(cards.nth(3)).toContainText("YAHYA");
+  await expect(cards.nth(4)).toContainText("MENNA");
+  await expect(cards.nth(5)).toContainText("NADINE");
+  await expect(cards.nth(6)).toContainText("YASMIN");
+  await expect(cards.nth(7)).toContainText("EVIL YASMIN");
+  await expect(cards.nth(8)).toContainText("DEAD MAHMOUD");
+  await expect(cards.nth(9)).toContainText("GRANDMA YASMIN");
+  await expect(cards.nth(9)).toContainText("Gameplay definition pending");
+  await expect(page.locator(".temporary-note")).toContainText("EMBER, VOLT and ONYX");
+  await expect(page.locator("#select-p1 option")).toHaveCount(4);
+});
