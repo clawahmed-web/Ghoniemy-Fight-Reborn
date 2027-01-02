@@ -1,7 +1,8 @@
 
 
-## 2027-01-02 — Latest Patch 313 validation handoff
-- Main HEAD `aedd5cdcd22dacbe5b0ed1559f686acc4adfc800` passed Tests run #493, including real Chromium gameplay smoke tests. This validates main only, not the PR branch.
-- PR #5 remains draft and unmerged. Its latest head is `f2eb375c91248a143801b2cd547d31d729c3f28a`, an empty-tree CI retrigger commit following the two browser-navigation test fixes.
-- No workflow run/check-runs were created for that exact head after the push. Earlier runs #482/#483 refer to older PR workflow commits and remain failures; they cannot validate the fix.
-- Patch 313 remains pending exact-head CI. Do not start Patch 314 until Node and Chromium suites pass on the PR head.
+## 2027-01-02 — Patch 313 navigation regression update
+- Added a browser regression for main-menu initial visibility, Quick Fight launch, and returning to Fighter Select via the in-game back button.
+- PR #5 current branch commit: `8aee2b94d1e2507416b73f9e1758dc012cc4decf`.
+- No GitHub Actions run or check-runs exist for this exact PR head. The earlier failed runs #482/#483 are stale and cannot validate the added tests or prior fixes.
+- Main docs runs #494–#496 succeeded; these are not PR branch validation.
+- Patch 313 remains pending exact-head Node and Chromium CI. Do not start Patch 314 or merge PR #5 without explicit user approval.
