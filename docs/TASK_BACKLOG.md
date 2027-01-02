@@ -418,3 +418,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 ## 2027-01-02 Patch 324 — visual system consistency (verified)
 - [x] Shared tokens and keyboard focus/reduced-motion consistency complete.
 - [x] GitHub Actions run #575 passed on exact documentation HEAD `2d634f22e6412c3ada85234903a8c6213f4b69df`.
+
+
+## 2027-01-02 Patch 325 — responsive refinement
+- [x] Tighten narrow-phone layout for the header, menu, setup preview, roster cards, match HUD, results and versus presentation.
+- [x] Preserve existing touch-control mappings and minimum touch-target sizing.
+- [x] Add Chromium checks at 320, 360, 390, 430, 768, 1024 and 1440px for horizontal overflow and essential roster/setup visibility.
+- [x] Add 320px in-match containment checks for HUD, arena, touch controls and action buttons.
+- [ ] Verify the complete Node and Chromium workflow on the exact latest branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
