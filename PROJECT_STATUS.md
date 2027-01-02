@@ -454,3 +454,11 @@
 - Corrected the narrow-phone browser test to use an exact accessible-name match where both players expose a “Move left” control.
 - Verified GitHub Actions Tests run #640 on exact branch HEAD `d9e0919fb4e71ebf2fecdb1ed1ea886492b5fa83`: `node --check src/main.js`, `npm test`, Chromium installation and all 31 real-browser tests passed.
 - No character data, move definitions, combat values, approved artwork, arena backgrounds or stage rendering changed. PR #5 remains draft/open and unmerged.
+
+
+## 2027-01-02 Patch 336 — Player 2 touch action parity (verified)
+- Added real-Chromium coverage for Player 2 touch Jump, Crouch, Block, Kick and Special Attacks.
+- Verified Jump and Crouch update Player 2's live pose, Block engages and releases, and Kick/Special Attacks resolve actual hits against Player 1.
+- The test tracks each active pointer ID through its matching release/cancel event, preserving the touch-control ownership contract.
+- Verified GitHub Actions Tests run #644 on exact code/test HEAD `2d5f5b5cb81577e0c80836c799c511f4276b4044`: Node syntax, npm tests and all 32 real-Chromium tests passed.
+- No production gameplay code, character definitions, move damage, cooldowns, artwork, arena backgrounds or stage rendering changed.
