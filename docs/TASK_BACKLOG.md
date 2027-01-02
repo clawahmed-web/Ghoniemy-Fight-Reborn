@@ -329,3 +329,18 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add real-Chromium coverage for round-one results, match-complete results, score display, and replay reset.
 - [ ] Verify Node tests and the full Chromium browser workflow on the latest exact branch HEAD.
 - [ ] Keep PR #5 open and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 318 — round and match results screen (verified)
+- [x] Add a dedicated results panel for round completion and full-match victory, driven by existing match status and winner flags.
+- [x] Display winner, score and correct continuation/replay action.
+- [x] Cover round result, match victory and replay reset in real Chromium.
+- [x] Verify GitHub Actions Tests run #535 on exact branch HEAD e696d5045d6f10162c9c9dcb8deb05484d1df18b.
+- [x] Keep PR #5 open and unmerged.
+
+## 2027-01-02 Patch 319 — settings screen
+- [x] Add a main-menu Settings entry and responsive preferences screen.
+- [x] Add persistent Reduced Motion and High Contrast options, applied immediately and resettable to defaults.
+- [x] Add Chromium coverage for navigation, persistence across reload and reset behavior.
+- [ ] Verify Node and real Chromium suites on the latest exact branch HEAD.
+- [ ] Keep PR #5 open and unmerged pending explicit approval.
