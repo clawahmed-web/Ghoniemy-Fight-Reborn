@@ -38,6 +38,7 @@ let match,mode="local",ai,elapsed=0,enterWasDown=false,updateCount=0,versusTimer
 const impactFeedback=createImpactFeedback();
 const touchControlsCleanup=bindTouchControls(input,$("touch-controls"));
 const touchPlayerTwo=$("touch-player-two");
+const touchPlayerTwoCleanup=bindTouchControls(input,touchPlayerTwo);
 function syncTouchPlayerMode(){touchPlayerTwo.hidden=$("mode-select").value!=="local"}
 syncTouchPlayerMode();
 const comboTracker=createComboTracker();
