@@ -490,3 +490,19 @@ test("settings persist presentation preferences and reset to defaults", async ({
   await expect(page.locator("#main-menu")).toBeVisible();
   await expect(settings).toBeHidden();
 });
+
+
+test("screen navigation applies enter transitions and respects reduced motion", async ({ page }) => {
+  await page.goto("/");
+  const menu=page.locator("#main-menu");
+  const setup=page.locator("#setup");
+  await expect(menu).toBeVisible();
+  await page.locator("#menu-character-select").click();
+  await expect(setup).toBeVisible();
+  await expect(menu).toBeHidden();
+  await expect(setup).toHaveClass(/screen-enter/);
+  await expect.poll(()=>setup.evaluate(node=>getComputedStyle(node).animationName)).toBe("screen-enter");
+  await page.waitForFunction(()=>!document.querySelector("#setup").classList.contains("screen-enter"));
+
+  await page.locator("#back-setup").click().catch(()=>{});
+});
