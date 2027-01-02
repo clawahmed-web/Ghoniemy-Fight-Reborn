@@ -29,9 +29,6 @@ function showScreen(targetId,hideIds=[]){
  target.classList.remove("screen-enter");
  void target.offsetWidth;
  target.classList.add("screen-enter");
- target.addEventListener("animationend",event=>{
-  if(event.target===target&&event.animationName==="screen-enter")target.classList.remove("screen-enter");
- },{once:true});
 }
 const canvas=$("game"),ctx=canvas.getContext("2d",{alpha:false});
 const stage=new Stage(),input=new InputManager(),scenes=new SceneManager(),assets=new AssetRegistry(),camera=new Camera2D();
