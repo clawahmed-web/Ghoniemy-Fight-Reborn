@@ -451,3 +451,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Switch the Canvas backing-store resize calculation to untransformed `clientWidth` and `clientHeight`.
 - [x] Align high-DPI regression assertions with layout dimensions and retain coordinate-mapping assertions against the real client rect.
 - [x] Verify full Node + Chromium workflow in GitHub Actions run #593 on exact final HEAD `1ab27abc325a9979072c0cb11eebaab136d89e72`; code/test HEAD also passed in run #591.
+
+
+## 2027-01-02 Patch 327 — sprite failure fallback browser coverage
+- [x] Add a Playwright fixture that returns a test-only manifest referencing a missing Ghoniemy idle sheet.
+- [x] Assert loader failure is isolated and no nonexistent sprite is registered.
+- [x] Verify the live match still runs and the existing procedural fallback draws Ghoniemy in Chromium.
+- [x] Keep the fixture isolated from the production sprite manifest and approved artwork.
+- [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
