@@ -206,3 +206,79 @@ test("local Player 2 touch controls operate jump, crouch, block, kick and specia
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });
+
+
+test("Player 1 and Player 2 touch movement independently changes both live fighter positions", async ({ page }) => {
+  const pageErrors = [];
+  const consoleErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#menu-quick-fight").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+
+  const p1Right = page.locator('#touch-controls [data-game-key="d"]');
+  const p2Left = page.locator('#touch-player-two [data-game-key="arrowleft"]');
+  await expect(p1Right).toBeVisible();
+  await expect(p2Left).toBeVisible();
+
+  await page.evaluate(() => {
+    const [first, second] = window.GhoniemyFoundation.match.fighters;
+    first.x = 300;
+    second.x = 660;
+    first.y = 0;
+    second.y = 0;
+    first.vx = 0;
+    second.vx = 0;
+    window.GhoniemyFoundation.input.clear();
+    window.GhoniemyFoundation.controls.previous.forEach(keys => keys.clear());
+  });
+
+  const before = await page.evaluate(() => ({
+    p1: window.GhoniemyFoundation.match.fighters[0].x,
+    p2: window.GhoniemyFoundation.match.fighters[1].x
+  }));
+
+  await p1Right.dispatchEvent("pointerdown", {
+    pointerId: 201, pointerType: "touch", isPrimary: true, bubbles: true, cancelable: true
+  });
+  await p2Left.dispatchEvent("pointerdown", {
+    pointerId: 202, pointerType: "touch", isPrimary: true, bubbles: true, cancelable: true
+  });
+
+  await expect.poll(() => page.evaluate(() => ({
+    p1: window.GhoniemyFoundation.match.fighters[0].x,
+    p2: window.GhoniemyFoundation.match.fighters[1].x
+  })), { timeout: 1800 }).toSatisfy(position =>
+    position.p1 > before.p1 + 5 && position.p2 < before.p2 - 5
+  );
+
+  await p2Left.dispatchEvent("pointerup", {
+    pointerId: 202, pointerType: "touch", isPrimary: true, bubbles: true, cancelable: true
+  });
+  const afterP2Release = await page.evaluate(() => ({
+    p1: window.GhoniemyFoundation.match.fighters[0].x,
+    p2: window.GhoniemyFoundation.match.fighters[1].x
+  }));
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x), {
+    timeout: 1200
+  }).toBeGreaterThan(afterP2Release.p1 + 5);
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].x), {
+    timeout: 500
+  }).toBeCloseTo(afterP2Release.p2, 0);
+
+  await p1Right.dispatchEvent("pointerup", {
+    pointerId: 201, pointerType: "touch", isPrimary: true, bubbles: true, cancelable: true
+  });
+  await expect.poll(() => page.evaluate(() => ({
+    p1: window.GhoniemyFoundation.input.isDown("d"),
+    p2: window.GhoniemyFoundation.input.isDown("arrowleft")
+  }))).toEqual({ p1: false, p2: false });
+
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});
