@@ -65,3 +65,39 @@ test("a missing approved sprite sheet is isolated and the procedural fighter fal
   })).toBe(true);
   expect(pageErrors).toEqual([]);
 });
+
+
+test("an unavailable sprite manifest is reported without blocking the playable fallback", async ({ page }) => {
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  await page.route("**/src/systems/asset-manifest.json", route => route.fulfill({
+    status: 503,
+    contentType: "text/plain",
+    body: "temporary manifest outage"
+  }));
+
+  await page.goto("/");
+  await page.waitForFunction(() => Array.isArray(window.GhoniemySpriteLoadReport?.failed));
+  const report = await page.evaluate(() => window.GhoniemySpriteLoadReport);
+  expect(report.loaded).toEqual([]);
+  expect(report.skipped).toEqual([]);
+  expect(report.failed).toHaveLength(1);
+  expect(report.failed[0].id).toBe("manifest");
+  expect(report.failed[0].reason).toContain("503");
+
+  await page.locator("#menu-quick-fight").click();
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match?.status)).toBe("active");
+  await expect.poll(() => page.evaluate(() => {
+    const game = window.GhoniemyFoundation;
+    const canvas = document.querySelector("#game");
+    const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+    let renderedFallbackPixels = 0;
+    for (let index = 0; index < pixels.length; index += 4) {
+      if (pixels[index] === 63 && pixels[index + 1] === 125 && pixels[index + 2] === 101) {
+        renderedFallbackPixels += 1;
+      }
+    }
+    return game.loop.running && renderedFallbackPixels > 0;
+  })).toBe(true);
+  expect(pageErrors).toEqual([]);
+});
