@@ -184,6 +184,8 @@ test("local two-player mode keeps both keyboard control sets independent", async
   });
 
   await page.goto("/");
+  await page.locator("#menu-character-select").click();
+  await expect(page.locator("#setup")).toBeVisible();
   await expect(page.locator("#mode-select")).toHaveValue("local");
   await page.locator("#start-match").click();
   await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
@@ -227,7 +229,7 @@ test("mobile touch controls operate jump, crouch, block and all attack actions",
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.locator("#start-match").click();
+  await page.locator("#menu-quick-fight").click();
   await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
 
   async function touch(key, phase) {
