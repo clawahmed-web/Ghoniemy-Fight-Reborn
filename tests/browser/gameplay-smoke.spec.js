@@ -582,3 +582,31 @@ test("live combo HUD displays tracker state and expires outside the combo window
   await expect(combo).toHaveText("2 HIT COMBO · 23 DAMAGE");
   await expect(combo).toBeHidden({ timeout: 2200 });
 });
+
+
+test("shared interface tokens and keyboard focus styles are available", async ({ page }) => {
+  await page.goto("/");
+  const tokens = await page.evaluate(() => {
+    const style = getComputedStyle(document.documentElement);
+    return {
+      panel: style.getPropertyValue("--ui-panel").trim(),
+      border: style.getPropertyValue("--ui-border").trim(),
+      focus: style.getPropertyValue("--ui-focus").trim()
+    };
+  });
+  expect(tokens.panel).toBe("#111b2b");
+  expect(tokens.border).toBe("rgba(255,255,255,.14)");
+  expect(tokens.focus).toBe("#f4d58c");
+
+  const quickFight = page.locator("#menu-quick-fight");
+  await quickFight.focus();
+  await expect(quickFight).toBeFocused();
+  const focusStyle = await quickFight.evaluate(node => ({
+    width: getComputedStyle(node).outlineWidth,
+    style: getComputedStyle(node).outlineStyle,
+    color: getComputedStyle(node).outlineColor
+  }));
+  expect(focusStyle.width).toBe("2px");
+  expect(focusStyle.style).toBe("solid");
+  expect(focusStyle.color).toBe("rgb(244, 213, 140)");
+});
