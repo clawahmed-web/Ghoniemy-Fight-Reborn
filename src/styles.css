@@ -128,3 +128,24 @@
 .results-main span{color:#dbe5ee;font:900 22px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.12em}
 .results-screen>p{grid-column:1/-1;margin:4px 0 0;padding-top:10px;border-top:1px solid #ffffff1c;color:#9eacc0;font-size:11px;letter-spacing:.05em}
 @media(max-width:520px){.results-screen{gap:10px;padding:15px}.results-heading h2{font-size:26px}.results-main strong{font-size:10px}.results-main span{font-size:18px}.results-screen>p{font-size:10px}}
+
+
+/* Patch 319 — local presentation preferences */
+.settings-screen{display:grid;gap:20px;max-width:760px;margin-inline:auto;width:100%;padding:clamp(20px,4vw,42px);border:1px solid #ffffff25;border-radius:15px;background:linear-gradient(145deg,#18263a,#0c1421);box-shadow:0 24px 65px #0008}
+.settings-screen[hidden]{display:none!important}
+.settings-heading>span{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.24em}
+.settings-heading h2{margin:8px 0;font:900 clamp(36px,6vw,58px)/1 Impact,"Arial Narrow",sans-serif;letter-spacing:.04em}
+.settings-heading p{margin:0;color:#a5b2c3;font-size:12px}
+.settings-options{display:grid;border-top:1px solid #ffffff20}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 2px;border-bottom:1px solid #ffffff20;cursor:pointer}
+.setting-row>span{display:grid;gap:6px}
+.setting-row b{font-size:12px;letter-spacing:.12em;color:#f2d28b}
+.setting-row small{margin:0;font-size:10px;letter-spacing:.02em;color:#a5b2c3}
+.setting-row input{width:22px;height:22px;accent-color:#e8bd62;flex:none}
+.settings-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.settings-save-status{margin:0;color:#93a3b8;font-size:10px}
+html.reduced-motion *,html.reduced-motion *:before,html.reduced-motion *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html.high-contrast{--muted:#d5deeb;color:#fff}
+html.high-contrast .settings-screen,html.high-contrast .setup,html.high-contrast .match-hud,html.high-contrast .controls{border-color:#d5deeb;background-color:#101a2a}
+html.high-contrast .settings-heading p,html.high-contrast .setting-row small,html.high-contrast .settings-save-status{color:#e1e9f4}
+@media(max-width:520px){.settings-actions{display:grid;grid-template-columns:1fr}.settings-actions button{width:100%}}
