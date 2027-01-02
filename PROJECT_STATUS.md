@@ -358,3 +358,11 @@
 - [x] Chromium coverage validates tokens and keyboard focus.
 - [x] GitHub Actions run #575 passed on exact documentation HEAD `2d634f22e6412c3ada85234903a8c6213f4b69df`.
 - [x] PR #5 remains draft/open and unmerged.
+
+
+## 2027-01-02 Patch 325 — responsive refinement
+- Refined narrow-screen layouts at widths up to 430px: header/build label, menu typography and actions, fighter preview, attack labels, roster cards, live HUD, versus/results panels, arena overlays and controls.
+- Added a 350px breakpoint for the smallest supported phone widths; preserved existing desktop/tablet layout rules and all control mappings.
+- Added Playwright/Chromium viewport checks at 320, 360, 390, 430, 768, 1024 and 1440px, plus a 320px in-match check for HUD, arena, touch controls and action buttons.
+- No combat logic, fighter definitions, assets, stage rendering, camera, floor or parallax code changed.
+- Verification is pending on the exact latest branch HEAD; do not mark Patch 325 complete until Node and Chromium CI pass.
