@@ -380,3 +380,34 @@ test("in-game HUD shows live numeric vitality alongside accessible health bars",
   expect(values.p1).toBe(`${values.max1} / ${values.max1}`);
   expect(values.p2).toBe(`${values.max2} / ${values.max2}`);
 });
+
+
+test("mobile touch-control groups fit the viewport with clear, usable hit targets", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#menu-quick-fight").click();
+  const controls = page.locator("#touch-controls");
+  await expect(controls).toBeVisible();
+  await expect(controls.locator(".touch-movement")).toBeVisible();
+  await expect(controls.locator(".touch-actions")).toBeVisible();
+  const layout = await controls.evaluate(root => {
+    const rect = element => {
+      const r = element.getBoundingClientRect();
+      return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};
+    };
+    return {
+      root:rect(root),
+      movement:rect(root.querySelector(".touch-movement")),
+      combat:rect(root.querySelector(".touch-actions")),
+      buttons:[...root.querySelectorAll("button")].map(button=>({key:button.dataset.gameKey,...rect(button)})),
+      viewport:{width:innerWidth,height:innerHeight}
+    };
+  });
+  expect(layout.movement.right).toBeLessThanOrEqual(layout.combat.left);
+  for (const button of layout.buttons) {
+    expect(button.width).toBeGreaterThanOrEqual(44);
+    expect(button.height).toBeGreaterThanOrEqual(44);
+    expect(button.left).toBeGreaterThanOrEqual(0);
+    expect(button.right).toBeLessThanOrEqual(layout.viewport.width);
+  }
+});
