@@ -221,3 +221,13 @@
 - PR #5 remains open and draft on `ui/hybrid-redesign`. Its actual current head is `2674e4b6202edf96ef77058c79fe5ffa00811675`, not the older `8aee2b94d1e2507416b73f9e1758dc012cc4decf` recorded in earlier handoffs.
 - A fresh Actions lookup for the actual PR head returned no pull_request workflow runs. The existing #482/#483 failures are not evidence for this current head; main run #500 is not PR validation.
 - The Patch 313 navigation regression is present in the PR branch, but exact-head Node + Chromium acceptance remains unverified. Patch 314 remains gated. No PR was merged and no gameplay/artwork was changed in this audit.
+
+
+## 2027-01-02 Patch 314 — official ten-character selection roster (verified)
+- Implemented the ten canonical character cards in the existing Character Select screen. Card states accurately distinguish Ghoniemy's current playable prototype, Ali's approved imported asset package awaiting gameplay connection, and other character integrations still pending.
+- Ember, Volt and Onyx remain available only as temporary combat-test dummies and are not presented as canonical fighters.
+- Added responsive styling and a real Chromium test for all ten roster identities and pending states.
+- Commit: `cceff5bb829733e4891fc6ceae5e0e57933e25df`.
+- GitHub Actions Tests run #508 passed on that exact commit, including `npm install`, `node --check src/main.js`, `npm test`, Chromium installation and the complete real-browser smoke suite.
+- Patch 314 is verified on `ui/hybrid-redesign`. No PR merge, main-branch change, production asset registration, or combat-definition change was made.
+- Next approved roadmap item: Patch 315 — Versus Screen and round-intro presentation.
