@@ -492,3 +492,20 @@ footer{
   footer{font-size:7px;gap:5px;line-height:1.5}
 }
 @media(prefers-reduced-motion:reduce){.hero-fighter-art{animation:none}.fighter-card{transition:none}}
+
+
+/* Patch 341 — fix the 320px browser overflow found by Chromium after the visual rebuild */
+html,body{max-width:100%;overflow-x:clip}
+.shell,header,#game-shell,.match-hud,.arena,.touch-controls,.touch-player-two,.controls,footer{min-width:0;max-width:100%}
+.touch-controls,.touch-player-two{box-sizing:border-box}
+.touch-controls>*,.touch-player-two>*{min-width:0;max-width:100%}
+.touch-movement,.touch-actions{min-width:0}
+.touch-movement button,.touch-actions button{min-width:0}
+@media(max-width:360px){
+ .shell{padding-left:10px;padding-right:10px}
+ .touch-controls,.touch-player-two{gap:7px}
+ .touch-movement,.touch-actions{gap:5px}
+ .touch-controls button,.touch-player-two button{min-width:0;padding-left:3px;padding-right:3px}
+ .touch-player-heading{min-width:42px}
+ footer{flex-wrap:wrap}
+}
