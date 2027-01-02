@@ -26,8 +26,8 @@
   <div class="settings-actions"><button id="settings-reset" class="secondary" type="button">RESET DEFAULTS</button><button id="settings-back" class="primary" type="button">BACK TO MENU</button></div>
   <p id="settings-save-status" class="settings-save-status" role="status">Preferences are saved on this device.</p>
 </section>
-<section id="setup" class="setup" hidden>
-<div class="setup-title"><span>FIGHTER SELECT</span><h2>Choose your fighters</h2><p>Select from the approved roster. Test dummies remain separate from canonical fighters.</p></div>
+<section id="setup" class="setup" aria-labelledby="setup-title" hidden>
+<div class="setup-title"><span>FIGHTER SELECT</span><h2 id="setup-title">Choose your fighters</h2><p>Select from the approved roster. Test dummies remain separate from canonical fighters.</p></div>
 <div class="select-grid">
 <label>PLAYER 1<select id="select-p1"><option value="ghoniemy">GHONIEMY — Armored</option><option value="ember">EMBER — Balanced</option><option value="volt">VOLT — Fast</option><option value="onyx">ONYX — Heavy</option></select></label>
 <label>PLAYER 2 / CPU<select id="select-p2"><option value="onyx">ONYX — Heavy</option><option value="ghoniemy">GHONIEMY — Armored</option><option value="ember">EMBER — Balanced</option><option value="volt">VOLT — Fast</option></select></label>
@@ -39,7 +39,7 @@
   <div class="preview-side"><span class="preview-label">PLAYER 2</span><strong id="preview-p2-name">ONYX</strong><span id="preview-p2-role">Heavy fighter</span><div class="stat-row"><span>HEALTH</span><div class="stat-track"><i id="preview-p2-health"></i></div><b id="preview-p2-health-value">112</b></div><div class="stat-row"><span>SPEED</span><div class="stat-track"><i id="preview-p2-speed"></i></div><b id="preview-p2-speed-value">215</b></div><div class="attack-preview"><span>ATTACK POWER</span><b id="preview-p2-attacks">Punch 7 · Kick 11 · Special Attacks 17</b></div></div>
 </div>
 <div class="mode-row"><label>GAME MODE<select id="mode-select"><option value="local">LOCAL TWO PLAYERS</option><option value="ai">PLAYER VS CPU</option></select></label><label id="difficulty-wrap" hidden>CPU DIFFICULTY<select id="difficulty"><option value="easy">EASY</option><option value="normal" selected>NORMAL</option><option value="hard">HARD</option></select></label></div>
-<button id="start-match" class="primary">START FIGHT</button>
+<button id="start-match" class="primary" type="button">START FIGHT</button>
 <section class="roster-section" aria-labelledby="roster-heading">
   <div class="roster-heading"><div><span class="roster-kicker">THE OFFICIAL LINEUP</span><h3 id="roster-heading">CHOOSE YOUR LEGEND</h3><p>Ten fighters. Their approved identities stay intact while production integration progresses.</p></div><span class="roster-count">10 <small>FIGHTERS</small></span></div>
   <div class="roster" aria-label="Official ten-character roster">
@@ -57,7 +57,7 @@
   <p class="temporary-note">Neutral test dummies EMBER, VOLT and ONYX remain available in the player selectors for combat testing only. They are not canonical characters.</p>
 </section>
 </section>
-<section id="game-shell" hidden>
+<section id="game-shell" aria-label="Live match" hidden>
 <section id="versus-screen" class="versus-screen" aria-label="Versus screen" aria-live="polite" hidden>
   <div class="versus-topline"><span>PRE-FIGHT PRESENTATION</span><span>ROUND 01</span></div>
   <div class="versus-stage">
@@ -93,5 +93,5 @@
   </div>
 </section>
 <section class="controls"><div><b>PLAYER 1</b><span>A/D Move · W Jump · X Crouch · S Block · F Punch · G Kick · H Special</span></div><div><b>PLAYER 2</b><span>←/→ Move · ↑ Jump · M Crouch · ↓ Block · J Punch · K Kick · L Special</span></div><p>Use the CONTINUE button or press ENTER after a round or match ends. In CPU mode Player 2 is AI-controlled.</p></section>
-<button id="back-setup" class="secondary">BACK TO FIGHTER SELECT</button>
+<button id="back-setup" class="secondary" type="button">BACK TO FIGHTER SELECT</button>
 </section><footer><span>HTML · CSS · JAVASCRIPT</span><span>Temporary fighter build</span></footer></main><script type="module" src="./src/main.js"></script></body></html>
