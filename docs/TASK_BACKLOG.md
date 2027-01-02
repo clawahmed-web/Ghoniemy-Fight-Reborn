@@ -450,4 +450,4 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Root cause isolated: transition `scale(.992)` affected `getBoundingClientRect()` while the ResizeObserver's layout size remained untransformed.
 - [x] Switch the Canvas backing-store resize calculation to untransformed `clientWidth` and `clientHeight`.
 - [x] Align high-DPI regression assertions with layout dimensions and retain coordinate-mapping assertions against the real client rect.
-- [ ] Verify all Node + Chromium tests on latest exact HEAD; earlier attempts failed and are not considered complete.
+- [x] Verify full Node + Chromium workflow in GitHub Actions run #593 on exact final HEAD `1ab27abc325a9979072c0cb11eebaab136d89e72`; code/test HEAD also passed in run #591.
