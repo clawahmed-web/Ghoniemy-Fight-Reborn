@@ -427,3 +427,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add 320px in-match containment checks for HUD, arena, touch controls and action buttons.
 - [ ] Verify the complete Node and Chromium workflow on the exact latest branch HEAD.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 325 — responsive refinement (verified)
+- [x] Refine narrow-phone layout for header, menu, setup preview, roster cards, match HUD, results and versus presentation.
+- [x] Preserve touch-control mappings and touch-target sizing.
+- [x] Cover 320, 360, 390, 430, 768, 1024 and 1440px with Chromium overflow/layout checks.
+- [x] Cover 320px in-match HUD, arena, touch controls and action buttons.
+- [x] Verify the final Node + Chromium workflow in GitHub Actions run #581 on exact HEAD `3c6349fb8f2a089b0e9fc53a859365e0def3db90`.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
