@@ -313,3 +313,18 @@
 - Kept all ten canonical character identities and their existing status distinctions; no unapproved artwork, character stats, moves or choreography were invented.
 - Added Chromium coverage for Ghoniemy and Volt prototype preview values, attack preview text, and all ten roster readiness states.
 - Await full Node + Chromium verification on the latest exact branch HEAD.
+
+
+## 2027-01-02 Patch 321 — fighter preview and cards (verified)
+- Added an explicit LIVE TEST PROFILE label so numeric preview values are not confused with the pending canonical roster characters.
+- Refined the current fighter preview and roster-card hierarchy while preserving the official ten-character roster and all existing readiness labels.
+- Chromium coverage verifies Ghoniemy and Volt selectable prototype preview values, attack preview text, and roster readiness states.
+- GitHub Actions run #552 passed on exact test HEAD `571c6f54f0df6185a3ad5a2e7b0a8bacb27ffede`; UI/style runs #550 and #551 also passed.
+- No unapproved art, moves, stats or character choreography were added.
+
+## 2027-01-02 Patch 322 — arena presentation (implementation pushed; CI pending)
+- Added a restrained presentation frame around the existing arena canvas, with explicit labels for the temporary test background, pending original stage art approval and active parallax renderer.
+- Kept the existing arena canvas, stage drawing, floor, camera, parallax layers and line-dummy rendering untouched.
+- Added responsive overlay geometry coverage for a 390px mobile viewport.
+- No arena theme, location artwork or final background was invented.
+- Await full Node + Chromium verification on latest exact branch HEAD.
