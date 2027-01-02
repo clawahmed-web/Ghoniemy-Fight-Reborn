@@ -444,3 +444,10 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Verify pagehide stops the fixed-step loop and prevents later simulation updates.
 - [ ] Verify the full Node + Chromium workflow on the exact latest branch HEAD.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## Patch 326 — resize regression diagnosis
+- [x] Root cause isolated: transition `scale(.992)` affected `getBoundingClientRect()` while the ResizeObserver's layout size remained untransformed.
+- [x] Switch the Canvas backing-store resize calculation to untransformed `clientWidth` and `clientHeight`.
+- [x] Align high-DPI regression assertions with layout dimensions and retain coordinate-mapping assertions against the real client rect.
+- [ ] Verify all Node + Chromium tests on latest exact HEAD; earlier attempts failed and are not considered complete.
