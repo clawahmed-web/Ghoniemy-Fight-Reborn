@@ -349,6 +349,12 @@
 - Applied the shared border/radius layer to existing screens and panels without changing layout structure, gameplay, combat, stage rendering or character presentation.
 - Added consistent visible keyboard focus styling for buttons, selects and inputs, plus reduced-motion safeguards for both OS preference and the in-app setting.
 - Added Chromium coverage for token values and keyboard focus rendering.
-- Full Node + Chromium verification is pending on the latest exact branch HEAD; do not mark Patch 324 complete until CI passes.
+- Verified by GitHub Actions run #575 on exact documentation HEAD `2d634f22e6412c3ada85234903a8c6213f4b69df`; Node tests and all 19 real-Chromium browser tests passed.
 
 - CI diagnosis: initial visual-token test found the main-menu button's more-specific existing focus rule still forced white; 18/19 browser tests passed. Added a targeted override so the menu focus ring uses the shared focus token. Full rerun pending.
+
+## 2027-01-02 Patch 324 — visual system consistency (verified)
+- [x] Shared UI tokens, keyboard focus treatment and reduced-motion safeguards are implemented.
+- [x] Chromium coverage validates tokens and keyboard focus.
+- [x] GitHub Actions run #575 passed on exact documentation HEAD `2d634f22e6412c3ada85234903a8c6213f4b69df`.
+- [x] PR #5 remains draft/open and unmerged.
