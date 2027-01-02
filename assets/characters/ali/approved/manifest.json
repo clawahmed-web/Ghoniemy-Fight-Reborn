@@ -1,0 +1,1392 @@
+{
+  "project": "Ghoniemy Fight Reborn",
+  "character": "Ali",
+  "package": "Ali Approved Production Package V7 - Final Visual QA",
+  "package_status": "final_visual_qa_completed",
+  "notes": [
+    "Combines four previously packaged moves with the seven approved-move addendum.",
+    "Original source images are preserved; no redraws or placeholder frames were introduced.",
+    "Transparency varies by source asset. Files without alpha channels were not falsely labeled transparent.",
+    "Walk contains eight approved frames; the other ten core moves contain six frames each.",
+    "Knockdown/Fall is excluded from the core 11-move set.",
+    "Applied conservative border-connected checkerboard removal to opaque checkerboard-backed PNGs only; enclosed white character details were preserved. Original artwork and frame composition were not redrawn.",
+    "Opaque checkerboard-backed assets were processed with conservative border-connected flood-fill transparency cleanup. Original character artwork was not redrawn.",
+    "V7 audit confirms all 11 approved moves, all separate frames, sprite sheets, image decoding, and alpha transparency. Original artwork preserved."
+  ],
+  "moves": [
+    {
+      "move": "Idle",
+      "folder": "01_Idle",
+      "status": "approved",
+      "frame_count": 6,
+      "frame_files": [
+        "Ali_Idle_01.png",
+        "Ali_Idle_02.png",
+        "Ali_Idle_03.png",
+        "Ali_Idle_04.png",
+        "Ali_Idle_05.png",
+        "Ali_Idle_06.png"
+      ],
+      "spritesheet_files": [
+        "Idle_SpriteSheet.png"
+      ],
+      "files": [
+        "Ali_Idle_01.png",
+        "Ali_Idle_02.png",
+        "Ali_Idle_03.png",
+        "Ali_Idle_04.png",
+        "Ali_Idle_05.png",
+        "Ali_Idle_06.png",
+        "Idle_SpriteSheet.png"
+      ],
+      "image_checks": [
+        {
+          "file": "Ali_Idle_01.png",
+          "size": [
+            512,
+            512
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "file": "Ali_Idle_02.png",
+          "size": [
+            512,
+            512
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "file": "Ali_Idle_03.png",
+          "size": [
+            512,
+            512
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "file": "Ali_Idle_04.png",
+          "size": [
+            512,
+            512
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "file": "Ali_Idle_05.png",
+          "size": [
+            512,
+            512
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "file": "Ali_Idle_06.png",
+          "size": [
+            512,
+            512
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            512
+          ]
+        },
+        {
+          "file": "Idle_SpriteSheet.png",
+          "size": [
+            2048,
+            1024
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            2048,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "move": "Walk",
+      "folder": "02_Walk",
+      "status": "approved",
+      "frame_count": 8,
+      "frame_files": [
+        "Ali_Walk_01.png",
+        "Ali_Walk_02.png",
+        "Ali_Walk_03.png",
+        "Ali_Walk_04.png",
+        "Ali_Walk_05.png",
+        "Ali_Walk_06.png",
+        "Ali_Walk_07.png",
+        "Ali_Walk_08.png"
+      ],
+      "spritesheet_files": [
+        "Walk_SpriteSheet.png"
+      ],
+      "files": [
+        "Ali_Walk_01.png",
+        "Ali_Walk_02.png",
+        "Ali_Walk_03.png",
+        "Ali_Walk_04.png",
+        "Ali_Walk_05.png",
+        "Ali_Walk_06.png",
+        "Ali_Walk_07.png",
+        "Ali_Walk_08.png",
+        "Walk_SpriteSheet.png"
+      ],
+      "image_checks": [
+        {
+          "file": "Ali_Walk_01.png",
+          "size": [
+            444,
+            444
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            444,
+            444
+          ]
+        },
+        {
+          "file": "Ali_Walk_02.png",
+          "size": [
+            443,
+            444
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            443,
+            444
+          ]
+        },
+        {
+          "file": "Ali_Walk_03.png",
+          "size": [
+            443,
+            444
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            443,
+            444
+          ]
+        },
+        {
+          "file": "Ali_Walk_04.png",
+          "size": [
+            444,
+            444
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            444,
+            444
+          ]
+        },
+        {
+          "file": "Ali_Walk_05.png",
+          "size": [
+            444,
+            443
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            444,
+            443
+          ]
+        },
+        {
+          "file": "Ali_Walk_06.png",
+          "size": [
+            443,
+            443
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            443,
+            443
+          ]
+        },
+        {
+          "file": "Ali_Walk_07.png",
+          "size": [
+            443,
+            443
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            443,
+            443
+          ]
+        },
+        {
+          "file": "Ali_Walk_08.png",
+          "size": [
+            444,
+            443
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            444,
+            443
+          ]
+        },
+        {
+          "file": "Walk_SpriteSheet.png",
+          "size": [
+            2048,
+            1024
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            2048,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "move": "Jump",
+      "folder": "03_Jump",
+      "status": "approved",
+      "frame_count": 6,
+      "frame_files": [
+        "Ali_Jump_Frame_01.png",
+        "Ali_Jump_Frame_02.png",
+        "Ali_Jump_Frame_03.png",
+        "Ali_Jump_Frame_04.png",
+        "Ali_Jump_Frame_05.png",
+        "Ali_Jump_Frame_06.png"
+      ],
+      "spritesheet_files": [
+        "Ali_Jump_SpriteSheet.png"
+      ],
+      "files": [
+        "Ali_Jump_Frame_01.png",
+        "Ali_Jump_Frame_02.png",
+        "Ali_Jump_Frame_03.png",
+        "Ali_Jump_Frame_04.png",
+        "Ali_Jump_Frame_05.png",
+        "Ali_Jump_Frame_06.png",
+        "Ali_Jump_SpriteSheet.png"
+      ],
+      "image_checks": [
+        {
+          "file": "Ali_Jump_Frame_01.png",
+          "size": [
+            591,
+            444
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            591,
+            444
+          ]
+        },
+        {
+          "file": "Ali_Jump_Frame_02.png",
+          "size": [
+            592,
+            444
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            592,
+            444
+          ]
+        },
+        {
+          "file": "Ali_Jump_Frame_03.png",
+          "size": [
+            591,
+            444
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            591,
+            444
+          ]
+        },
+        {
+          "file": "Ali_Jump_Frame_04.png",
+          "size": [
+            591,
+            443
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            591,
+            443
+          ]
+        },
+        {
+          "file": "Ali_Jump_Frame_05.png",
+          "size": [
+            592,
+            443
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            592,
+            443
+          ]
+        },
+        {
+          "file": "Ali_Jump_Frame_06.png",
+          "size": [
+            591,
+            443
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            591,
+            443
+          ]
+        },
+        {
+          "file": "Ali_Jump_SpriteSheet.png",
+          "size": [
+            1774,
+            887
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            1774,
+            887
+          ]
+        }
+      ]
+    },
+    {
+      "move": "Crouch",
+      "folder": "04_Crouch",
+      "status": "approved",
+      "frame_count": 6,
+      "frame_files": [
+        "Ali_Crouch_Frame_01.png",
+        "Ali_Crouch_Frame_02.png",
+        "Ali_Crouch_Frame_03.png",
+        "Ali_Crouch_Frame_04.png",
+        "Ali_Crouch_Frame_05.png",
+        "Ali_Crouch_Frame_06.png"
+      ],
+      "spritesheet_files": [
+        "Ali_Crouch_SpriteSheet.png"
+      ],
+      "files": [
+        "Ali_Crouch_Frame_01.png",
+        "Ali_Crouch_Frame_02.png",
+        "Ali_Crouch_Frame_03.png",
+        "Ali_Crouch_Frame_04.png",
+        "Ali_Crouch_Frame_05.png",
+        "Ali_Crouch_Frame_06.png",
+        "Ali_Crouch_SpriteSheet.png"
+      ],
+      "image_checks": [
+        {
+          "file": "Ali_Crouch_Frame_01.png",
+          "size": [
+            591,
+            404
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            591,
+            404
+          ]
+        },
+        {
+          "file": "Ali_Crouch_Frame_02.png",
+          "size": [
+            592,
+            404
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            592,
+            404
+          ]
+        },
+        {
+          "file": "Ali_Crouch_Frame_03.png",
+          "size": [
+            591,
+            404
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            591,
+            404
+          ]
+        },
+        {
+          "file": "Ali_Crouch_Frame_04.png",
+          "size": [
+            591,
+            403
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            591,
+            403
+          ]
+        },
+        {
+          "file": "Ali_Crouch_Frame_05.png",
+          "size": [
+            592,
+            403
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            592,
+            403
+          ]
+        },
+        {
+          "file": "Ali_Crouch_Frame_06.png",
+          "size": [
+            591,
+            403
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            591,
+            403
+          ]
+        },
+        {
+          "file": "Ali_Crouch_SpriteSheet.png",
+          "size": [
+            1774,
+            887
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            1774,
+            887
+          ]
+        }
+      ]
+    },
+    {
+      "move": "Block",
+      "folder": "05_Block",
+      "status": "approved",
+      "frame_count": 6,
+      "frame_files": [
+        "Ali_Block_Frame_01.png",
+        "Ali_Block_Frame_02.png",
+        "Ali_Block_Frame_03.png",
+        "Ali_Block_Frame_04.png",
+        "Ali_Block_Frame_05.png",
+        "Ali_Block_Frame_06.png"
+      ],
+      "spritesheet_files": [
+        "Ali_Block_SpriteSheet.png"
+      ],
+      "files": [
+        "Ali_Block_Frame_01.png",
+        "Ali_Block_Frame_02.png",
+        "Ali_Block_Frame_03.png",
+        "Ali_Block_Frame_04.png",
+        "Ali_Block_Frame_05.png",
+        "Ali_Block_Frame_06.png",
+        "Ali_Block_SpriteSheet.png"
+      ],
+      "image_checks": [
+        {
+          "file": "Ali_Block_Frame_01.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Block_Frame_02.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Block_Frame_03.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Block_Frame_04.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Block_Frame_05.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Block_Frame_06.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Block_SpriteSheet.png",
+          "size": [
+            1536,
+            768
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            1536,
+            768
+          ]
+        }
+      ]
+    },
+    {
+      "move": "Punch",
+      "folder": "06_Punch",
+      "status": "approved",
+      "frame_count": 6,
+      "frame_files": [
+        "Ali_Punch_Frame_01.png",
+        "Ali_Punch_Frame_02.png",
+        "Ali_Punch_Frame_03.png",
+        "Ali_Punch_Frame_04.png",
+        "Ali_Punch_Frame_05.png",
+        "Ali_Punch_Frame_06.png"
+      ],
+      "spritesheet_files": [
+        "Ali_Punch_SpriteSheet.png"
+      ],
+      "files": [
+        "Ali_Punch_Frame_01.png",
+        "Ali_Punch_Frame_02.png",
+        "Ali_Punch_Frame_03.png",
+        "Ali_Punch_Frame_04.png",
+        "Ali_Punch_Frame_05.png",
+        "Ali_Punch_Frame_06.png",
+        "Ali_Punch_SpriteSheet.png"
+      ],
+      "image_checks": [
+        {
+          "file": "Ali_Punch_Frame_01.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Punch_Frame_02.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Punch_Frame_03.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Punch_Frame_04.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Punch_Frame_05.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Punch_Frame_06.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Punch_SpriteSheet.png",
+          "size": [
+            1536,
+            768
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            1536,
+            768
+          ]
+        }
+      ]
+    },
+    {
+      "move": "Kick",
+      "folder": "07_Kick",
+      "status": "approved",
+      "frame_count": 6,
+      "frame_files": [
+        "Ali_Kick_Frame_01.png",
+        "Ali_Kick_Frame_02.png",
+        "Ali_Kick_Frame_03.png",
+        "Ali_Kick_Frame_04.png",
+        "Ali_Kick_Frame_05.png",
+        "Ali_Kick_Frame_06.png"
+      ],
+      "spritesheet_files": [
+        "Ali_Kick_SpriteSheet.png"
+      ],
+      "files": [
+        "Ali_Kick_Frame_01.png",
+        "Ali_Kick_Frame_02.png",
+        "Ali_Kick_Frame_03.png",
+        "Ali_Kick_Frame_04.png",
+        "Ali_Kick_Frame_05.png",
+        "Ali_Kick_Frame_06.png",
+        "Ali_Kick_SpriteSheet.png"
+      ],
+      "image_checks": [
+        {
+          "file": "Ali_Kick_Frame_01.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Kick_Frame_02.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Kick_Frame_03.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Kick_Frame_04.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Kick_Frame_05.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Kick_Frame_06.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Kick_SpriteSheet.png",
+          "size": [
+            1536,
+            768
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            1536,
+            768
+          ]
+        }
+      ]
+    },
+    {
+      "move": "Special Attack - Hairbrush Throw",
+      "folder": "08_Special_Attack_Hairbrush_Throw",
+      "status": "approved",
+      "frame_count": 6,
+      "frame_files": [
+        "Ali_Special_Attack_Hairbrush_Throw_Frame_01.png",
+        "Ali_Special_Attack_Hairbrush_Throw_Frame_02.png",
+        "Ali_Special_Attack_Hairbrush_Throw_Frame_03.png",
+        "Ali_Special_Attack_Hairbrush_Throw_Frame_04.png",
+        "Ali_Special_Attack_Hairbrush_Throw_Frame_05.png",
+        "Ali_Special_Attack_Hairbrush_Throw_Frame_06.png"
+      ],
+      "spritesheet_files": [
+        "Ali_Special_Attack_Hairbrush_Throw_SpriteSheet.png"
+      ],
+      "files": [
+        "Ali_Special_Attack_Hairbrush_Throw_Frame_01.png",
+        "Ali_Special_Attack_Hairbrush_Throw_Frame_02.png",
+        "Ali_Special_Attack_Hairbrush_Throw_Frame_03.png",
+        "Ali_Special_Attack_Hairbrush_Throw_Frame_04.png",
+        "Ali_Special_Attack_Hairbrush_Throw_Frame_05.png",
+        "Ali_Special_Attack_Hairbrush_Throw_Frame_06.png",
+        "Ali_Special_Attack_Hairbrush_Throw_SpriteSheet.png"
+      ],
+      "image_checks": [
+        {
+          "file": "Ali_Special_Attack_Hairbrush_Throw_Frame_01.png",
+          "size": [
+            591,
+            404
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            591,
+            404
+          ]
+        },
+        {
+          "file": "Ali_Special_Attack_Hairbrush_Throw_Frame_02.png",
+          "size": [
+            592,
+            404
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            592,
+            404
+          ]
+        },
+        {
+          "file": "Ali_Special_Attack_Hairbrush_Throw_Frame_03.png",
+          "size": [
+            591,
+            404
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            591,
+            404
+          ]
+        },
+        {
+          "file": "Ali_Special_Attack_Hairbrush_Throw_Frame_04.png",
+          "size": [
+            591,
+            403
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            591,
+            403
+          ]
+        },
+        {
+          "file": "Ali_Special_Attack_Hairbrush_Throw_Frame_05.png",
+          "size": [
+            592,
+            403
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            592,
+            403
+          ]
+        },
+        {
+          "file": "Ali_Special_Attack_Hairbrush_Throw_Frame_06.png",
+          "size": [
+            591,
+            403
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            591,
+            403
+          ]
+        },
+        {
+          "file": "Ali_Special_Attack_Hairbrush_Throw_SpriteSheet.png",
+          "size": [
+            1774,
+            887
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            1774,
+            887
+          ]
+        }
+      ]
+    },
+    {
+      "move": "Hit / Hurt",
+      "folder": "09_Hit_Hurt",
+      "status": "approved",
+      "frame_count": 6,
+      "frame_files": [
+        "Ali_Hit_Hurt_Frame_01.png",
+        "Ali_Hit_Hurt_Frame_02.png",
+        "Ali_Hit_Hurt_Frame_03.png",
+        "Ali_Hit_Hurt_Frame_04.png",
+        "Ali_Hit_Hurt_Frame_05.png",
+        "Ali_Hit_Hurt_Frame_06.png"
+      ],
+      "spritesheet_files": [
+        "Ali_Hit_Hurt_SpriteSheet.png"
+      ],
+      "files": [
+        "Ali_Hit_Hurt_Frame_01.png",
+        "Ali_Hit_Hurt_Frame_02.png",
+        "Ali_Hit_Hurt_Frame_03.png",
+        "Ali_Hit_Hurt_Frame_04.png",
+        "Ali_Hit_Hurt_Frame_05.png",
+        "Ali_Hit_Hurt_Frame_06.png",
+        "Ali_Hit_Hurt_SpriteSheet.png"
+      ],
+      "image_checks": [
+        {
+          "file": "Ali_Hit_Hurt_Frame_01.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Hit_Hurt_Frame_02.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Hit_Hurt_Frame_03.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Hit_Hurt_Frame_04.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Hit_Hurt_Frame_05.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Hit_Hurt_Frame_06.png",
+          "size": [
+            512,
+            384
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            512,
+            384
+          ]
+        },
+        {
+          "file": "Ali_Hit_Hurt_SpriteSheet.png",
+          "size": [
+            1536,
+            768
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            1536,
+            768
+          ]
+        }
+      ]
+    },
+    {
+      "move": "Victory",
+      "folder": "10_Victory",
+      "status": "approved",
+      "frame_count": 6,
+      "frame_files": [
+        "Ali_Victory_F01.png",
+        "Ali_Victory_F02.png",
+        "Ali_Victory_F03.png",
+        "Ali_Victory_F04.png",
+        "Ali_Victory_F05.png",
+        "Ali_Victory_F06.png"
+      ],
+      "spritesheet_files": [
+        "Ali_Victory_SpriteSheet_Original_V1.png",
+        "Victory_SpriteSheet.png"
+      ],
+      "files": [
+        "Ali_Victory_F01.png",
+        "Ali_Victory_F02.png",
+        "Ali_Victory_F03.png",
+        "Ali_Victory_F04.png",
+        "Ali_Victory_F05.png",
+        "Ali_Victory_F06.png",
+        "Ali_Victory_SpriteSheet_Original_V1.png",
+        "Victory_SpriteSheet.png"
+      ],
+      "image_checks": [
+        {
+          "file": "Ali_Victory_F01.png",
+          "size": [
+            312,
+            469
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            312,
+            469
+          ]
+        },
+        {
+          "file": "Ali_Victory_F02.png",
+          "size": [
+            302,
+            419
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            302,
+            419
+          ]
+        },
+        {
+          "file": "Ali_Victory_F03.png",
+          "size": [
+            306,
+            425
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            306,
+            425
+          ]
+        },
+        {
+          "file": "Ali_Victory_F04.png",
+          "size": [
+            309,
+            470
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            309,
+            470
+          ]
+        },
+        {
+          "file": "Ali_Victory_F05.png",
+          "size": [
+            332,
+            469
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            332,
+            469
+          ]
+        },
+        {
+          "file": "Ali_Victory_F06.png",
+          "size": [
+            316,
+            469
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            316,
+            469
+          ]
+        },
+        {
+          "file": "Ali_Victory_SpriteSheet_Original_V1.png",
+          "size": [
+            1774,
+            501
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            1774,
+            501
+          ]
+        },
+        {
+          "file": "Victory_SpriteSheet.png",
+          "size": [
+            2048,
+            1024
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            2048,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "move": "Defeat",
+      "folder": "11_Defeat",
+      "status": "approved",
+      "frame_count": 6,
+      "frame_files": [
+        "Ali_Defeat_F01.png",
+        "Ali_Defeat_F02.png",
+        "Ali_Defeat_F03.png",
+        "Ali_Defeat_F04.png",
+        "Ali_Defeat_F05.png",
+        "Ali_Defeat_F06.png"
+      ],
+      "spritesheet_files": [
+        "Ali_Defeat_SpriteSheet_Original_V1.png",
+        "Defeat_SpriteSheet.png"
+      ],
+      "files": [
+        "Ali_Defeat_F01.png",
+        "Ali_Defeat_F02.png",
+        "Ali_Defeat_F03.png",
+        "Ali_Defeat_F04.png",
+        "Ali_Defeat_F05.png",
+        "Ali_Defeat_F06.png",
+        "Ali_Defeat_SpriteSheet_Original_V1.png",
+        "Defeat_SpriteSheet.png"
+      ],
+      "image_checks": [
+        {
+          "file": "Ali_Defeat_F01.png",
+          "size": [
+            282,
+            359
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            282,
+            359
+          ]
+        },
+        {
+          "file": "Ali_Defeat_F02.png",
+          "size": [
+            292,
+            359
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            292,
+            359
+          ]
+        },
+        {
+          "file": "Ali_Defeat_F03.png",
+          "size": [
+            312,
+            359
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            312,
+            359
+          ]
+        },
+        {
+          "file": "Ali_Defeat_F04.png",
+          "size": [
+            293,
+            282
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            293,
+            282
+          ]
+        },
+        {
+          "file": "Ali_Defeat_F05.png",
+          "size": [
+            307,
+            225
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            307,
+            225
+          ]
+        },
+        {
+          "file": "Ali_Defeat_F06.png",
+          "size": [
+            391,
+            263
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            391,
+            263
+          ]
+        },
+        {
+          "file": "Ali_Defeat_SpriteSheet_Original_V1.png",
+          "size": [
+            1774,
+            386
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            1774,
+            386
+          ]
+        },
+        {
+          "file": "Defeat_SpriteSheet.png",
+          "size": [
+            2048,
+            1024
+          ],
+          "alpha_channel": true,
+          "transparent_pixel_ratio": "measured_after_cleanup",
+          "dimensions": [
+            2048,
+            1024
+          ]
+        }
+      ]
+    }
+  ],
+  "transparency_cleanup": {
+    "method": "OpenCV border-connected flood fill with color tolerance",
+    "files_processed": 28,
+    "status": "applied_to_opaque_checkerboard_assets"
+  }
+}

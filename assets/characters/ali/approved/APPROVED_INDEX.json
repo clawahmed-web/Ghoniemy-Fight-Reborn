@@ -1,0 +1,101 @@
+{
+  "character": "Ali",
+  "approved_moves": [
+    {
+      "move": "Idle",
+      "folder": "01_Idle",
+      "frame_count": 6,
+      "spritesheet_files": [
+        "Idle_SpriteSheet.png"
+      ]
+    },
+    {
+      "move": "Walk",
+      "folder": "02_Walk",
+      "frame_count": 8,
+      "spritesheet_files": [
+        "Walk_SpriteSheet.png"
+      ]
+    },
+    {
+      "move": "Jump",
+      "folder": "03_Jump",
+      "frame_count": 6,
+      "spritesheet_files": [
+        "Ali_Jump_SpriteSheet.png"
+      ]
+    },
+    {
+      "move": "Crouch",
+      "folder": "04_Crouch",
+      "frame_count": 6,
+      "spritesheet_files": [
+        "Ali_Crouch_SpriteSheet.png"
+      ]
+    },
+    {
+      "move": "Block",
+      "folder": "05_Block",
+      "frame_count": 6,
+      "spritesheet_files": [
+        "Ali_Block_SpriteSheet.png"
+      ]
+    },
+    {
+      "move": "Punch",
+      "folder": "06_Punch",
+      "frame_count": 6,
+      "spritesheet_files": [
+        "Ali_Punch_SpriteSheet.png"
+      ]
+    },
+    {
+      "move": "Kick",
+      "folder": "07_Kick",
+      "frame_count": 6,
+      "spritesheet_files": [
+        "Ali_Kick_SpriteSheet.png"
+      ]
+    },
+    {
+      "move": "Special Attack - Hairbrush Throw",
+      "folder": "08_Special_Attack_Hairbrush_Throw",
+      "frame_count": 6,
+      "spritesheet_files": [
+        "Ali_Special_Attack_Hairbrush_Throw_SpriteSheet.png"
+      ]
+    },
+    {
+      "move": "Hit / Hurt",
+      "folder": "09_Hit_Hurt",
+      "frame_count": 6,
+      "spritesheet_files": [
+        "Ali_Hit_Hurt_SpriteSheet.png"
+      ]
+    },
+    {
+      "move": "Victory",
+      "folder": "10_Victory",
+      "frame_count": 6,
+      "spritesheet_files": [
+        "Ali_Victory_SpriteSheet_Original_V1.png",
+        "Victory_SpriteSheet.png"
+      ]
+    },
+    {
+      "move": "Defeat",
+      "folder": "11_Defeat",
+      "frame_count": 6,
+      "spritesheet_files": [
+        "Ali_Defeat_SpriteSheet_Original_V1.png",
+        "Defeat_SpriteSheet.png"
+      ]
+    }
+  ],
+  "core_move_count": 11,
+  "excluded": [
+    "Knockdown / Fall (not part of agreed core set)"
+  ],
+  "status": "final_visual_qa_completed",
+  "package_version": "V7"
+}
