@@ -86,3 +86,26 @@ test("manifest declares every asset group and the complete animation clip contra
   assert.deepEqual(fields, ["src", "frameWidth", "frameHeight", "frameCount", "fps", "loop", "columns"]);
   assert.equal(new Set(fields).size, fields.length, "animation field names must be unique");
 });
+
+
+test("production sprite paths stay in the asset tree and never reference test fixtures", () => {
+  const forbiddenSegments = new Set(["test", "tests", "fixture", "fixtures", "__tests__", "mock", "mocks"]);
+  const animations = Object.entries(manifest.characters ?? {})
+    .flatMap(([characterId, character]) =>
+      Object.entries(character.animations ?? {}).map(([clipId, clip]) => ({
+        characterId, clipId, clip
+      }))
+    );
+
+  for (const { characterId, clipId, clip } of animations) {
+    assert.match(clip.src, /^[a-zA-Z0-9_./-]+$/,
+      `${characterId}/${clipId} must use a safe relative path`);
+    assert.ok(clip.src.startsWith("assets/"),
+      `${characterId}/${clipId} production art must live under assets/`);
+    assert.match(clip.src, /\.png$/i,
+      `${characterId}/${clipId} must reference a PNG sprite sheet`);
+    const segments = clip.src.split("/");
+    assert.ok(!segments.some(segment => forbiddenSegments.has(segment.toLowerCase())),
+      `${characterId}/${clipId} must not reference test, fixture or mock folders`);
+  }
+});
