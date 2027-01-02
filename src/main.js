@@ -40,7 +40,11 @@ function makeMatch(){
  clearComboTracker(comboTracker);
  const a=selected($("select-p1").value),b=selected($("select-p2").value);
  match=awaitlessCreate(a,b);
- hud.name1.textContent=a.name;hud.name2.textContent=b.name;\n  $("versus-p1-name").textContent=a.name;$("versus-p2-name").textContent=b.name;\n  $("versus-p1-role").textContent=a.subtitle;$("versus-p2-role").textContent=b.subtitle;\n  const versus=$("versus-screen");versus.hidden=false;versus.classList.remove("is-entering");void versus.offsetWidth;versus.classList.add("is-entering");\n  window.clearTimeout(versusTimer);versusTimer=window.setTimeout(()=>{versus.hidden=true;versus.classList.remove("is-entering")},1500);
+ hud.name1.textContent=a.name;hud.name2.textContent=b.name;
+  $("versus-p1-name").textContent=a.name;$("versus-p2-name").textContent=b.name;
+  $("versus-p1-role").textContent=a.subtitle;$("versus-p2-role").textContent=b.subtitle;
+  const versus=$("versus-screen");versus.hidden=false;versus.classList.remove("is-entering");void versus.offsetWidth;versus.classList.add("is-entering");
+  window.clearTimeout(versusTimer);versusTimer=window.setTimeout(()=>{versus.hidden=true;versus.classList.remove("is-entering")},1500);
  ai=$("mode-select").value==="ai"?createAIController({difficulty:$("difficulty").value}):null;
  controls.aiControlled=Boolean(ai);controls.moveSpeeds=[a.definition.stats.moveSpeed,b.definition.stats.moveSpeed];
  controls.controls[1]=ai?{left:"__ai_left",right:"__ai_right",block:"__ai_block",punch:"__ai_punch",kick:"__ai_kick",special:"__ai_special",jump:"__ai_jump",crouch:"__ai_crouch"}:{left:"arrowleft",right:"arrowright",block:"arrowdown",punch:"j",kick:"k",special:"l",jump:"arrowup",crouch:"m"};
