@@ -436,3 +436,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Cover 320px in-match HUD, arena, touch controls and action buttons.
 - [x] Verify the final Node + Chromium workflow in GitHub Actions run #581 on exact HEAD `3c6349fb8f2a089b0e9fc53a859365e0def3db90`.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 326 — high-DPI canvas and lifecycle QA
+- [x] Add Chromium coverage at deviceScaleFactor 3 for the existing 2× canvas backing-store cap.
+- [x] Verify logical pointer mapping after portrait, landscape, narrow-phone and desktop viewport resizing during a live match.
+- [x] Verify pagehide stops the fixed-step loop and prevents later simulation updates.
+- [ ] Verify the full Node + Chromium workflow on the exact latest branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
