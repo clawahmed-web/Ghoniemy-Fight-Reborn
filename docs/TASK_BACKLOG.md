@@ -304,3 +304,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Verify exact branch HEAD `0fbf578ea34a5b51bc13c57af639d1445d47d06d` with GitHub Actions Tests run #516; Node syntax, npm tests and real-browser smoke tests passed.
 - [x] Keep PR #5 open/unmerged; no main-branch merge.
 - [ ] Patch 316 — refine the in-game HUD while preserving the current combat data and controls.
+
+
+## 2027-01-02 Patch 316 — live vitality HUD
+- [x] Add current/max health readouts for both fighters and update them from live match state.
+- [x] Bind the readout elements into the HUD controller so health updates do not interrupt the game loop.
+- [x] Verify exact commit `1c18bf900dc109cb66f23f5397e15d8fcddb734a` with GitHub Actions Tests run #523; Node syntax, npm tests and real Chromium smoke tests passed.
+- [x] Keep PR #5 open and unmerged; no combat or arena behavior changed.
+- [ ] Patch 317 — refine mobile touch-control layout and visual feedback without changing existing key mappings or input semantics.
