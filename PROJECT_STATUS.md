@@ -445,3 +445,12 @@
 - Added real-Chromium mobile regression coverage for two-pointer release ordering, pointer cancellation and lost pointer capture.
 - Verified GitHub Actions run #631 passed on exact code/test HEAD `0731f3b0ab4885d7e1b5eb8b01936f7fe8c7a49b`; Node syntax, full npm test suite and real-browser gameplay smoke tests all passed.
 - No character data, combat values, move definitions, artwork, arena backgrounds or stage rendering changed.
+
+
+## 2027-01-02 Patch 335 — local two-player touch isolation (verified)
+- Bound the Player 2 touch-control deck to the same input manager used by the local match, so its buttons now deliver their mapped controls instead of remaining presentation-only.
+- Kept Player 1 and Player 2 touch decks on their distinct key mappings; Player 2's deck remains hidden in CPU mode and visible in local two-player mode.
+- Added real-Chromium coverage that presses Player 1 movement and Player 2 movement simultaneously, releases Player 2 without releasing Player 1, then checks Player 2 Punch and cancellation cleanup.
+- Corrected the narrow-phone browser test to use an exact accessible-name match where both players expose a “Move left” control.
+- Verified GitHub Actions Tests run #640 on exact branch HEAD `d9e0919fb4e71ebf2fecdb1ed1ea886492b5fa83`: `node --check src/main.js`, `npm test`, Chromium installation and all 31 real-browser tests passed.
+- No character data, move definitions, combat values, approved artwork, arena backgrounds or stage rendering changed. PR #5 remains draft/open and unmerged.
