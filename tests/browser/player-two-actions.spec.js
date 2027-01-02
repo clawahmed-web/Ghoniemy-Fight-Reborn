@@ -139,17 +139,21 @@ test("local Player 2 touch controls operate jump, crouch, block, kick and specia
   const playerTwoDeck = page.locator("#touch-player-two");
   await expect(playerTwoDeck).toBeVisible();
 
-  let pointerId = 101;
+  let nextPointerId = 101;
+  const activePointers = new Map();
   async function touch(key, phase) {
     const button = playerTwoDeck.locator(`[data-game-key="${key}"]`);
     await expect(button).toBeVisible();
+    if (phase === "pointerdown") activePointers.set(key, nextPointerId++);
+    const pointerId = activePointers.get(key);
     await button.dispatchEvent(phase, {
-      pointerId: pointerId++,
+      pointerId,
       pointerType: "touch",
       isPrimary: true,
       bubbles: true,
       cancelable: true
     });
+    if (phase === "pointerup" || phase === "pointercancel") activePointers.delete(key);
     return button;
   }
 
