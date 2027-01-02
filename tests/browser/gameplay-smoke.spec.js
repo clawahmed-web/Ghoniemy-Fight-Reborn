@@ -504,5 +504,13 @@ test("screen navigation applies enter transitions and respects reduced motion", 
   await expect.poll(()=>setup.evaluate(node=>getComputedStyle(node).animationName)).toBe("screen-enter");
   await page.waitForFunction(()=>!document.querySelector("#setup").classList.contains("screen-enter"));
 
-  await page.locator("#back-setup").click().catch(()=>{});
+  await page.reload();
+  await page.locator("#menu-settings").click();
+  await page.locator("#setting-reduced-motion").check();
+  await page.locator("#settings-back").click();
+  await expect(menu).toBeVisible();
+  await expect.poll(()=>menu.evaluate(node=>getComputedStyle(node).animationName)).toBe("none");
+  await page.locator("#menu-character-select").click();
+  await expect(setup).toBeVisible();
+  await expect.poll(()=>setup.evaluate(node=>getComputedStyle(node).animationName)).toBe("none");
 });
