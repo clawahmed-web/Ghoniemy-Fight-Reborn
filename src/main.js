@@ -26,7 +26,7 @@ const canvas=$("game"),ctx=canvas.getContext("2d",{alpha:false});
 const stage=new Stage(),input=new InputManager(),scenes=new SceneManager(),assets=new AssetRegistry(),camera=new Camera2D();
 const viewport=new Viewport({logicalWidth:960,logicalHeight:540});
 const controls=createPlayerController();
-let match,mode="local",ai,elapsed=0,enterWasDown=false,updateCount=0;
+let match,mode="local",ai,elapsed=0,enterWasDown=false,updateCount=0,versusTimer=0;
 const impactFeedback=createImpactFeedback();
 const touchControlsCleanup=bindTouchControls(input,$("touch-controls"));
 const comboTracker=createComboTracker();
@@ -40,7 +40,7 @@ function makeMatch(){
  clearComboTracker(comboTracker);
  const a=selected($("select-p1").value),b=selected($("select-p2").value);
  match=awaitlessCreate(a,b);
- hud.name1.textContent=a.name;hud.name2.textContent=b.name;
+ hud.name1.textContent=a.name;hud.name2.textContent=b.name;\n  $("versus-p1-name").textContent=a.name;$("versus-p2-name").textContent=b.name;\n  $("versus-p1-role").textContent=a.subtitle;$("versus-p2-role").textContent=b.subtitle;\n  const versus=$("versus-screen");versus.hidden=false;versus.classList.remove("is-entering");void versus.offsetWidth;versus.classList.add("is-entering");\n  window.clearTimeout(versusTimer);versusTimer=window.setTimeout(()=>{versus.hidden=true;versus.classList.remove("is-entering")},1500);
  ai=$("mode-select").value==="ai"?createAIController({difficulty:$("difficulty").value}):null;
  controls.aiControlled=Boolean(ai);controls.moveSpeeds=[a.definition.stats.moveSpeed,b.definition.stats.moveSpeed];
  controls.controls[1]=ai?{left:"__ai_left",right:"__ai_right",block:"__ai_block",punch:"__ai_punch",kick:"__ai_kick",special:"__ai_special",jump:"__ai_jump",crouch:"__ai_crouch"}:{left:"arrowleft",right:"arrowright",block:"arrowdown",punch:"j",kick:"k",special:"l",jump:"arrowup",crouch:"m"};
@@ -71,7 +71,7 @@ $("menu-character-select").addEventListener("click",openSetup);
 $("menu-quick-fight").addEventListener("click",()=>{$("main-menu").hidden=true;$("setup").hidden=true;$("game-shell").hidden=false;makeMatch()});
 $("start-match").addEventListener("click",()=>{$("setup").hidden=true;$("game-shell").hidden=false;makeMatch()});
 $("continue-match").addEventListener("click",continueMatch);
-$("back-setup").addEventListener("click",()=>{$("game-shell").hidden=true;$("setup").hidden=false});
+$("back-setup").addEventListener("click",()=>{window.clearTimeout(versusTimer);$("versus-screen").hidden=true;$("game-shell").hidden=true;$("setup").hidden=false});
 $("mode-select").addEventListener("change",()=>{$("difficulty-wrap").hidden=$("mode-select").value!=="ai"});
 const loop=new GameLoop({
  update:dt=>{
