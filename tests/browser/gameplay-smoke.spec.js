@@ -845,3 +845,40 @@ test("hidden tabs pause simulation, clear held input and resume without catch-up
   expect(afterResume - resumedAt).toBeLessThan(10);
   await page.keyboard.up("d");
 });
+
+
+test("touch controls retain shared key ownership until every pointer releases", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#menu-quick-fight").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+
+  const moveRight = page.locator('#touch-controls [data-game-key="d"]');
+  const pointer = (type, pointerId) => moveRight.dispatchEvent(type, {
+    pointerId,
+    pointerType: "touch",
+    isPrimary: pointerId === 41,
+    bubbles: true,
+    cancelable: true
+  });
+
+  await pointer("pointerdown", 41);
+  await pointer("pointerdown", 42);
+  await expect(moveRight).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(true);
+
+  // Releasing one finger must not cancel the same control still held by another.
+  await pointer("pointerup", 41);
+  await expect(moveRight).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(true);
+
+  // Cancellation of the final owner releases the control.
+  await pointer("pointercancel", 42);
+  await expect(moveRight).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(false);
+
+  await pointer("pointerdown", 43);
+  await pointer("lostpointercapture", 43);
+  await expect(moveRight).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(false);
+});
