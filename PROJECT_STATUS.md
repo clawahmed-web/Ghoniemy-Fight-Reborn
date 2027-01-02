@@ -327,7 +327,7 @@
 - Kept the existing arena canvas, stage drawing, floor, camera, parallax layers and line-dummy rendering untouched.
 - Added responsive overlay geometry coverage for a 390px mobile viewport.
 - No arena theme, location artwork or final background was invented.
-- Await full Node + Chromium verification on latest exact branch HEAD.
+- Initial browser run #562 exposed a timing-sensitive test setup (17/18 Chromium tests passed); the HUD implementation and Node suite passed. The browser assertion was revised to seed the existing tracker deterministically and verify rendering/expiry. Rerun pending.
 
 
 ## 2027-01-02 Patch 322 — arena presentation (verified)
