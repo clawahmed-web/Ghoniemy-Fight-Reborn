@@ -283,3 +283,18 @@
 - Added Chromium coverage for navigation, persistence across reload, preference application and reset.
 - No audio settings were added because the current build has no implemented audio settings surface. No gameplay, control mappings, combat, fighter data, arena or renderer behavior changed.
 - Await exact latest-head Node + Chromium CI before accepting Patch 319.
+
+
+## 2027-01-02 Patch 319 — settings screen (verified)
+- Added the main-menu Settings entry and responsive preferences panel with device-local Reduced Motion and High Contrast options, persistence, immediate application and reset.
+- Reduced Motion limits non-essential interface CSS motion; High Contrast improves interface readability. No audio controls were invented because the current build has no audio settings surface.
+- GitHub Actions Tests runs #536–#541 passed, including run #541 on documentation HEAD `b44a736bfe36a696194762ec9b32d2dbbf47ae1b`; Node syntax, unit tests and real Chromium browser smoke tests succeeded.
+- No gameplay, fighter definitions, control mappings, combat values, arena backgrounds, stage layers or renderer behavior changed.
+- PR #5 remains draft and unmerged.
+
+## 2027-01-02 Patch 320 — screen transitions (implementation pushed; CI pending)
+- Added a reusable screen-entry transition for menu, fighter selection, settings and match-shell navigation.
+- Added a restrained opacity/vertical movement/blur entrance; the existing Reduced Motion preference and the operating-system reduced-motion preference disable it.
+- Added Chromium coverage for normal transition entry and Reduced Motion behavior.
+- No match timing, combat, fighter data, input mappings, arena rendering or stage layers changed.
+- Await full Node + Chromium GitHub Actions verification on the latest exact branch HEAD before accepting Patch 320.
