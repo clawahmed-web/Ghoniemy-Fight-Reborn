@@ -543,3 +543,18 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Keep the existing Ultimate Bar charge behavior unchanged.
 - [ ] Add cooldowns for Punch and Kick; durations are not yet specified and must be confirmed before implementation.
 - [ ] Do not change character stats, move damage, animation choreography or other balance values as part of this deferred note.
+
+
+## 2027-01-02 Patch 336 — Player 2 touch action parity (verified)
+- [x] Add real-browser coverage for Player 2 touch Jump and Crouch pose changes.
+- [x] Verify Player 2 touch Block engages and releases correctly.
+- [x] Verify Player 2 touch Kick and Special Attacks resolve real hits.
+- [x] Preserve pointer identity between each touch press and release.
+- [x] Verify GitHub Actions Tests run #644 on exact code/test HEAD `2d5f5b5cb81577e0c80836c799c511f4276b4044`; Node syntax, npm tests and all 32 Chromium tests passed.
+- [x] Keep PR #5 draft/open and unmerged.
+
+## Patch 337 — Player 2 touch movement integration
+- [ ] Verify Player 2 touch Move Left and Move Right change the live fighter position in a real browser.
+- [ ] Verify Player 1 and Player 2 can move independently through their touch decks while both controls are held.
+- [ ] Verify releasing one player's movement control does not stop the other player's movement.
+- [ ] Preserve existing key mappings and combat behavior; do not change movement speed or physics.
