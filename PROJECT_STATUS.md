@@ -381,3 +381,9 @@
 - Verified pointer-to-logical coordinate mapping remains centered after portrait, landscape, narrow-phone and desktop viewport resizes during an active match.
 - Added pagehide lifecycle coverage proving the fixed-step simulation loop stops and does not continue updating after teardown.
 - Test-only patch; no gameplay, renderer, camera, viewport implementation, assets or combat values changed. GitHub Actions verification is pending on the latest branch HEAD.
+
+
+## Patch 326 — canvas resize root-cause correction
+- Chromium proved the resize mismatch came from `getBoundingClientRect()` reading the `screen-enter` animation's temporary `scale(.992)` transform. The Canvas backing dimensions were therefore calculated from transformed bounds rather than the layout size.
+- Updated the resize path to use the canvas layout dimensions (`clientWidth` / `clientHeight`), which are not affected by presentation transforms. The high-DPI browser test now checks the same untransformed dimensions while still verifying pointer mapping through the transformed client rect.
+- Final verification remains pending; the earlier Patch 326 runs exposed this issue and must not be recorded as successful.
