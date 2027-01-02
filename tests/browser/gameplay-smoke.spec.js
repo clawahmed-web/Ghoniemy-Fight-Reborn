@@ -656,7 +656,7 @@ test("mobile match HUD, versus panel and touch controls remain within 320px view
   await expect(page.locator("#game-shell")).toBeVisible();
   await expect(page.locator(".touch-controls")).toBeVisible();
   const measurements = await page.evaluate(() => {
-    const selectors = [".match-hud", ".versus-screen", ".arena", ".touch-controls", ".controls", "#back-setup"];
+    const selectors = [".match-hud", ".versus-screen", ".arena", ".touch-controls", ".touch-player-two", ".controls", "#back-setup"];
     return {
       viewport: document.documentElement.clientWidth,
       scroll: document.documentElement.scrollWidth,
@@ -673,7 +673,7 @@ test("mobile match HUD, versus panel and touch controls remain within 320px view
     expect(element.left, element.selector).toBeGreaterThanOrEqual(-1);
     expect(element.right, element.selector).toBeLessThanOrEqual(measurements.viewport + 1);
   }
-  await expect(page.getByRole("button", { name: "Punch" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Punch", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Move left" })).toBeVisible();
 });
 
@@ -893,10 +893,10 @@ test("local two-player touch controls are isolated and hidden in CPU mode", asyn
   await mode.selectOption("ai");
   await expect(playerTwo).toBeHidden();
   await mode.selectOption("local");
-  await expect(playerTwo).toBeVisible();
 
   await page.locator("#start-match").click();
   await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  await expect(playerTwo).toBeVisible();
   const p1Right = page.locator('#touch-controls [data-game-key="d"]');
   const p2Left = page.locator('#touch-player-two [data-game-key="arrowleft"]');
   const p2Punch = page.locator('#touch-player-two [data-game-key="j"]');
