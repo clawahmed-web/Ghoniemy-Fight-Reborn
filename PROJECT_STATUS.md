@@ -407,4 +407,4 @@
 - Added a self-contained test PNG fixture generated in the Playwright test; it is served only through a route interception and is not written into the repository's production asset folders.
 - The intercepted manifest registers `idle` and `walk` clips from the same sheet. Chromium verifies both clips resolve to the same decoded image and that the actual fighter renderer draws the sprite pixels during a live match instead of the procedural dummy.
 - No production manifest entries, approved artwork, source sheets, character data, move choreography or gameplay values were changed.
-- GitHub Actions verification is pending on the exact latest branch HEAD.
+- Verified: GitHub Actions run #609 passed Node and Chromium on code/test HEAD `f4dee691d69de244585addb72d5858deb4a92f9a`, including PNG decoding, both clip registrations, and actual sprite rendering.
