@@ -62,6 +62,8 @@ function updateHud(){
  hud.round.textContent=s.roundText;
  hud.status.textContent=match.status==="complete"?`${getTemporaryFighter(match.winnerId==="player-1"?match.fighters[0].characterId:match.fighters[1].characterId).name} WINS THE MATCH`:s.statusText;
  hud.p1.style.width=`${s.firstHealth}%`;hud.p2.style.width=`${s.secondHealth}%`;
+ hud.healthValue1.textContent=`${Math.ceil(match.fighters[0].health)} / ${Math.ceil(match.fighters[0].maxHealth)}`;
+ hud.healthValue2.textContent=`${Math.ceil(match.fighters[1].health)} / ${Math.ceil(match.fighters[1].maxHealth)}`;
  hud.p1.parentElement.setAttribute("aria-valuenow",String(Math.round(s.firstHealth)));
  hud.p2.parentElement.setAttribute("aria-valuenow",String(Math.round(s.secondHealth)));
  hud.w1.textContent=s.firstWins;hud.w2.textContent=s.secondWins;
