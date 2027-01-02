@@ -414,3 +414,10 @@
 - Extended the real-Chromium sprite integration fixture to hold Player 1's right-move key during an active match.
 - The test asserts fighter movement occurs and the second color-coded PNG frame is actually rendered, proving the runtime renderer selects the `walk` clip and advances its frame index rather than merely registering the animation.
 - The fixture remains generated in memory and intercepted only in the test; no production asset or manifest changes. CI verification is pending.
+
+
+## 2027-01-02 Patch 331 — production sprite manifest boundary guard
+- Added a Node regression guard requiring every registered production sprite to use a safe relative `assets/` path ending in `.png`.
+- Rejects production manifest references to `test`, `tests`, `fixture`, `fixtures`, `__tests__`, `mock` or `mocks` path segments, so in-memory browser fixtures cannot be registered as game art.
+- The current production manifest remains unchanged and empty; no approved art, game behavior, character definitions or animations were modified.
+- GitHub Actions verification is pending on the exact latest branch HEAD.
