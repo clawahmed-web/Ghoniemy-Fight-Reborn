@@ -250,3 +250,58 @@ html.reduced-motion *,html.reduced-motion *::before,html.reduced-motion *::after
 
 /* Patch 324 follow-up — keep the menu's explicit focus treatment aligned with the shared focus token. */
 .menu-actions button:focus-visible{outline:2px solid var(--ui-focus);outline-offset:4px}
+
+
+/* Patch 325 — narrow viewport layout safeguards */
+@media(max-width:430px){
+  body{padding:8px}
+  .shell{gap:10px}
+  header{gap:8px;min-width:0}
+  .mark{width:40px;height:40px;flex:none}
+  header>div:nth-child(2){min-width:0}
+  h1{font-size:clamp(16px,5vw,20px);letter-spacing:.045em}
+  header small{font-size:8px;letter-spacing:.1em}
+  .build{max-width:112px;padding:6px 8px;font-size:8px;line-height:1.35;text-align:center}
+  .main-menu{min-height:540px;padding:28px 17px}
+  .menu-kicker{font-size:9px;letter-spacing:.2em}
+  .menu-copy h2{font-size:clamp(43px,14vw,62px);overflow-wrap:anywhere}
+  .menu-meta{gap:6px;letter-spacing:.08em}
+  .setup{padding:14px 10px}
+  .fighter-preview{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:6px;padding:9px}
+  .preview-side strong{font-size:clamp(14px,4.5vw,17px);letter-spacing:.04em}
+  .preview-side>span:not(.preview-label){font-size:9px;line-height:1.35}
+  .preview-vs{width:26px;height:26px;font-size:9px}
+  .stat-row{grid-template-columns:34px minmax(12px,1fr) 22px;gap:3px;font-size:8px}
+  .attack-preview{align-items:flex-start;flex-direction:column;gap:4px;font-size:8px}
+  .attack-preview b{font-size:9px;line-height:1.35;overflow-wrap:anywhere}
+  .roster-heading{gap:8px}
+  .roster-heading p{overflow-wrap:anywhere}
+  .fighter-card{min-width:0}
+  .card-status{max-width:100%;white-space:normal;line-height:1.25!important}
+  .match-hud{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:5px;padding:8px 6px}
+  .fighter-meta{align-items:flex-start;flex-direction:column;gap:3px;font-size:8px}
+  .round-panel{min-width:0}
+  .round-panel strong{font-size:10px}
+  .round-panel small{font-size:7px;letter-spacing:.08em}
+  .health-readout{align-items:flex-start;flex-direction:column;gap:3px;font-size:7px}
+  .health-readout b{font-size:9px}
+  .combo-callout{max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:7px}
+  .stage-overlay-bottom{flex-wrap:wrap;justify-content:center;text-align:center;line-height:1.35}
+  .versus-screen{padding:14px 10px}
+  .versus-topline,.versus-bottomline{font-size:7px;letter-spacing:.07em}
+  .versus-stage{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:5px}
+  .versus-fighter strong{font-size:clamp(18px,6vw,25px)}
+  .results-screen{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px}
+  .results-heading h2{font-size:clamp(20px,6vw,25px)}
+  .results-main span{font-size:16px}
+  .controls{padding:10px}
+}
+@media(max-width:350px){
+  .build{max-width:94px;font-size:7px}
+  .roster{gap:6px}
+  .fighter-card{padding:7px}
+  .card-copy b{font-size:11px}
+  .card-copy span,.card-copy small{overflow-wrap:anywhere}
+  .match-hud{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr)}
+  .round-panel strong{font-size:9px}
+}
