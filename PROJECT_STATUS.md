@@ -213,3 +213,11 @@
 - Kept the current arena, fighter renderer, temporary test dummies, roster selectors, and combat HUD unchanged.
 - Updated Chromium smoke tests to enter through the new menu.
 - Validation status: pending GitHub Actions on this branch; do not mark Patch 313 complete until Node and Chromium suites pass.
+
+
+## 2027-01-02 scheduled audit — exact Patch 313 head recheck
+- Rechecked repository metadata, all nine branches, recent commits, five open pull requests, current workflow definitions, README, this status file, development roadmap, master work map and task backlog.
+- Current `main` HEAD remains `bc0eacdf6516e1a0aef19d40fffe4cd237715b9a`; its push-triggered Tests run #500 (`53224519750`) completed successfully.
+- PR #5 remains open and draft on `ui/hybrid-redesign`. Its actual current head is `2674e4b6202edf96ef77058c79fe5ffa00811675`, not the older `8aee2b94d1e2507416b73f9e1758dc012cc4decf` recorded in earlier handoffs.
+- A fresh Actions lookup for the actual PR head returned no pull_request workflow runs. The existing #482/#483 failures are not evidence for this current head; main run #500 is not PR validation.
+- The Patch 313 navigation regression is present in the PR branch, but exact-head Node + Chromium acceptance remains unverified. Patch 314 remains gated. No PR was merged and no gameplay/artwork was changed in this audit.
