@@ -558,3 +558,17 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Verify Player 1 and Player 2 can move independently through their touch decks while both controls are held.
 - [ ] Verify releasing one player's movement control does not stop the other player's movement.
 - [ ] Preserve existing key mappings and combat behavior; do not change movement speed or physics.
+
+
+## 2027-01-02 Patch 337 — independent two-player touch movement (verified)
+- [x] Verify Player 1 Move Right and Player 2 Move Left change both live fighter positions in real Chromium.
+- [x] Verify both touch movement controls can remain held simultaneously without sharing input state.
+- [x] Release Player 2 while Player 1 remains held; verify Player 1 continues moving and Player 2 stops.
+- [x] Preserve current mappings, movement speeds, physics and combat behavior.
+- [x] Verify GitHub Actions Tests run #649 on exact code/test HEAD `eedf1ec49466017a390302a493af3f68e3d484f2`; Node syntax, npm tests and all 33 Chromium tests passed.
+- [x] Keep PR #5 draft/open and unmerged.
+
+## Patch 338 — Player 2 multi-pointer touch ownership
+- [ ] Verify two simultaneous pointers on one Player 2 touch button keep the mapped key pressed until the final pointer releases.
+- [ ] Verify Player 2 pointer cancellation and lost pointer capture clear the key and pressed accessibility state.
+- [ ] Preserve Player 1 controls and existing multi-pointer semantics; no gameplay changes.
