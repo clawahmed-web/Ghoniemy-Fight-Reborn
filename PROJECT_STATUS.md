@@ -350,3 +350,5 @@
 - Added consistent visible keyboard focus styling for buttons, selects and inputs, plus reduced-motion safeguards for both OS preference and the in-app setting.
 - Added Chromium coverage for token values and keyboard focus rendering.
 - Full Node + Chromium verification is pending on the latest exact branch HEAD; do not mark Patch 324 complete until CI passes.
+
+- CI diagnosis: initial visual-token test found the main-menu button's more-specific existing focus rule still forced white; 18/19 browser tests passed. Added a targeted override so the menu focus ring uses the shared focus token. Full rerun pending.
