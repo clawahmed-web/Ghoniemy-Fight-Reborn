@@ -882,3 +882,42 @@ test("touch controls retain shared key ownership until every pointer releases", 
   await expect(moveRight).toHaveAttribute("aria-pressed", "false");
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(false);
 });
+
+
+test("local two-player touch controls are isolated and hidden in CPU mode", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#menu-character-select").click();
+  const mode = page.locator("#mode-select");
+  const playerTwo = page.locator("#touch-player-two");
+  await mode.selectOption("ai");
+  await expect(playerTwo).toBeHidden();
+  await mode.selectOption("local");
+  await expect(playerTwo).toBeVisible();
+
+  await page.locator("#start-match").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  const p1Right = page.locator('#touch-controls [data-game-key="d"]');
+  const p2Left = page.locator('#touch-player-two [data-game-key="arrowleft"]');
+  const p2Punch = page.locator('#touch-player-two [data-game-key="j"]');
+
+  await p1Right.dispatchEvent("pointerdown", { pointerId: 71, pointerType: "touch", bubbles: true, cancelable: true });
+  await p2Left.dispatchEvent("pointerdown", { pointerId: 72, pointerType: "touch", bubbles: true, cancelable: true });
+  await expect.poll(() => page.evaluate(() => ({
+    p1: window.GhoniemyFoundation.input.isDown("d"),
+    p2: window.GhoniemyFoundation.input.isDown("arrowleft")
+  }))).toEqual({ p1: true, p2: true });
+
+  await p2Left.dispatchEvent("pointerup", { pointerId: 72, pointerType: "touch", bubbles: true, cancelable: true });
+  await expect.poll(() => page.evaluate(() => ({
+    p1: window.GhoniemyFoundation.input.isDown("d"),
+    p2: window.GhoniemyFoundation.input.isDown("arrowleft")
+  }))).toEqual({ p1: true, p2: false });
+  await expect(p1Right).toHaveAttribute("aria-pressed", "true");
+
+  await p2Punch.dispatchEvent("pointerdown", { pointerId: 73, pointerType: "touch", bubbles: true, cancelable: true });
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("j"))).toBe(true);
+  await p2Punch.dispatchEvent("pointercancel", { pointerId: 73, pointerType: "touch", bubbles: true, cancelable: true });
+  await p1Right.dispatchEvent("pointercancel", { pointerId: 71, pointerType: "touch", bubbles: true, cancelable: true });
+  await expect.poll(() => page.evaluate(() => ["d", "arrowleft", "j"].some(key => window.GhoniemyFoundation.input.isDown(key)))).toBe(false);
+});
