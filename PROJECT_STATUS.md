@@ -342,3 +342,11 @@
 - Added Chromium coverage for combo appearance, displayed damage and expiry.
 - No combat damage, timing, move definitions, combo window or stacking rules were changed.
 - Await full Node + Chromium verification on latest exact branch HEAD.
+
+
+## 2027-01-02 Patch 324 — visual system consistency (verification pending)
+- Added shared interface tokens for panel surfaces, borders, corner radii and keyboard focus color.
+- Applied the shared border/radius layer to existing screens and panels without changing layout structure, gameplay, combat, stage rendering or character presentation.
+- Added consistent visible keyboard focus styling for buttons, selects and inputs, plus reduced-motion safeguards for both OS preference and the in-app setting.
+- Added Chromium coverage for token values and keyboard focus rendering.
+- Full Node + Chromium verification is pending on the latest exact branch HEAD; do not mark Patch 324 complete until CI passes.
