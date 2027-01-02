@@ -409,8 +409,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Apply shared tokens to existing UI panels without redesigning screens or altering gameplay.
 - [x] Add consistent keyboard focus indicators and reduced-motion safeguards.
 - [x] Add real-browser assertions for token values and visible focus styling.
-- [ ] Verify Node and Chromium on the latest exact branch HEAD.
+- [x] Verify Node tests and all 19 real-Chromium browser tests in GitHub Actions run #575 on exact documentation HEAD `2d634f22e6412c3ada85234903a8c6213f4b69df`.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
 
 - [x] Diagnose first browser run: the existing higher-specificity main-menu focus selector overrode the new shared token; 18/19 browser tests passed.
 - [x] Add a targeted main-menu focus override using the shared token; rerun pending.
+
+## 2027-01-02 Patch 324 — visual system consistency (verified)
+- [x] Shared tokens and keyboard focus/reduced-motion consistency complete.
+- [x] GitHub Actions run #575 passed on exact documentation HEAD `2d634f22e6412c3ada85234903a8c6213f4b69df`.
