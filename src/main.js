@@ -37,6 +37,9 @@ const controls=createPlayerController();
 let match,mode="local",ai,elapsed=0,enterWasDown=false,updateCount=0,versusTimer=0;
 const impactFeedback=createImpactFeedback();
 const touchControlsCleanup=bindTouchControls(input,$("touch-controls"));
+const touchPlayerTwo=$("touch-player-two");
+function syncTouchPlayerMode(){touchPlayerTwo.hidden=$("mode-select").value!=="local"}
+syncTouchPlayerMode();
 const comboTracker=createComboTracker();
 const comboHud={p1:$("p1-combo"),p2:$("p2-combo")};
 updateFighterSelectionPreview();
@@ -131,7 +134,7 @@ $("menu-quick-fight").addEventListener("click",()=>{showScreen("game-shell",["ma
 $("start-match").addEventListener("click",()=>{showScreen("game-shell",["setup","main-menu","settings-screen"]);makeMatch()});
 $("continue-match").addEventListener("click",continueMatch);
 $("back-setup").addEventListener("click",()=>{window.clearTimeout(versusTimer);$("versus-screen").hidden=true;showScreen("setup",["game-shell"]);});
-$("mode-select").addEventListener("change",()=>{$("difficulty-wrap").hidden=$("mode-select").value!=="ai"});
+$("mode-select").addEventListener("change",()=>{$("difficulty-wrap").hidden=$("mode-select").value!=="ai";syncTouchPlayerMode()});
 const loop=new GameLoop({
  update:dt=>{
   updateCount+=1;elapsed+=dt;scenes.update(dt);updateImpactFeedback(impactFeedback,dt);
