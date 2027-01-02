@@ -34,7 +34,7 @@ const comboHud={p1:$("p1-combo"),p2:$("p2-combo")};
 updateFighterSelectionPreview();
 $("select-p1").addEventListener("change",()=>updateFighterSelectionPreview());
 $("select-p2").addEventListener("change",()=>updateFighterSelectionPreview());
-const hud={round:$("round-label"),status:$("match-status"),p1:$("p1-health"),p2:$("p2-health"),w1:$("p1-wins"),w2:$("p2-wins"),continueButton:$("continue-match"),name1:$("p1-name"),name2:$("p2-name")};
+const hud={round:$("round-label"),status:$("match-status"),p1:$("p1-health"),p2:$("p2-health"),healthValue1:$("p1-health-value"),healthValue2:$("p2-health-value"),w1:$("p1-wins"),w2:$("p2-wins"),continueButton:$("continue-match"),name1:$("p1-name"),name2:$("p2-name")};
 function selected(id){return getTemporaryFighter(id)}
 function makeMatch(){
  clearComboTracker(comboTracker);
