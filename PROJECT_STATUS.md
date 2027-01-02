@@ -328,3 +328,17 @@
 - Added responsive overlay geometry coverage for a 390px mobile viewport.
 - No arena theme, location artwork or final background was invented.
 - Await full Node + Chromium verification on latest exact branch HEAD.
+
+
+## 2027-01-02 Patch 322 — arena presentation (verified)
+- Added responsive arena presentation overlays that identify the temporary test background, pending original stage artwork approval and active parallax renderer.
+- Preserved the existing canvas, stage renderer, floor, camera, parallax and neutral line-dummy rendering.
+- Browser coverage checks the canvas and overlay bounds at a 390px viewport.
+- GitHub Actions run #557 passed on browser-test commit `bcbbdb4cc5d783e8bafb528ae75f222650b0d07b`; run #559 passed on latest Patch 322 documentation HEAD `0aaac77b9fe682ee6e3654762f0a2d61287d52bc`.
+
+## 2027-01-02 Patch 323 — live HUD and combo effects (implementation pushed; CI pending)
+- Connected the existing combo tracker to the in-match HUD; consecutive hits on the same defender now show hit count and accumulated damage, and the callout clears after the existing combo window expires.
+- Refined the combo callout styling and retained reduced-motion behavior.
+- Added Chromium coverage for combo appearance, displayed damage and expiry.
+- No combat damage, timing, move definitions, combo window or stacking rules were changed.
+- Await full Node + Chromium verification on latest exact branch HEAD.
