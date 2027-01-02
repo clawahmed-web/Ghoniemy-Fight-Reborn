@@ -674,7 +674,7 @@ test("mobile match HUD, versus panel and touch controls remain within 320px view
     expect(element.right, element.selector).toBeLessThanOrEqual(measurements.viewport + 1);
   }
   await expect(page.getByRole("button", { name: "Punch", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Move left" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Move left", exact: true })).toBeVisible();
 });
 
 
