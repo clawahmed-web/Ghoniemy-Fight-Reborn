@@ -323,3 +323,44 @@ test("Player 2 touch controls retain multi-pointer ownership through release and
   await expect(moveLeft).toHaveAttribute("aria-pressed", "false");
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("arrowleft"))).toBe(false);
 });
+
+
+test("touch state resets when leaving a match and controls work after starting again", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#menu-quick-fight").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+
+  const p1Right = page.locator('#touch-controls [data-game-key="d"]');
+  const p2Left = page.locator('#touch-player-two [data-game-key="arrowleft"]');
+  await p1Right.dispatchEvent("pointerdown", {
+    pointerId: 401, pointerType: "touch", isPrimary: true, bubbles: true, cancelable: true
+  });
+  await p2Left.dispatchEvent("pointerdown", {
+    pointerId: 402, pointerType: "touch", isPrimary: true, bubbles: true, cancelable: true
+  });
+  await expect.poll(() => page.evaluate(() => ({
+    p1: window.GhoniemyFoundation.input.isDown("d"),
+    p2: window.GhoniemyFoundation.input.isDown("arrowleft")
+  }))).toEqual({ p1: true, p2: true });
+
+  await page.locator("#back-setup").click();
+  await expect(p1Right).toHaveAttribute("aria-pressed", "false");
+  await expect(p2Left).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(() => page.evaluate(() => ({
+    p1: window.GhoniemyFoundation.input.isDown("d"),
+    p2: window.GhoniemyFoundation.input.isDown("arrowleft")
+  }))).toEqual({ p1: false, p2: false });
+
+  await page.locator("#start-match").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  await expect(p2Left).toBeVisible();
+  await p2Left.dispatchEvent("pointerdown", {
+    pointerId: 403, pointerType: "touch", isPrimary: true, bubbles: true, cancelable: true
+  });
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("arrowleft"))).toBe(true);
+  await p2Left.dispatchEvent("pointerup", {
+    pointerId: 403, pointerType: "touch", isPrimary: true, bubbles: true, cancelable: true
+  });
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("arrowleft"))).toBe(false);
+});
