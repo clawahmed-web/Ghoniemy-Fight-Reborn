@@ -436,3 +436,12 @@
 - When the document becomes visible, the loop restarts with a clean first-frame timestamp, preventing background-time catch-up from advancing attacks or movement abruptly.
 - Added Chromium coverage for pause, held-key clearing, stable update count while hidden, and a bounded clean resume.
 - No combat values, move timing, AI profiles, or fighter behavior while the game is visible were changed. CI verification is pending.
+
+
+## 2027-01-02 Patch 334 — multi-pointer touch ownership
+- Fixed touch-button ownership so multiple simultaneous pointers can hold the same mapped game key without overwriting one another.
+- A key remains pressed until its final owning pointer releases, cancels, or loses pointer capture.
+- Cleanup removes all listeners, clears active pointer ownership and resets pressed/ARIA state.
+- Added real-Chromium mobile regression coverage for two-pointer release ordering, pointer cancellation and lost pointer capture.
+- Verified GitHub Actions run #631 passed on exact code/test HEAD `0731f3b0ab4885d7e1b5eb8b01936f7fe8c7a49b`; Node syntax, full npm test suite and real-browser gameplay smoke tests all passed.
+- No character data, combat values, move definitions, artwork, arena backgrounds or stage rendering changed.
