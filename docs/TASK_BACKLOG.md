@@ -411,3 +411,6 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add real-browser assertions for token values and visible focus styling.
 - [ ] Verify Node and Chromium on the latest exact branch HEAD.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+- [x] Diagnose first browser run: the existing higher-specificity main-menu focus selector overrode the new shared token; 18/19 browser tests passed.
+- [x] Add a targeted main-menu focus override using the shared token; rerun pending.
