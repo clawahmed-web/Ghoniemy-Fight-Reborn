@@ -1,0 +1,101 @@
+name: Import Approved Ali Sprite Pack
+
+on:
+  push:
+    branches:
+      - assets/ali-approved-upload
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ali-approved-sprite-import
+  cancel-in-progress: false
+
+jobs:
+  validate-and-import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Ali upload branch
+        uses: actions/checkout@v4
+        with:
+          ref: assets/ali-approved-upload
+          fetch-depth: 0
+
+      - name: Validate package and extract approved assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, zipfile, shutil, struct
+          archive = pathlib.Path("assets/incoming/Ali_Approved_Production_Package_v7_FINAL_VISUAL_QA.zip")
+          if not archive.is_file():
+              raise SystemExit(f"Missing package: {archive}")
+          root = pathlib.Path("assets/characters/ali/approved")
+          if root.exists() and any(root.iterdir()):
+              raise SystemExit(f"Refusing to overwrite existing approved assets: {root}")
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC failure: {bad}")
+              names = z.namelist()
+              if any(n.startswith("/") or ".." in pathlib.PurePosixPath(n).parts for n in names):
+                  raise SystemExit("Unsafe archive path detected")
+              pngs = [n for n in names if n.lower().endswith(".png")]
+              if len(pngs) != 81:
+                  raise SystemExit(f"Expected 81 PNG files, found {len(pngs)}")
+              qa_name = next((n for n in names if n.endswith("/QA_REPORT_FINAL.json")), None)
+              index_name = next((n for n in names if n.endswith("/APPROVED_INDEX.json")), None)
+              manifest_name = next((n for n in names if n.endswith("/manifest.json")), None)
+              if not all((qa_name, index_name, manifest_name)):
+                  raise SystemExit("Required QA/index/manifest JSON is missing")
+              qa = json.loads(z.read(qa_name))
+              index = json.loads(z.read(index_name))
+              manifest = json.loads(z.read(manifest_name))
+              if qa.get("character") != "Ali" or qa.get("core_moves") != 11 or qa.get("separate_frames") != 68:
+                  raise SystemExit("QA report does not match approved Ali package")
+              if len(qa.get("moves", [])) != 11 or any(not m.get("frames_complete") or not m.get("has_spritesheet") for m in qa["moves"]):
+                  raise SystemExit("QA report move/frame/spritesheet validation failed")
+              if index.get("character") != "Ali" or index.get("status") != "approved":
+                  raise SystemExit("Approved index does not identify an approved Ali package")
+              for name in pngs:
+                  info = z.getinfo(name)
+                  if info.file_size > 50 * 1024 * 1024:
+                      raise SystemExit(f"PNG too large: {name}")
+                  with z.open(name) as f:
+                      header = f.read(26)
+                  if len(header) < 26 or header[:8] != b"\\x89PNG\\r\\n\\x1a\\n" or header[12:16] != b"IHDR":
+                      raise SystemExit(f"Invalid PNG signature/header: {name}")
+              top = pathlib.PurePosixPath(qa_name).parent
+              staging = pathlib.Path(".ali-import-staging")
+              if staging.exists():
+                  shutil.rmtree(staging)
+              z.extractall(staging)
+          source = staging / str(top)
+          root.mkdir(parents=True, exist_ok=True)
+          for item in source.iterdir():
+              target = root / item.name
+              if target.exists():
+                  raise SystemExit(f"Refusing overwrite: {target}")
+              if item.is_dir():
+                  shutil.copytree(item, target)
+              else:
+                  shutil.copy2(item, target)
+          shutil.rmtree(staging)
+          print(f"Validated and extracted {len(pngs)} PNGs to {root}")
+          PY
+
+      - name: Commit imported Ali assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/characters/ali/approved
+          if git diff --cached --quiet; then
+            echo "No new Ali assets to commit."
+            exit 0
+          fi
+          git commit -m "assets: import approved Ali sprite package"
+          git push origin HEAD:assets/ali-approved-upload
