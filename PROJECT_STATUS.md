@@ -266,3 +266,20 @@
 - [x] Add real-Chromium coverage for round-one results, match-complete results, score display, and replay reset.
 - [ ] Verify Node tests and the full Chromium browser workflow on the latest exact branch HEAD.
 - [ ] Keep PR #5 open and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 318 — round and match results screen (verified)
+- Added a results panel for round completion and full-match victory, driven by existing match status and winner flags.
+- Displays winner, current round-win score and the appropriate continuation guidance; existing CONTINUE and PLAY AGAIN controls remain in use.
+- Added Chromium coverage for round result, match victory, score and replay reset.
+- GitHub Actions Tests run #535 passed on exact branch HEAD e696d5045d6f10162c9c9dcb8deb05484d1df18b; Node syntax, unit tests and real-browser smoke tests succeeded.
+- No scoring, win conditions, damage, moves, fighter definitions, arena or renderer rules changed.
+- PR #5 remains open and unmerged.
+
+## 2027-01-02 Patch 319 — settings screen (implementation pushed; CI pending)
+- Added a Settings entry to the main menu and a dedicated responsive preferences screen.
+- Added device-local Reduced Motion and High Contrast preferences, including persisted values, immediate application and Reset Defaults.
+- Reduced Motion limits non-essential CSS animations/transitions. High Contrast increases interface text/panel contrast.
+- Added Chromium coverage for navigation, persistence across reload, preference application and reset.
+- No audio settings were added because the current build has no implemented audio settings surface. No gameplay, control mappings, combat, fighter data, arena or renderer behavior changed.
+- Await exact latest-head Node + Chromium CI before accepting Patch 319.
