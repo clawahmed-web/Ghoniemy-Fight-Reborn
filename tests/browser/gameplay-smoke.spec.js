@@ -560,3 +560,33 @@ test("arena presentation identifies temporary stage art without changing the liv
     expect(overlay.right).toBeLessThanOrEqual(geometry.right);
   }
 });
+
+
+test("live combo HUD appears after consecutive hits and expires outside the combo window", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#menu-quick-fight").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  await page.evaluate(() => {
+    const [first, second] = window.GhoniemyFoundation.match.fighters;
+    first.x = 450; second.x = 500;
+    first.y = 0; second.y = 0;
+    first.vx = 0; second.vx = 0;
+    first.hitstun = 0; second.hitstun = 0;
+    first.action = "idle"; first.actionTime = 0; first.cooldown = 0;
+    second.action = "idle"; second.health = second.maxHealth;
+    second.blocking = false; second.defeated = false;
+    window.GhoniemyFoundation.input.clear();
+    window.GhoniemyFoundation.controls.previous.forEach(keys => keys.clear());
+  });
+  const combo = page.locator("#p1-combo");
+  await expect(combo).toBeHidden();
+  for (let hit = 0; hit < 2; hit += 1) {
+    await page.keyboard.down("f");
+    await page.waitForTimeout(90);
+    await page.keyboard.up("f");
+    if (hit === 0) await page.waitForTimeout(180);
+  }
+  await expect(combo).toBeVisible({ timeout: 1800 });
+  await expect(combo).toHaveText(/2 HIT COMBO · \d+ DAMAGE/);
+  await expect.poll(() => combo.isVisible(), { timeout: 1800 }).toBe(false);
+});
