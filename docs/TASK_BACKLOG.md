@@ -375,3 +375,16 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add Chromium coverage for prototype preview stats and all ten roster readiness states.
 - [ ] Verify Node and real Chromium tests on latest exact branch HEAD.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 321 — fighter preview and cards (verified)
+- [x] Clarify the live test preview applies only to currently selectable prototype fighters.
+- [x] Refine fighter preview and canonical roster card hierarchy without inventing art or character data.
+- [x] Verify prototype stats and all ten roster readiness states in Chromium (run #552 passed).
+
+## 2027-01-02 Patch 322 — arena presentation
+- [x] Add presentation overlays identifying the temporary background and pending original stage artwork approval.
+- [x] Preserve the current canvas, stage renderer, floor, camera, parallax and neutral test dummies.
+- [x] Add mobile overlay geometry coverage.
+- [ ] Verify full Node + Chromium workflow on latest exact branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
