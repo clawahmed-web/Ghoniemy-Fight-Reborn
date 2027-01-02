@@ -526,3 +526,20 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Verify full Node + Chromium workflow in GitHub Actions run #631 on exact code/test HEAD `0731f3b0ab4885d7e1b5eb8b01936f7fe8c7a49b`.
 - [x] Keep PR #5 draft and unmerged pending explicit user approval.
 - [ ] Patch 335 — audit mobile two-player touch controls and prevent simultaneous Player 1/Player 2 touch actions from sharing or leaking input state.
+
+
+## 2027-01-02 Patch 335 — local two-player touch isolation (verified)
+- [x] Bind the Player 2 touch deck to the shared match input manager.
+- [x] Keep Player 1 and Player 2 touch controls isolated while both are pressed; releasing one player's control must not release the other player's key.
+- [x] Verify Player 2 touch Punch and cancellation cleanup in real Chromium.
+- [x] Verify Player 2 touch controls are hidden in CPU mode and visible in local two-player mode.
+- [x] Fix the 320px browser selector ambiguity using an exact accessible-name match.
+- [x] Verify GitHub Actions Tests run #640 on exact branch HEAD `d9e0919fb4e71ebf2fecdb1ed1ea886492b5fa83`; Node syntax, npm tests and all 31 real-Chromium tests passed.
+- [x] Keep PR #5 draft/open and unmerged; no merge to main.
+
+
+## Deferred balance note — implement only after the current work is complete
+- [ ] Yahya: add a 2-second minimum interval between consecutive summons.
+- [ ] Keep the existing Ultimate Bar charge behavior unchanged.
+- [ ] Add cooldowns for Punch and Kick; durations are not yet specified and must be confirmed before implementation.
+- [ ] Do not change character stats, move damage, animation choreography or other balance values as part of this deferred note.
