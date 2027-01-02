@@ -470,3 +470,11 @@
 - Preserved the existing key mappings, movement speeds, physics and production input implementation; this patch adds regression coverage only.
 - Verified GitHub Actions Tests run #649 on exact code/test HEAD `eedf1ec49466017a390302a493af3f68e3d484f2`: Node syntax, npm tests and all 33 real-Chromium tests passed.
 - No character definitions, move values, cooldowns, approved artwork, arena backgrounds or stage rendering changed.
+
+
+## 2027-01-02 Patch 338 — Player 2 multi-pointer touch ownership (verified)
+- Added a real-Chromium regression test against Player 2's own touch deck.
+- Verified two simultaneous pointers on Player 2 Move Left keep the mapped key and pressed accessibility state active after the first pointer releases.
+- Verified the final pointer cancellation clears the mapped key and pressed state; a subsequent lost-pointer-capture event also releases the control.
+- No production input code or gameplay behavior changed.
+- Verified GitHub Actions Tests run #652 on exact code/test HEAD `1d77441684faf6a2f09bf1e95e43c7fa93129ddc`: Node syntax, npm tests and all 34 real-Chromium tests passed.
