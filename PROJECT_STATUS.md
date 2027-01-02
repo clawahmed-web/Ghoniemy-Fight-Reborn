@@ -257,3 +257,12 @@
 - Added a Chromium mobile-layout test for both groups, viewport containment and minimum 44px touch-target dimensions.
 - Source commits: `0cd602a1ac9ff4a49bd386870dfa5df3b94dc2c3` (CSS) and `e15bcc81ef7d75fb3157b4c78072564021602276` (browser test).
 - Patch 317 is not accepted until the complete Node + Chromium workflow passes on the exact latest branch HEAD.
+
+
+## 2027-01-02 Patch 318 — round and match results screen
+- [x] Add a dedicated results panel for round completion and full-match victory, driven only by the existing match status and winner flags.
+- [x] Show the round/match result, winner name, current round-win score, and the next valid continuation action.
+- [x] Reuse the existing CONTINUE and PLAY AGAIN controls; do not change round targets, scoring, winner selection, combat rules, or replay behavior.
+- [x] Add real-Chromium coverage for round-one results, match-complete results, score display, and replay reset.
+- [ ] Verify Node tests and the full Chromium browser workflow on the latest exact branch HEAD.
+- [ ] Keep PR #5 open and unmerged pending explicit user approval.
