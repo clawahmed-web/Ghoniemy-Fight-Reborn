@@ -270,3 +270,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Verify Node tests, syntax check, Chromium installation and the complete browser suite on code commit `54a3b8ce2c30fe60b67f48f6f842571b4795222d`.
 - [ ] Extend touch ownership coverage to simultaneous controls and the local two-player touch layout after the existing mobile single-player action suite is green.
 - No gameplay code, combat values, move names, character definitions, artwork or stage assets changed.
+
+
+## 2027-01-02 — Master work map established
+- [x] Add `docs/MASTER_WORK_MAP.md` with the ordered phases, Patch 313–331 sequence, phase dependencies, acceptance gates, approval blockers and handoff protocol.
+- [x] Record the audited main HEAD and distinguish main run #486 from the failing Patch 313 UI PR #5 workflow.
+- [ ] Verify the new documentation commit in GitHub Actions.
+- [ ] Immediate next implementation task: inspect and fix the failed exact-head CI for draft PR #5 / Patch 313 Main Menu; rerun Node and real Chromium checks on the PR head.
+- [ ] Do not start Patch 314 until Patch 313 acceptance passes.
+- [ ] Keep PRs #1–#5 unmerged until explicit user approval.
