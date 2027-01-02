@@ -400,4 +400,4 @@
 - Added Chromium coverage for an unavailable sprite-manifest endpoint (HTTP 503).
 - Verifies the manifest loader reports the request failure, the browser page has no uncaught error, and Quick Fight still reaches an active match with the existing procedural fighter fallback visible.
 - Test-only change; production manifest, approved sprite assets, character definitions, rendering rules and combat values are unchanged.
-- GitHub Actions verification is pending on the exact latest branch HEAD.
+- Verified: GitHub Actions run #603 passed on exact final docs HEAD `e7259c998c8b8242e616a67a8d988568d4f33844`; code/test HEAD passed in run #601.
