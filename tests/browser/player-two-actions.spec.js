@@ -250,12 +250,14 @@ test("Player 1 and Player 2 touch movement independently changes both live fight
     pointerId: 202, pointerType: "touch", isPrimary: true, bubbles: true, cancelable: true
   });
 
-  await expect.poll(() => page.evaluate(() => ({
-    p1: window.GhoniemyFoundation.match.fighters[0].x,
-    p2: window.GhoniemyFoundation.match.fighters[1].x
-  })), { timeout: 1800 }).toSatisfy(position =>
-    position.p1 > before.p1 + 5 && position.p2 < before.p2 - 5
-  );
+  await expect.poll(
+    () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x),
+    { timeout: 1800 }
+  ).toBeGreaterThan(before.p1 + 5);
+  await expect.poll(
+    () => page.evaluate(() => window.GhoniemyFoundation.match.fighters[1].x),
+    { timeout: 1800 }
+  ).toBeLessThan(before.p2 - 5);
 
   await p2Left.dispatchEvent("pointerup", {
     pointerId: 202, pointerType: "touch", isPrimary: true, bubbles: true, cancelable: true
