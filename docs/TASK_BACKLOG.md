@@ -467,5 +467,5 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Assert the loader reports the manifest failure without producing an uncaught page error.
 - [x] Verify Quick Fight remains active and the procedural fighter fallback is rendered.
 - [x] Keep production manifest and approved sprite assets unchanged.
-- [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD.
+- [x] Verify full Node + Chromium workflow in GitHub Actions run #603 on exact final docs HEAD `e7259c998c8b8242e616a67a8d988568d4f33844`; code/test HEAD passed in run #601.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
