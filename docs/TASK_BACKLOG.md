@@ -572,3 +572,15 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Verify two simultaneous pointers on one Player 2 touch button keep the mapped key pressed until the final pointer releases.
 - [ ] Verify Player 2 pointer cancellation and lost pointer capture clear the key and pressed accessibility state.
 - [ ] Preserve Player 1 controls and existing multi-pointer semantics; no gameplay changes.
+
+
+## 2027-01-02 Patch 338 — Player 2 multi-pointer touch ownership (verified)
+- [x] Verify two simultaneous pointers on a Player 2 touch button keep the mapped key pressed after the first pointer releases.
+- [x] Verify final pointer cancellation clears the mapped key and `aria-pressed` state.
+- [x] Verify lost pointer capture also clears the mapped key and pressed state.
+- [x] Verify GitHub Actions Tests run #652 on exact code/test HEAD `1d77441684faf6a2f09bf1e95e43c7fa93129ddc`; Node syntax, npm tests and all 34 Chromium tests passed.
+
+## Patch 339 — Touch-state cleanup across match navigation
+- [ ] Check whether an active touch press can remain held when leaving an active match for fighter selection or restarting a match.
+- [ ] Add real-browser coverage for stale Player 1/Player 2 touch state across navigation and rematch transitions.
+- [ ] If a leak is reproduced, release only transient touch state at the appropriate lifecycle boundary without changing normal in-match input.
