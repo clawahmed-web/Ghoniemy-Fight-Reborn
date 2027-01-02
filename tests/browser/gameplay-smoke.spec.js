@@ -758,3 +758,54 @@ test("pagehide stops the fixed-step loop and prevents further simulation updates
   const afterDelay = await page.evaluate(() => window.GhoniemyFoundation.updateCount);
   expect(afterDelay).toBe(stoppedAt);
 });
+
+
+test("major game screens, buttons, fields and health meters expose accessible names", async ({ page }) => {
+  await page.goto("/");
+  const audit = await page.evaluate(() => {
+    const namedSections = ["main-menu", "settings-screen", "setup", "game-shell", "versus-screen", "results-screen"];
+    const unnamedSections = namedSections.filter(id => {
+      const node = document.getElementById(id);
+      if (!node) return true;
+      const labelledBy = node.getAttribute("aria-labelledby");
+      return !node.getAttribute("aria-label") &&
+        !(labelledBy && document.getElementById(labelledBy)?.textContent.trim());
+    });
+    const unnamedButtons = [...document.querySelectorAll("button")]
+      .filter(node => !node.getAttribute("aria-label") && !node.innerText.trim())
+      .map(node => node.id || node.outerHTML.slice(0, 90));
+    const unlabeledFields = [...document.querySelectorAll("input, select, textarea")]
+      .filter(node => !node.getAttribute("aria-label") && !node.getAttribute("aria-labelledby") && !node.labels?.length)
+      .map(node => node.id || node.outerHTML.slice(0, 90));
+    const invalidMeters = [...document.querySelectorAll('[role="progressbar"]')]
+      .filter(node => !node.getAttribute("aria-label") ||
+        !node.hasAttribute("aria-valuemin") ||
+        !node.hasAttribute("aria-valuemax") ||
+        !node.hasAttribute("aria-valuenow"))
+      .map(node => node.outerHTML.slice(0, 120));
+    return { unnamedSections, unnamedButtons, unlabeledFields, invalidMeters };
+  });
+
+  expect(audit.unnamedSections).toEqual([]);
+  expect(audit.unnamedButtons).toEqual([]);
+  expect(audit.unlabeledFields).toEqual([]);
+  expect(audit.invalidMeters).toEqual([]);
+  await expect(page.locator("#setup")).toHaveAttribute("aria-labelledby", "setup-title");
+  await expect(page.locator("#game-shell")).toHaveAttribute("aria-label", "Live match");
+});
+
+test("main-menu keyboard navigation follows the visible action order", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#menu-quick-fight")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#menu-character-select")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#menu-settings")).toBeFocused();
+
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.locator("#menu-character-select")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#setup")).toBeVisible();
+  await expect(page.locator("#select-p1")).toBeVisible();
+});
