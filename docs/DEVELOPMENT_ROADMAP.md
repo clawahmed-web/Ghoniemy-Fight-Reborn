@@ -122,3 +122,7 @@ Existing mode goals in the gameplay specification and README remain targets, not
 7. Complete browser/mobile QA and release checks.
 
 This document is the planning baseline, not authorization to invent missing designs or begin unapproved artwork.
+
+
+## 2027-01-02 — Master execution map
+The ordered phase plan, current repository snapshot, Patch 313–331 acceptance gates, post-UI workstreams, unresolved approval dependencies and handoff protocol are maintained in [docs/MASTER_WORK_MAP.md](MASTER_WORK_MAP.md). Treat that file as the durable execution map and update it with each meaningful handoff. It does not authorize unapproved art, choreography, arena concepts, or gameplay values.
