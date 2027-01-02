@@ -461,3 +461,32 @@ test("round and match results present the winner, score and correct continuation
   await expect(page.locator("#p1-wins")).toHaveText("0");
   await expect(page.locator("#p2-wins")).toHaveText("0");
 });
+
+
+test("settings persist presentation preferences and reset to defaults", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#menu-settings").click();
+  const settings=page.locator("#settings-screen");
+  await expect(settings).toBeVisible();
+  await expect(page.locator("#main-menu")).toBeHidden();
+  const reduced=page.locator("#setting-reduced-motion");
+  const contrast=page.locator("#setting-high-contrast");
+  await reduced.check();
+  await expect(page.locator("html")).toHaveClass(/reduced-motion/);
+  await expect.poll(()=>page.evaluate(()=>localStorage.getItem("gfr.settings.reducedMotion"))).toBe("true");
+  await contrast.check();
+  await expect(page.locator("html")).toHaveClass(/high-contrast/);
+  await expect.poll(()=>page.evaluate(()=>localStorage.getItem("gfr.settings.highContrast"))).toBe("true");
+  await page.reload();
+  await page.locator("#menu-settings").click();
+  await expect(reduced).toBeChecked();
+  await expect(contrast).toBeChecked();
+  await page.locator("#settings-reset").click();
+  await expect(reduced).not.toBeChecked();
+  await expect(contrast).not.toBeChecked();
+  await expect(page.locator("html")).not.toHaveClass(/reduced-motion/);
+  await expect(page.locator("html")).not.toHaveClass(/high-contrast/);
+  await page.locator("#settings-back").click();
+  await expect(page.locator("#main-menu")).toBeVisible();
+  await expect(settings).toBeHidden();
+});
