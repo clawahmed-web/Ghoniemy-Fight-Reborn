@@ -366,3 +366,11 @@
 - Added Playwright/Chromium viewport checks at 320, 360, 390, 430, 768, 1024 and 1440px, plus a 320px in-match check for HUD, arena, touch controls and action buttons.
 - No combat logic, fighter definitions, assets, stage rendering, camera, floor or parallax code changed.
 - Verification is pending on the exact latest branch HEAD; do not mark Patch 325 complete until Node and Chromium CI pass.
+
+
+## 2027-01-02 Patch 325 — responsive refinement verified
+- Refined narrow-screen layouts up to 430px, including header/menu, fighter preview and roster, live HUD, versus/results panels, arena overlays and controls.
+- Added a dedicated 350px breakpoint while preserving established tablet/desktop layouts and existing keyboard/touch mappings.
+- Added real-Chromium overflow and visibility checks at 320, 360, 390, 430, 768, 1024 and 1440px, plus an in-match 320px geometry/touch-control check.
+- GitHub Actions run #581 passed on the exact final Patch 325 HEAD `3c6349fb8f2a089b0e9fc53a859365e0def3db90`.
+- No combat rules, character definitions, assets, stage rendering, camera, floor or parallax code changed.
