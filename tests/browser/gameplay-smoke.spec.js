@@ -708,18 +708,18 @@ test("high-DPI canvas stays capped and pointer mapping survives live viewport re
           return {
             matchesViewport: canvas.width === game.viewport.pixelWidth
               && canvas.height === game.viewport.pixelHeight
-              && game.viewport.pixelWidth === Math.round(rect.width * game.viewport.maxDpr)
-              && game.viewport.pixelHeight === Math.round(rect.height * game.viewport.maxDpr),
+              && game.viewport.pixelWidth === canvas.clientWidth * game.viewport.maxDpr
+              && game.viewport.pixelHeight === canvas.clientHeight * game.viewport.maxDpr,
             dpr: window.devicePixelRatio,
             maxDpr: game.viewport.maxDpr,
             width: canvas.width,
             height: canvas.height,
             viewportWidth: game.viewport.pixelWidth,
             viewportHeight: game.viewport.pixelHeight,
-            expectedWidth: Math.round(rect.width * game.viewport.maxDpr),
-            expectedHeight: Math.round(rect.height * game.viewport.maxDpr),
-            cssWidth: rect.width,
-            cssHeight: rect.height,
+            expectedWidth: canvas.clientWidth * game.viewport.maxDpr,
+            expectedHeight: canvas.clientHeight * game.viewport.maxDpr,
+            cssWidth: canvas.clientWidth,
+            cssHeight: canvas.clientHeight,
             logicalCenter: game.viewport.toLogical(
               rect.left + rect.width / 2,
               rect.top + rect.height / 2,
