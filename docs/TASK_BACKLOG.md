@@ -479,3 +479,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Preserve production manifest, approved assets, gameplay and move definitions.
 - [x] Verify the full Node + Chromium workflow in GitHub Actions run #609 on code/test HEAD `f4dee691d69de244585addb72d5858deb4a92f9a`; PNG decoding, clip registration and live sprite rendering passed.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 330 — live walk-animation frame playback
+- [x] Reuse the isolated two-frame PNG test fixture from the sprite integration test.
+- [x] Press the existing right-move control during a live Chromium match and assert the fighter position changes.
+- [x] Verify the second sprite-sheet frame is rendered after the runtime selects the `walk` clip.
+- [x] Keep all gameplay inputs and move definitions unchanged; test-only.
+- [ ] Verify the full Node + Chromium workflow on the exact latest branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
