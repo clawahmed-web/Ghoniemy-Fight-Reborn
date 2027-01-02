@@ -386,7 +386,7 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add presentation overlays identifying the temporary background and pending original stage artwork approval.
 - [x] Preserve the current canvas, stage renderer, floor, camera, parallax and neutral test dummies.
 - [x] Add mobile overlay geometry coverage.
-- [ ] Verify full Node + Chromium workflow on latest exact branch HEAD.
+- [x] Diagnose the initial combo browser-test setup failure (17/18 tests passed) and replace the timing-sensitive attack sequence with deterministic existing-tracker state; rerun full Node + Chromium workflow on latest exact branch HEAD.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
 
 
