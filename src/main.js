@@ -34,7 +34,7 @@ const comboHud={p1:$("p1-combo"),p2:$("p2-combo")};
 updateFighterSelectionPreview();
 $("select-p1").addEventListener("change",()=>updateFighterSelectionPreview());
 $("select-p2").addEventListener("change",()=>updateFighterSelectionPreview());
-const hud={round:$("round-label"),status:$("match-status"),p1:$("p1-health"),p2:$("p2-health"),healthValue1:$("p1-health-value"),healthValue2:$("p2-health-value"),w1:$("p1-wins"),w2:$("p2-wins"),continueButton:$("continue-match"),name1:$("p1-name"),name2:$("p2-name")};
+const hud={round:$("round-label"),status:$("match-status"),p1:$("p1-health"),p2:$("p2-health"),healthValue1:$("p1-health-value"),healthValue2:$("p2-health-value"),w1:$("p1-wins"),w2:$("p2-wins"),continueButton:$("continue-match"),name1:$("p1-name"),name2:$("p2-name"),results:$("results-screen"),resultsKicker:$("results-kicker"),resultsTitle:$("results-title"),resultsWinner:$("results-winner"),resultsScore:$("results-score"),resultsNext:$("results-next-step")};
 function selected(id){return getTemporaryFighter(id)}
 function makeMatch(){
  clearComboTracker(comboTracker);
@@ -68,6 +68,16 @@ function updateHud(){
  hud.p2.parentElement.setAttribute("aria-valuenow",String(Math.round(s.secondHealth)));
  hud.w1.textContent=s.firstWins;hud.w2.textContent=s.secondWins;
  hud.continueButton.hidden=match.status==="active";hud.continueButton.textContent=match.status==="complete"?"PLAY AGAIN":"CONTINUE";
+ const terminal=match.status!=="active";hud.results.hidden=!terminal;
+ if(terminal){
+  const winner=match.fighters.find(fighter=>fighter.victorious);
+  const winnerName=winner?getTemporaryFighter(winner.characterId).name:"";
+  hud.resultsKicker.textContent=match.status==="complete"?"MATCH RESULT":"ROUND RESULT";
+  hud.resultsTitle.textContent=match.status==="complete"?"MATCH VICTORY":`ROUND ${match.roundNumber} COMPLETE`;
+  hud.resultsWinner.textContent=match.status==="complete"?winnerName+" WINS THE MATCH":winnerName+" TAKES THE ROUND";
+  hud.resultsScore.textContent=`${s.firstWins} — ${s.secondWins}`;
+  hud.resultsNext.textContent=match.status==="complete"?"The match is complete. Play again to restart.":`Continue to Round ${match.roundNumber+1}`;
+ }
 }
 function continueMatch(){if(!match)return;if(match.status==="round-over")resetRound(match);else if(match.status==="complete")resetMatch(match);controls.previous.forEach(keys=>keys.clear());updateHud()}
 function resize(){const r=canvas.getBoundingClientRect();if(!viewport.resize(r.width,r.height,window.devicePixelRatio||1))return;canvas.width=viewport.pixelWidth;canvas.height=viewport.pixelHeight}
