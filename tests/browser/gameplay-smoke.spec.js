@@ -610,3 +610,69 @@ test("shared interface tokens and keyboard focus styles are available", async ({
   expect(focusStyle.style).toBe("solid");
   expect(focusStyle.color).toBe("rgb(244, 213, 140)");
 });
+
+
+test("responsive layouts stay inside narrow mobile, tablet and desktop viewports", async ({ page }) => {
+  for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const menuGeometry = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      scroll: document.documentElement.scrollWidth,
+      shell: document.querySelector(".shell").getBoundingClientRect().width,
+      menu: document.querySelector("#main-menu").getBoundingClientRect()
+    }));
+    expect(menuGeometry.scroll, `menu horizontal overflow at ${width}px`).toBeLessThanOrEqual(menuGeometry.viewport);
+    expect(menuGeometry.shell).toBeLessThanOrEqual(menuGeometry.viewport);
+
+    await page.locator("#menu-character-select").click();
+    const setupGeometry = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      scroll: document.documentElement.scrollWidth,
+      preview: document.querySelector("#fighter-preview").getBoundingClientRect(),
+      start: document.querySelector("#start-match").getBoundingClientRect(),
+      cards: [...document.querySelectorAll(".fighter-card")].map(node => node.getBoundingClientRect())
+    }));
+    expect(setupGeometry.scroll, `setup horizontal overflow at ${width}px`).toBeLessThanOrEqual(setupGeometry.viewport);
+    expect(setupGeometry.preview.width).toBeGreaterThan(0);
+    expect(setupGeometry.start.width).toBeGreaterThan(0);
+    expect(setupGeometry.cards).toHaveLength(10);
+    for (const card of setupGeometry.cards) {
+      expect(card.left, `roster card left edge at ${width}px`).toBeGreaterThanOrEqual(-1);
+      expect(card.right, `roster card right edge at ${width}px`).toBeLessThanOrEqual(width + 1);
+    }
+
+    if (width <= 430) {
+      await expect(page.locator("#start-match")).toBeVisible();
+      await expect(page.locator(".roster")).toBeVisible();
+    }
+  }
+});
+
+test("mobile match HUD, versus panel and touch controls remain within 320px viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/");
+  await page.locator("#menu-quick-fight").click();
+  await expect(page.locator("#game-shell")).toBeVisible();
+  await expect(page.locator(".touch-controls")).toBeVisible();
+  const measurements = await page.evaluate(() => {
+    const selectors = [".match-hud", ".versus-screen", ".arena", ".touch-controls", ".controls", "#back-setup"];
+    return {
+      viewport: document.documentElement.clientWidth,
+      scroll: document.documentElement.scrollWidth,
+      elements: selectors.map(selector => {
+        const node = document.querySelector(selector);
+        const rect = node.getBoundingClientRect();
+        return { selector, left: rect.left, right: rect.right, width: rect.width };
+      })
+    };
+  });
+  expect(measurements.scroll).toBeLessThanOrEqual(measurements.viewport);
+  for (const element of measurements.elements) {
+    expect(element.width, element.selector).toBeGreaterThan(0);
+    expect(element.left, element.selector).toBeGreaterThanOrEqual(-1);
+    expect(element.right, element.selector).toBeLessThanOrEqual(measurements.viewport + 1);
+  }
+  await expect(page.getByRole("button", { name: "Punch" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Move left" })).toBeVisible();
+});
