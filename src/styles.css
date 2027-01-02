@@ -41,3 +41,34 @@
 .menu-crosshair{position:absolute;width:12px;height:12px;right:12%;top:18%;border:1px solid var(--red);transform:rotate(45deg);box-shadow:0 0 18px var(--red)}
 .main-menu[hidden],.setup[hidden]{display:none!important}
 @media(max-width:700px){.main-menu{min-height:570px;grid-template-columns:1fr;padding:34px 24px;align-content:center}.menu-emblem{position:absolute;width:190px;right:-35px;top:24px;opacity:.32}.menu-copy{max-width:100%}.menu-copy h2{font-size:clamp(48px,15vw,78px)}.menu-actions{display:grid;grid-template-columns:1fr}.menu-actions button{width:100%}.menu-meta{margin-top:34px;gap:8px;font-size:8px}.orbit-one{right:-140px}.orbit-two{right:-200px}}
+
+
+/* Patch 314 — official roster selection cards */
+.roster-section{margin-top:28px;padding:clamp(15px,2.4vw,26px);border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(145deg,#0c1421,#111d2d)}
+.roster-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}
+.roster-kicker{font-size:9px;font-weight:900;letter-spacing:.25em;color:var(--gold)}
+.roster-heading h3{margin:7px 0 5px;font:900 clamp(23px,3vw,34px)/1 Impact,"Arial Narrow",sans-serif;letter-spacing:.06em}
+.roster-heading p{margin:0;color:#91a0b4;font-size:12px;line-height:1.5}
+.roster-count{display:grid;justify-items:center;min-width:58px;color:var(--gold);font:900 27px/1 Impact,sans-serif}
+.roster-count small{margin-top:4px;font:800 8px system-ui,sans-serif;letter-spacing:.16em;color:#91a0b4}
+.roster{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:0}
+.fighter-card{position:relative;min-width:0;min-height:190px;align-content:start;justify-items:stretch;gap:0;padding:10px;border-radius:9px;background:linear-gradient(155deg,#17263a,#0d1726);border:1px solid #ffffff1c;overflow:hidden}
+.fighter-card:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:#53657a55}
+.fighter-card.is-available{border-color:#e8bd6277;background:linear-gradient(155deg,#24342f,#111c27)}
+.fighter-card.is-available:after{background:var(--gold)}
+.fighter-card.ali-roster-card{border-color:#62d6e866}
+.fighter-card.ali-roster-card:after{background:#62d6e8}
+.card-art-placeholder{height:92px;display:grid;place-items:center;margin-bottom:10px;border:1px solid #ffffff12;background:radial-gradient(circle at 50% 40%,#34465d 0%,#172438 42%,#0c1421 78%);color:#a9b8ca}
+.card-art-placeholder span{font:900 34px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:.04em;opacity:.7}
+.is-available .card-art-placeholder{background:radial-gradient(circle at 50% 40%,#47705c 0%,#203b32 42%,#0c1a1b 78%);color:#e8bd62}
+.ali-roster-card .card-art-placeholder{background:radial-gradient(circle at 50% 40%,#315b70 0%,#1a3042 45%,#0c1421 80%);color:#8de5f3}
+.card-copy{display:grid;gap:5px;min-width:0}
+.card-copy b{font-size:12px;letter-spacing:.1em;overflow-wrap:anywhere}
+.card-copy span{font-size:10px;line-height:1.35;color:#b5c2d1}
+.card-copy small{font-size:9px;line-height:1.35;letter-spacing:0;color:#8090a5}
+.card-status{justify-self:start;margin-top:10px;padding:4px 6px;border:1px solid #e8bd6277;border-radius:3px;color:#f2d28b;font-size:8px;font-weight:900;letter-spacing:.12em}
+.card-status.pending{border-color:#ffffff24;color:#8998aa}
+.card-status.ready{border-color:#62d6e877;color:#8de5f3}
+.roster-section .temporary-note{margin:16px 0 0;text-align:left;font-size:9px;line-height:1.5;letter-spacing:.08em;color:#91a0b4}
+@media(max-width:900px){.roster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.roster-section{padding:12px}.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fighter-card{min-height:174px;padding:8px}.card-art-placeholder{height:76px}.roster-heading p{font-size:10px}.roster-heading h3{font-size:25px}}
