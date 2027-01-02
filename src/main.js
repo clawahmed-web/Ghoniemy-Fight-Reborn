@@ -64,6 +64,15 @@ function awaitlessCreate(a,b){
  applyCharacterDefinition(m.fighters[1],b.definition);
  return m;
 }
+function updateComboHud(){
+ const active=updateComboTracker(comboTracker,elapsed);
+ const byAttacker=new Map(active.map(entry=>[entry.attackerId,entry]));
+ for(const [id,node] of [["player-1",comboHud.p1],["player-2",comboHud.p2]]){
+  const entry=byAttacker.get(id);
+  node.hidden=!entry||entry.count<2;
+  if(entry&&entry.count>=2)node.textContent=`${entry.count} HIT COMBO · ${Math.round(entry.damage)} DAMAGE`;
+ }
+}
 function updateHud(){
  if(!match)return;
  const s=getMatchHudState(match);
@@ -133,7 +142,7 @@ const loop=new GameLoop({
    controls.previous.forEach(keys=>keys.clear());
   }
   enterWasDown=enter;
-  if(match){if(match.status==="active"){if(ai)updateAI({match,controller:ai,dt,startAction,releaseBlock});const combat=updatePlayerCombat({match,input,controller:controls,dt});for(const hit of combat.hits){const defender=match.fighters.find(f=>f.id===hit.defenderId);if(defender)addImpact(impactFeedback,{x:defender.x,y:GAME_CONFIG.stage.groundY-94,blocked:hit.blocked});if(!hit.blocked)recordComboHit(comboTracker,{attackerId:hit.attackerId,defenderId:hit.defenderId,damage:hit.damage,time:elapsed})}}else{updateRoundPresentation(match,dt)}camera.follow(getCameraTarget(match.fighters,{currentCameraX:camera.x,deadZoneRatio:0.18}),0,0.12);updateHud()}
+  if(match){if(match.status==="active"){if(ai)updateAI({match,controller:ai,dt,startAction,releaseBlock});const combat=updatePlayerCombat({match,input,controller:controls,dt});for(const hit of combat.hits){const defender=match.fighters.find(f=>f.id===hit.defenderId);if(defender)addImpact(impactFeedback,{x:defender.x,y:GAME_CONFIG.stage.groundY-94,blocked:hit.blocked});if(!hit.blocked)recordComboHit(comboTracker,{attackerId:hit.attackerId,defenderId:hit.defenderId,damage:hit.damage,time:elapsed})}}else{updateRoundPresentation(match,dt)}camera.follow(getCameraTarget(match.fighters,{currentCameraX:camera.x,deadZoneRatio:0.18}),0,0.12);updateComboHud();updateHud()}
  },
  render:()=>{
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#0b101a";ctx.fillRect(0,0,canvas.width,canvas.height);viewport.apply(ctx);
