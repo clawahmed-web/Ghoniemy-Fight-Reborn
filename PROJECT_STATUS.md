@@ -394,3 +394,10 @@
 - The browser test checks the loader reports the missing character asset, does not register a nonexistent sprite, and still starts a live match using the existing procedural line-dummy renderer.
 - This is test-only coverage; no approved assets, manifest registrations, character definitions, animation choreography or combat values were changed.
 - Verified: GitHub Actions run #598 passed on exact final docs HEAD `227baa4fbe556dfa8da989146ae72c1e89179e92`; code/test HEAD passed in run #596.
+
+
+## 2027-01-02 Patch 328 — manifest outage fallback browser coverage
+- Added Chromium coverage for an unavailable sprite-manifest endpoint (HTTP 503).
+- Verifies the manifest loader reports the request failure, the browser page has no uncaught error, and Quick Fight still reaches an active match with the existing procedural fighter fallback visible.
+- Test-only change; production manifest, approved sprite assets, character definitions, rendering rules and combat values are unchanged.
+- GitHub Actions verification is pending on the exact latest branch HEAD.
