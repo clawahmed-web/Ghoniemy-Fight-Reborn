@@ -183,19 +183,26 @@ test("a valid PNG sprite sheet loads and replaces Ghoniemy's procedural dummy in
 
   await page.goto("/");
   await page.waitForFunction(() => Array.isArray(window.GhoniemySpriteLoadReport?.loaded));
-  const loaded = await page.evaluate(() => ({
-    report: window.GhoniemySpriteLoadReport,
-    idle: window.GhoniemyFoundation.assets.getSpriteSheet("ghoniemy", "idle"),
-    walk: window.GhoniemyFoundation.assets.getSpriteSheet("ghoniemy", "walk")
-  }));
+  const loaded = await page.evaluate(() => {
+    const idle = window.GhoniemyFoundation.assets.getSpriteSheet("ghoniemy", "idle");
+    const walk = window.GhoniemyFoundation.assets.getSpriteSheet("ghoniemy", "walk");
+    return {
+      report: window.GhoniemySpriteLoadReport,
+      hasIdle: Boolean(idle),
+      hasWalk: Boolean(walk),
+      imageWidth: idle?.image.naturalWidth ?? null,
+      imageHeight: idle?.image.naturalHeight ?? null,
+      clipsShareImage: Boolean(idle && walk && idle.image === walk.image)
+    };
+  });
   expect(loaded.report.failed).toEqual([]);
   expect(loaded.report.loaded).toHaveLength(1);
   expect(loaded.report.loaded[0].clips.sort()).toEqual(["idle", "walk"]);
-  expect(loaded.idle).not.toBeNull();
-  expect(loaded.walk).not.toBeNull();
-  expect(loaded.idle.image.naturalWidth).toBe(4);
-  expect(loaded.idle.image.naturalHeight).toBe(2);
-  expect(loaded.idle.image).toBe(loaded.walk.image);
+  expect(loaded.hasIdle).toBe(true);
+  expect(loaded.hasWalk).toBe(true);
+  expect(loaded.imageWidth).toBe(4);
+  expect(loaded.imageHeight).toBe(2);
+  expect(loaded.clipsShareImage).toBe(true);
 
   await page.locator("#menu-quick-fight").click();
   await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match?.status)).toBe("active");
