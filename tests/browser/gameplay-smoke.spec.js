@@ -676,3 +676,75 @@ test("mobile match HUD, versus panel and touch controls remain within 320px view
   await expect(page.getByRole("button", { name: "Punch" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Move left" })).toBeVisible();
 });
+
+
+test("high-DPI canvas stays capped and pointer mapping survives live viewport resizing", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 3
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  await page.goto("/");
+  await page.locator("#menu-quick-fight").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  await expect.poll(() => page.evaluate(() => window.devicePixelRatio)).toBe(3);
+
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 844, height: 390 },
+    { width: 320, height: 740 },
+    { width: 1366, height: 768 }
+  ]) {
+    await page.setViewportSize(size);
+    await expect.poll(() => page.evaluate(() => {
+      const canvas = document.querySelector("#game");
+      const rect = canvas.getBoundingClientRect();
+      return canvas.width === Math.round(rect.width * 2)
+        && canvas.height === Math.round(rect.height * 2);
+    })).toBe(true);
+
+    const state = await page.evaluate(() => {
+      const canvas = document.querySelector("#game");
+      const rect = canvas.getBoundingClientRect();
+      const game = window.GhoniemyFoundation;
+      return {
+        dpr: window.devicePixelRatio,
+        width: canvas.width,
+        height: canvas.height,
+        cssWidth: rect.width,
+        cssHeight: rect.height,
+        logicalCenter: game.viewport.toLogical(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+          rect
+        ),
+        scale: game.viewport.scale,
+        running: game.loop.running
+      };
+    });
+    expect(state.width).toBeLessThanOrEqual(Math.ceil(state.cssWidth * 2));
+    expect(state.height).toBeLessThanOrEqual(Math.ceil(state.cssHeight * 2));
+    expect(state.logicalCenter.x).toBeCloseTo(480, 4);
+    expect(state.logicalCenter.y).toBeCloseTo(270, 4);
+    expect(state.scale).toBeGreaterThan(0);
+    expect(state.running).toBe(true);
+  }
+  expect(pageErrors).toEqual([]);
+  await context.close();
+});
+
+test("pagehide stops the fixed-step loop and prevents further simulation updates", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#menu-quick-fight").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.updateCount)).toBeGreaterThan(0);
+
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide")));
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.loop.running)).toBe(false);
+  const stoppedAt = await page.evaluate(() => window.GhoniemyFoundation.updateCount);
+  await page.waitForTimeout(150);
+  const afterDelay = await page.evaluate(() => window.GhoniemyFoundation.updateCount);
+  expect(afterDelay).toBe(stoppedAt);
+});
