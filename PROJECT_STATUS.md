@@ -420,4 +420,4 @@
 - Added a Node regression guard requiring every registered production sprite to use a safe relative `assets/` path ending in `.png`.
 - Rejects production manifest references to `test`, `tests`, `fixture`, `fixtures`, `__tests__`, `mock` or `mocks` path segments, so in-memory browser fixtures cannot be registered as game art.
 - The current production manifest remains unchanged and empty; no approved art, game behavior, character definitions or animations were modified.
-- GitHub Actions verification is pending on the exact latest branch HEAD.
+- Verified: GitHub Actions run #617 passed on exact final docs HEAD `71f453dbb1c8c8fc81b4719562ab27f3d3162cea`; Node and Chromium suites passed.
