@@ -312,3 +312,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Verify exact commit `1c18bf900dc109cb66f23f5397e15d8fcddb734a` with GitHub Actions Tests run #523; Node syntax, npm tests and real Chromium smoke tests passed.
 - [x] Keep PR #5 open and unmerged; no combat or arena behavior changed.
 - [ ] Patch 317 — refine mobile touch-control layout and visual feedback without changing existing key mappings or input semantics.
+
+
+## 2027-01-02 Patch 317 — mobile touch-control UI
+- [x] Refine mobile Movement and Combat control panels with clearer grouping, spacing and pressed/focus feedback.
+- [x] Preserve all existing touch key mappings and pointer press/release behavior.
+- [x] Add Chromium layout assertions for viewport containment and minimum 44px touch targets.
+- [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD; do not close Patch 317 before success.
+- [ ] Keep PR #5 open and unmerged pending explicit user approval.
