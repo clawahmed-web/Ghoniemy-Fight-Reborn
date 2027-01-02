@@ -241,3 +241,11 @@
 - GitHub Actions Tests run #516 passed on exact HEAD `0fbf578ea34a5b51bc13c57af639d1445d47d06d`: Node syntax check, full npm test suite, Chromium install and real-browser gameplay smoke tests all succeeded.
 - Patch 315 is verified on `ui/hybrid-redesign`. PR #5 remains open and unmerged; no changes were merged to main.
 - Next roadmap item: Patch 316 — In-Game HUD refinement, preserving existing combat and arena behavior.
+
+
+## 2027-01-02 Patch 316 — live vitality HUD (verified)
+- Added numeric current/max health readouts for both fighters, updated from live match health alongside the existing health bars.
+- Fixed the HUD element binding after Chromium exposed missing references that interrupted the frame update path.
+- GitHub Actions Tests run #523 passed on exact commit `1c18bf900dc109cb66f23f5397e15d8fcddb734a`: Node syntax check, full npm test suite and real Chromium gameplay smoke tests all succeeded.
+- Patch 316 is verified on `ui/hybrid-redesign`. No damage values, move rules, fighter definitions, arena assets or stage rendering changed.
+- Next approved item: Patch 317 — mobile touch-controls UI refinement.
