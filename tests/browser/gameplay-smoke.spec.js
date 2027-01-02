@@ -411,3 +411,53 @@ test("mobile touch-control groups fit the viewport with clear, usable hit target
     expect(button.right).toBeLessThanOrEqual(layout.viewport.width);
   }
 });
+
+
+test("round and match results present the winner, score and correct continuation state", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#menu-character-select").click();
+  await page.locator("#select-p1").selectOption("volt");
+  await page.locator("#select-p2").selectOption("ember");
+  await page.locator("#start-match").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  const results=page.locator("#results-screen");
+  await expect(results).toBeHidden();
+
+  async function finishRound(){
+    await page.evaluate(() => {
+      const [winner,loser]=window.GhoniemyFoundation.match.fighters;
+      winner.x=450;loser.x=500;winner.vx=0;loser.vx=0;
+      winner.action="idle";winner.actionTime=0;winner.cooldown=0;winner.hitstun=0;
+      winner.blocking=false;winner.defeated=false;winner.victorious=false;
+      loser.health=1;loser.defeated=false;loser.hitstun=0;loser.blocking=false;loser.victorious=false;
+      window.GhoniemyFoundation.input.clear();
+      window.GhoniemyFoundation.controls.previous.forEach(keys=>keys.clear());
+    });
+    await page.keyboard.down("f");
+    await expect.poll(()=>page.evaluate(()=>window.GhoniemyFoundation.match.status)).not.toBe("active");
+    await page.keyboard.up("f");
+  }
+
+  await finishRound();
+  await expect(results).toBeVisible();
+  await expect(page.locator("#results-kicker")).toHaveText("ROUND RESULT");
+  await expect(page.locator("#results-title")).toHaveText("ROUND 1 COMPLETE");
+  await expect(page.locator("#results-winner")).toHaveText("VOLT TAKES THE ROUND");
+  await expect(page.locator("#results-score")).toHaveText("1 — 0");
+  await expect(page.locator("#results-next-step")).toHaveText("Continue to Round 2");
+  await page.locator("#continue-match").click();
+  await expect(results).toBeHidden();
+
+  await finishRound();
+  await expect(results).toBeVisible();
+  await expect(page.locator("#results-kicker")).toHaveText("MATCH RESULT");
+  await expect(page.locator("#results-title")).toHaveText("MATCH VICTORY");
+  await expect(page.locator("#results-winner")).toHaveText("VOLT WINS THE MATCH");
+  await expect(page.locator("#results-score")).toHaveText("2 — 0");
+  await expect(page.locator("#results-next-step")).toContainText("match is complete");
+  await expect(page.locator("#continue-match")).toHaveText("PLAY AGAIN");
+  await page.locator("#continue-match").click();
+  await expect(results).toBeHidden();
+  await expect(page.locator("#p1-wins")).toHaveText("0");
+  await expect(page.locator("#p2-wins")).toHaveText("0");
+});
