@@ -429,3 +429,10 @@
 - Added real-Chromium checks for accessible names on the primary screens, buttons, form controls and health progress meters.
 - Added keyboard-only navigation coverage for the three main-menu actions and Enter activation of Character Select.
 - No visual redesign, game logic, combat behavior or character data changed. Verified: GitHub Actions run #623 passed on exact final docs HEAD `eff3ce1a978490d5ba5f5c4b1f58d607d8276dfe`; the Node and real-Chromium suites passed.
+
+
+## 2027-01-02 Patch 333 — hidden-tab simulation lifecycle
+- Added a `visibilitychange` handler: when the document becomes hidden, the fixed-step game loop stops, accumulated time is reset by the existing loop lifecycle, held input is cleared, and previous controller key state is reset.
+- When the document becomes visible, the loop restarts with a clean first-frame timestamp, preventing background-time catch-up from advancing attacks or movement abruptly.
+- Added Chromium coverage for pause, held-key clearing, stable update count while hidden, and a bounded clean resume.
+- No combat values, move timing, AI profiles, or fighter behavior while the game is visible were changed. CI verification is pending.
