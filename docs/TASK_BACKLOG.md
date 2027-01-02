@@ -283,3 +283,14 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Confirm main Tests run #500 passed on main HEAD `bc0eacdf6516e1a0aef19d40fffe4cd237715b9a`.
 - [ ] Obtain Node + real Chromium CI on the exact current PR head; lookup returned no PR workflow runs.
 - [ ] Keep Patch 314 blocked until Patch 313 passes exact-head CI. Do not merge PR #5 without explicit user approval.
+
+
+## 2027-01-02 Patch 314 — official ten-character selection roster
+- [x] Replace the temporary-only roster presentation with the official ten-character lineup: Ghoniemy, Mahmoud, Ali, Yahya, Menna, Nadine, Yasmin, Evil Yasmin, Dead Mahmoud and Grandma Yasmin.
+- [x] Distinguish playable test prototype, imported approved Ali assets, and characters whose production integration is still pending.
+- [x] Keep Ember, Volt and Onyx clearly labelled as temporary combat-test dummies; they are not part of the canonical roster.
+- [x] Add responsive hybrid roster-card styling without fabricating character artwork or altering character definitions.
+- [x] Add Chromium coverage asserting all ten canonical entries and the pending state for unintegrated characters.
+- [x] Confirm full Node + Chromium GitHub Actions run #508 passed on exact branch HEAD `cceff5bb829733e4891fc6ceae5e0e57933e25df`.
+- [x] Patch 314 acceptance complete on `ui/hybrid-redesign`; no merge to main performed.
+- [ ] Patch 315 — implement the pre-match Versus Screen and round-intro presentation, preserving existing combat and arena rendering.
