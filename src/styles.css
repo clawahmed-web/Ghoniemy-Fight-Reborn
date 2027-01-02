@@ -189,3 +189,17 @@ html.reduced-motion .screen-enter{animation:none!important}
 .temporary-note{max-width:720px;margin:18px auto 0;line-height:1.6;letter-spacing:.08em;color:#9eacc0}
 @media(max-width:600px){.preview-caption{align-items:start;flex-direction:column;gap:4px}.preview-caption small{text-align:left}.fighter-preview{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}.preview-vs{width:30px;height:30px}.roster-heading{align-items:start}.fighter-card{padding:9px}.card-copy{min-height:64px}.card-copy b{font-size:12px}.card-status{font-size:7px!important}}
 @media(prefers-reduced-motion:reduce){.fighter-card{transition:none}}
+
+
+/* Patch 322 — arena presentation frame; underlying stage renderer is untouched */
+.arena{isolation:isolate;background:#17243a;box-shadow:0 24px 72px #0009,inset 0 0 0 1px #ffffff12}
+.arena:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;border:1px solid #ffffff14;background:linear-gradient(180deg,#07101c88 0%,transparent 18%,transparent 76%,#07101ca8 100%),linear-gradient(90deg,#07101c35,transparent 12%,transparent 88%,#07101c35)}
+.stage-overlay-top,.stage-overlay-bottom{position:absolute;z-index:2;left:14px;right:14px;display:flex;align-items:center;gap:10px;pointer-events:none}
+.stage-overlay-top{top:14px;justify-content:space-between}
+.stage-tag{position:static;display:inline-flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #ffffff25;border-radius:5px;background:#08111dd9;color:#f4d99c;font:900 9px/1 system-ui,sans-serif;letter-spacing:.16em;text-shadow:none;backdrop-filter:blur(8px)}
+.stage-tag:before{content:"";width:6px;height:6px;border-radius:50%;background:#e8bd62;box-shadow:0 0 10px #e8bd62}
+.stage-status{padding:7px 9px;border:1px solid #ffffff20;border-radius:5px;background:#08111dbd;color:#b8c4d2;font:800 8px/1 system-ui,sans-serif;letter-spacing:.1em;text-align:right;backdrop-filter:blur(8px)}
+.stage-overlay-bottom{bottom:48px;justify-content:center;color:#c2ccda;font:800 8px/1 system-ui,sans-serif;letter-spacing:.14em;text-shadow:0 2px 8px #000}
+.stage-overlay-bottom i{width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px #e8bd62}
+.arena-footnote{z-index:3;border:1px solid #ffffff14;background:#08111ddd;backdrop-filter:blur(8px)}
+@media(max-width:600px){.stage-overlay-top,.stage-overlay-bottom{left:8px;right:8px}.stage-overlay-top{top:8px;gap:5px}.stage-tag,.stage-status{padding:6px;font-size:7px;letter-spacing:.08em}.stage-overlay-bottom{bottom:47px;gap:6px;font-size:6px;letter-spacing:.07em}}
