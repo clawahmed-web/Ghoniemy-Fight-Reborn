@@ -505,5 +505,5 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add Chromium checks for named major screens, buttons, fields and accessible health meters.
 - [x] Add keyboard-only Tab/Shift+Tab/Enter navigation coverage for the main menu.
 - [x] Keep visual styling and gameplay behavior unchanged.
-- [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD.
+- [x] Verify full Node + Chromium workflow in GitHub Actions run #623 on exact final docs HEAD `eff3ce1a978490d5ba5f5c4b1f58d607d8276dfe`.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
