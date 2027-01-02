@@ -343,3 +343,23 @@ test("official character select presents all ten canonical fighters without enab
   await expect(page.locator(".temporary-note")).toContainText("EMBER, VOLT and ONYX");
   await expect(page.locator("#select-p1 option")).toHaveCount(4);
 });
+
+
+test("pre-match versus screen identifies both selected fighters and clears after intro", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#menu-character-select").click();
+  await page.locator("#select-p1").selectOption("volt");
+  await page.locator("#select-p2").selectOption("ghoniemy");
+  await page.locator("#start-match").click();
+
+  const versus = page.locator("#versus-screen");
+  await expect(versus).toBeVisible();
+  await expect(page.locator("#versus-p1-name")).toHaveText("VOLT");
+  await expect(page.locator("#versus-p2-name")).toHaveText("GHONIEMY");
+  await expect(page.locator("#versus-p1-role")).toHaveText("Quick movement");
+  await expect(page.locator("#versus-p2-role")).toHaveText("Armored pistol fighter");
+  await expect(versus).toContainText("FIGHT!");
+  await expect(versus).toBeHidden({ timeout: 3000 });
+  await expect(page.locator("#game-shell")).toBeVisible();
+  await expect(page.locator("#round-label")).toHaveText("ROUND 1");
+});
