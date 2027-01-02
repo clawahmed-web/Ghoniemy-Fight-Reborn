@@ -387,3 +387,10 @@
 - Chromium proved the resize mismatch came from `getBoundingClientRect()` reading the `screen-enter` animation's temporary `scale(.992)` transform. The Canvas backing dimensions were therefore calculated from transformed bounds rather than the layout size.
 - Updated the resize path to use the canvas layout dimensions (`clientWidth` / `clientHeight`), which are not affected by presentation transforms. The high-DPI browser test now checks the same untransformed dimensions while still verifying pointer mapping through the transformed client rect.
 - Verified: GitHub Actions run #593 passed on the exact final documentation HEAD `1ab27abc325a9979072c0cb11eebaab136d89e72`; the preceding code/test HEAD also passed in run #591. Earlier failed runs were used to diagnose and correct the transition-transform measurement bug.
+
+
+## 2027-01-02 Patch 327 — sprite failure fallback browser coverage
+- Added an isolated Chromium fixture that serves a test manifest referencing a deliberately missing Ghoniemy idle sheet.
+- The browser test checks the loader reports the missing character asset, does not register a nonexistent sprite, and still starts a live match using the existing procedural line-dummy renderer.
+- This is test-only coverage; no approved assets, manifest registrations, character definitions, animation choreography or combat values were changed.
+- GitHub Actions verification is pending on the exact latest branch HEAD.
