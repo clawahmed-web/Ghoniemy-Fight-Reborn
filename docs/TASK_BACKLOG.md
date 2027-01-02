@@ -497,3 +497,13 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Leave the production manifest and all approved assets untouched.
 - [x] Verify full Node + Chromium workflow in GitHub Actions run #617 on exact final docs HEAD `71f453dbb1c8c8fc81b4719562ab27f3d3162cea`.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 332 — accessibility semantics and keyboard menu navigation
+- [x] Associate Fighter Select with its visible heading and provide a label for the live-match shell.
+- [x] Declare non-form navigation controls as `type="button"`.
+- [x] Add Chromium checks for named major screens, buttons, fields and accessible health meters.
+- [x] Add keyboard-only Tab/Shift+Tab/Enter navigation coverage for the main menu.
+- [x] Keep visual styling and gameplay behavior unchanged.
+- [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
