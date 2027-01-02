@@ -82,6 +82,32 @@ function updateHud(){
 function continueMatch(){if(!match)return;if(match.status==="round-over")resetRound(match);else if(match.status==="complete")resetMatch(match);controls.previous.forEach(keys=>keys.clear());updateHud()}
 function resize(){const r=canvas.getBoundingClientRect();if(!viewport.resize(r.width,r.height,window.devicePixelRatio||1))return;canvas.width=viewport.pixelWidth;canvas.height=viewport.pixelHeight}
 const observer=new ResizeObserver(resize);observer.observe(canvas);window.addEventListener("orientationchange",resize);resize();
+
+const settingsKeys={reducedMotion:"gfr.settings.reducedMotion",highContrast:"gfr.settings.highContrast"};
+function readSetting(key){try{return window.localStorage.getItem(key)==="true"}catch{return false}}
+function saveSetting(key,value){try{window.localStorage.setItem(key,String(value));return true}catch{return false}}
+function applySettings(){
+ const reduced=$("setting-reduced-motion").checked,contrast=$("setting-high-contrast").checked;
+ document.documentElement.classList.toggle("reduced-motion",reduced);
+ document.documentElement.classList.toggle("high-contrast",contrast);
+ const saved=saveSetting(settingsKeys.reducedMotion,reduced)&&saveSetting(settingsKeys.highContrast,contrast);
+ $("settings-save-status").textContent=saved?"Preferences saved on this device.":"Preferences apply for this session; device storage is unavailable.";
+}
+function openSettings(){
+ $("main-menu").hidden=true;$("setup").hidden=true;$("settings-screen").hidden=false;
+ $("setting-reduced-motion").checked=readSetting(settingsKeys.reducedMotion);
+ $("setting-high-contrast").checked=readSetting(settingsKeys.highContrast);
+ document.documentElement.classList.toggle("reduced-motion",$("setting-reduced-motion").checked);
+ document.documentElement.classList.toggle("high-contrast",$("setting-high-contrast").checked);
+}
+$("menu-settings").addEventListener("click",openSettings);
+$("settings-back").addEventListener("click",()=>{$("settings-screen").hidden=true;$("main-menu").hidden=false});
+$("settings-reset").addEventListener("click",()=>{
+ $("setting-reduced-motion").checked=false;$("setting-high-contrast").checked=false;applySettings();
+});
+$("setting-reduced-motion").addEventListener("change",applySettings);
+$("setting-high-contrast").addEventListener("change",applySettings);
+
 const openSetup=()=>{$("main-menu").hidden=true;$("setup").hidden=false};
 $("menu-character-select").addEventListener("click",openSetup);
 $("menu-quick-fight").addEventListener("click",()=>{$("main-menu").hidden=true;$("setup").hidden=true;$("game-shell").hidden=false;makeMatch()});
