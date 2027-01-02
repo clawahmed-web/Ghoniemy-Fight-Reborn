@@ -215,5 +215,20 @@ test("a valid PNG sprite sheet loads and replaces Ghoniemy's procedural dummy in
     }
     return spritePixels;
   })).toBeGreaterThan(100);
+
+  await page.locator("#game").focus();
+  const initialX = await page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x);
+  await page.keyboard.down("d");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.match.fighters[0].x)).toBeGreaterThan(initialX);
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector("#game");
+    const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+    let secondFramePixels = 0;
+    for (let index = 0; index < pixels.length; index += 4) {
+      if (pixels[index] === 231 && pixels[index + 1] === 37 && pixels[index + 2] === 169) secondFramePixels += 1;
+    }
+    return secondFramePixels > 100;
+  }, null, { timeout: 3000 });
+  await page.keyboard.up("d");
   expect(pageErrors).toEqual([]);
 });
