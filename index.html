@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>Ghoniemy Fight Reborn</title><link rel="stylesheet" href="./src/styles.css"></head>
 <body><main class="shell">
-<header><div class="mark">GF</div><div><h1>GHONIEMY <b>FIGHT</b></h1><small>REBORN · 2D ARCADE FIGHTER</small></div><span class="build">TEMP ROSTER · 4 FIGHTERS</span></header>
+<header><div class="mark">GF</div><div><h1>GHONIEMY <b>FIGHT</b></h1><small>REBORN · 2D ARCADE FIGHTER</small></div><span class="build">OFFICIAL ROSTER · 10 FIGHTERS</span></header>
 <section id="main-menu" class="main-menu" aria-labelledby="menu-title">
   <div class="menu-backdrop" aria-hidden="true"><span class="menu-orbit orbit-one"></span><span class="menu-orbit orbit-two"></span><span class="menu-crosshair"></span></div>
   <div class="menu-copy">
@@ -17,7 +17,7 @@
   <div class="menu-emblem" aria-hidden="true"><div class="emblem-ring"><b>GF</b><span>FIGHT</span></div><div class="emblem-side">EST. REBORN</div></div>
 </section>
 <section id="setup" class="setup" hidden>
-<div class="setup-title"><span>FIGHTER SELECT</span><h2>Choose your fighters</h2><p>Ghoniemy is playable alongside three temporary test fighters.</p></div>
+<div class="setup-title"><span>FIGHTER SELECT</span><h2>Choose your fighters</h2><p>Select from the approved roster. Test dummies remain separate from canonical fighters.</p></div>
 <div class="select-grid">
 <label>PLAYER 1<select id="select-p1"><option value="ghoniemy">GHONIEMY — Armored</option><option value="ember">EMBER — Balanced</option><option value="volt">VOLT — Fast</option><option value="onyx">ONYX — Heavy</option></select></label>
 <label>PLAYER 2 / CPU<select id="select-p2"><option value="onyx">ONYX — Heavy</option><option value="ghoniemy">GHONIEMY — Armored</option><option value="ember">EMBER — Balanced</option><option value="volt">VOLT — Fast</option></select></label>
@@ -29,13 +29,22 @@
 </div>
 <div class="mode-row"><label>GAME MODE<select id="mode-select"><option value="local">LOCAL TWO PLAYERS</option><option value="ai">PLAYER VS CPU</option></select></label><label id="difficulty-wrap" hidden>CPU DIFFICULTY<select id="difficulty"><option value="easy">EASY</option><option value="normal" selected>NORMAL</option><option value="hard">HARD</option></select></label></div>
 <button id="start-match" class="primary">START FIGHT</button>
-<div class="roster">
-<article class="fighter-card ghoniemy-card"><div class="mini-fighter ghoniemy-mini"></div><b>GHONIEMY</b><span>Armored pistol fighter</span><small>120 HEALTH · 0.85 ARMOR</small></article>
-<article class="fighter-card ember-card"><div class="mini-fighter ember-mini"></div><b>EMBER</b><span>Balanced striker</span><small>100 HEALTH · 250 SPEED</small></article>
-<article class="fighter-card volt-card"><div class="mini-fighter volt-mini"></div><b>VOLT</b><span>Quick movement</span><small>92 HEALTH · 285 SPEED</small></article>
-<article class="fighter-card onyx-card"><div class="mini-fighter onyx-mini"></div><b>ONYX</b><span>Heavy fighter</span><small>112 HEALTH · 215 SPEED</small></article>
-</div>
-<p class="temporary-note">TEMPORARY ORIGINAL PLACEHOLDER DESIGNS · REPLACEABLE WITH YOUR ART</p>
+<section class="roster-section" aria-labelledby="roster-heading">
+  <div class="roster-heading"><div><span class="roster-kicker">THE OFFICIAL LINEUP</span><h3 id="roster-heading">CHOOSE YOUR LEGEND</h3><p>Ten fighters. Their approved identities stay intact while production integration progresses.</p></div><span class="roster-count">10 <small>FIGHTERS</small></span></div>
+  <div class="roster" aria-label="Official ten-character roster">
+    <article class="fighter-card ghoniemy-card is-available"><div class="card-art-placeholder" aria-hidden="true"><span>GF</span></div><div class="card-copy"><b>GHONIEMY</b><span>Playable test build</span><small>Current combat prototype</small></div><span class="card-status">SELECTABLE</span></article>
+    <article class="fighter-card"><div class="card-art-placeholder" aria-hidden="true"><span>01</span></div><div class="card-copy"><b>MAHMOUD</b><span>Official roster</span><small>Character integration pending</small></div><span class="card-status pending">IN DEVELOPMENT</span></article>
+    <article class="fighter-card ali-roster-card"><div class="card-art-placeholder" aria-hidden="true"><span>AL</span></div><div class="card-copy"><b>ALI</b><span>Approved art package imported</span><small>Gameplay connection pending</small></div><span class="card-status ready">ASSETS READY</span></article>
+    <article class="fighter-card"><div class="card-art-placeholder" aria-hidden="true"><span>03</span></div><div class="card-copy"><b>YAHYA</b><span>Official roster</span><small>Character integration pending</small></div><span class="card-status pending">IN DEVELOPMENT</span></article>
+    <article class="fighter-card"><div class="card-art-placeholder" aria-hidden="true"><span>04</span></div><div class="card-copy"><b>MENNA</b><span>Official roster</span><small>Character integration pending</small></div><span class="card-status pending">IN DEVELOPMENT</span></article>
+    <article class="fighter-card"><div class="card-art-placeholder" aria-hidden="true"><span>05</span></div><div class="card-copy"><b>NADINE</b><span>Official roster</span><small>Character integration pending</small></div><span class="card-status pending">IN DEVELOPMENT</span></article>
+    <article class="fighter-card"><div class="card-art-placeholder" aria-hidden="true"><span>06</span></div><div class="card-copy"><b>YASMIN</b><span>Official roster</span><small>Character integration pending</small></div><span class="card-status pending">IN DEVELOPMENT</span></article>
+    <article class="fighter-card"><div class="card-art-placeholder" aria-hidden="true"><span>07</span></div><div class="card-copy"><b>EVIL YASMIN</b><span>Official roster</span><small>Character integration pending</small></div><span class="card-status pending">IN DEVELOPMENT</span></article>
+    <article class="fighter-card"><div class="card-art-placeholder" aria-hidden="true"><span>08</span></div><div class="card-copy"><b>DEAD MAHMOUD</b><span>Official roster</span><small>Character integration pending</small></div><span class="card-status pending">IN DEVELOPMENT</span></article>
+    <article class="fighter-card"><div class="card-art-placeholder" aria-hidden="true"><span>09</span></div><div class="card-copy"><b>GRANDMA YASMIN</b><span>Official roster</span><small>Gameplay definition pending</small></div><span class="card-status pending">DETAILS PENDING</span></article>
+  </div>
+  <p class="temporary-note">Neutral test dummies EMBER, VOLT and ONYX remain available in the player selectors for combat testing only. They are not canonical characters.</p>
+</section>
 </section>
 <section id="game-shell" hidden>
 <section class="match-hud" aria-label="Match status">
