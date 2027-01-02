@@ -52,5 +52,16 @@ export function bindTouchControls(input, root) {
       button.setAttribute?.("aria-pressed", "false");
     });
   }
-  return () => cleanups.forEach(cleanup => cleanup());
+  const cleanup = () => cleanups.forEach(run => run());
+  cleanup.reset = () => {
+    for (const button of buttons) {
+      const key = button.dataset.gameKey;
+      if (!key) continue;
+      active.delete(button);
+      input.release(key);
+      button.classList?.remove("is-pressed");
+      button.setAttribute?.("aria-pressed", "false");
+    }
+  };
+  return cleanup;
 }
