@@ -152,7 +152,7 @@ const loop=new GameLoop({
   scenes.render(ctx,{width:960,height:540});
  }
 });
-window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,controls,get updateCount(){return updateCount},get match(){return match},roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch,updateRoundPresentation}),createAIController,updateAI});
+window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,assets,camera,viewport,loop,controls,get updateCount(){return updateCount},get match(){return match},get elapsed(){return elapsed},comboTracker,roster:TEMPORARY_ROSTER,matchSystem:Object.freeze({createMatch,resetRound,resetMatch,updateRoundPresentation}),createAIController,updateAI});
 loop.start();
 void loadSpriteManifest("./src/systems/asset-manifest.json",assets).then(report=>{window.GhoniemySpriteLoadReport=report}).catch(error=>{window.GhoniemySpriteLoadReport={loaded:[],failed:[{id:"manifest",reason:error.message}],skipped:[]}});
 window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect();touchControlsCleanup()},{once:true});
