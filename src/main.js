@@ -97,7 +97,7 @@ function updateHud(){
  }
 }
 function continueMatch(){if(!match)return;if(match.status==="round-over")resetRound(match);else if(match.status==="complete")resetMatch(match);controls.previous.forEach(keys=>keys.clear());updateHud()}
-function resize(){const r=canvas.getBoundingClientRect();if(!viewport.resize(r.width,r.height,window.devicePixelRatio||1))return;canvas.width=viewport.pixelWidth;canvas.height=viewport.pixelHeight}
+function resize(){const width=canvas.clientWidth,height=canvas.clientHeight;if(!viewport.resize(width,height,window.devicePixelRatio||1))return;canvas.width=viewport.pixelWidth;canvas.height=viewport.pixelHeight}
 const observer=new ResizeObserver(resize);observer.observe(canvas);window.addEventListener("orientationchange",resize);resize();
 
 const settingsKeys={reducedMotion:"gfr.settings.reducedMotion",highContrast:"gfr.settings.highContrast"};
