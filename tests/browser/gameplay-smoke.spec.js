@@ -259,7 +259,7 @@ test("mobile touch controls operate jump, crouch, block and all attack actions",
   for (const [key, move] of [["f", "Punch"], ["g", "Kick"], ["h", "Special Attacks"]]) {
     if (key !== "f") {
       await page.goto("/");
-      await page.locator("#start-match").click();
+      await page.locator("#menu-quick-fight").click();
       await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
     }
     await page.evaluate(() => {
