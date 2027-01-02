@@ -219,3 +219,11 @@
 - The map's initial documentation commit is `bbcf82fffd73770c752720034e99463e450c4026`. This new documentation commit requires its own Actions result; do not reuse run #486 as validation of the new commit.
 - Immediate next action remains the failed exact-head verification for draft PR #5 / Patch 313 Main Menu. Main run #486 does not validate PR #5.
 - All draft PRs remain unmerged. No new character artwork, move choreography, arena themes, or unresolved gameplay values were authorized.
+
+
+## 2027-01-02 — Patch 313 PR #5 browser-test failure diagnosis
+- Inspected failed GitHub Actions run #483 on the previous PR head. Five of seven Chromium tests passed; two failed because the Local Two-Player and extended mobile touch tests still clicked the now-hidden `#start-match` button without first entering the new menu flow.
+- Corrected the Local Two-Player test to enter Character Select before starting, and corrected the extended mobile touch test (including repeated page reloads) to enter through Quick Fight.
+- PR branch commits: `c46e4a97fe578117be971e1095b138f9588f3130` and `5c4c044ad35ed21083df8b09ff390c577edfd2e1`.
+- PR #5 latest observed head: `5c4c044ad35ed21083df8b09ff390c577edfd2e1`; no Actions run for that updated head was observed at this handoff. Patch 313 remains unverified and PR #5 remains draft/unmerged.
+- Main documentation commits `bbcf82f`, `d6ac32f`, `caf8c5e`, and `b31867e` all passed their respective main Tests runs #487–#490. Latest main HEAD remains `b31867e298899c57baeb97246c77becfce4b68ab`.
