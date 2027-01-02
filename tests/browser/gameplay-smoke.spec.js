@@ -513,3 +513,24 @@ test("screen navigation applies enter transitions and respects reduced motion", 
   await expect(setup).toBeVisible();
   await expect.poll(()=>setup.evaluate(node=>getComputedStyle(node).animationName)).toBe("none");
 });
+
+
+test("fighter preview clearly labels prototype stats and roster readiness", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#menu-character-select").click();
+  await expect(page.locator(".preview-caption")).toContainText("LIVE TEST PROFILE");
+  await expect(page.locator(".preview-caption")).toContainText("currently selectable prototype fighters only");
+  await page.locator("#select-p1").selectOption("ghoniemy");
+  await page.locator("#select-p2").selectOption("volt");
+  await expect(page.locator("#preview-p1-name")).toHaveText("GHONIEMY");
+  await expect(page.locator("#preview-p1-health-value")).toHaveText("120");
+  await expect(page.locator("#preview-p1-attacks")).toContainText("Punch 11");
+  await expect(page.locator("#preview-p1-attacks")).toContainText("Kick 16");
+  await expect(page.locator("#preview-p2-name")).toHaveText("VOLT");
+  await expect(page.locator("#preview-p2-health-value")).toHaveText("92");
+  await expect(page.locator(".roster > .fighter-card")).toHaveCount(10);
+  await expect(page.locator(".fighter-card.is-available .card-status")).toHaveText("SELECTABLE");
+  await expect(page.locator(".fighter-card.ali-roster-card .card-status")).toHaveText("ASSETS READY");
+  await expect(page.locator(".fighter-card .card-status.pending")).toHaveCount(8);
+});
