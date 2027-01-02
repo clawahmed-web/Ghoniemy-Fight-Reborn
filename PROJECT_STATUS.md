@@ -249,3 +249,11 @@
 - GitHub Actions Tests run #523 passed on exact commit `1c18bf900dc109cb66f23f5397e15d8fcddb734a`: Node syntax check, full npm test suite and real Chromium gameplay smoke tests all succeeded.
 - Patch 316 is verified on `ui/hybrid-redesign`. No damage values, move rules, fighter definitions, arena assets or stage rendering changed.
 - Next approved item: Patch 317 — mobile touch-controls UI refinement.
+
+
+## 2027-01-02 Patch 317 — mobile touch-control UI (implementation pushed; CI pending)
+- Refined the existing mobile touch-control groups into separate Movement and Combat panels with clearer spacing, stronger button states, and visible focus feedback.
+- Preserved all current data-game-key mappings and the existing pointer input bridge; no control semantics or combat behavior changed.
+- Added a Chromium mobile-layout test for both groups, viewport containment and minimum 44px touch-target dimensions.
+- Source commits: `0cd602a1ac9ff4a49bd386870dfa5df3b94dc2c3` (CSS) and `e15bcc81ef7d75fb3157b4c78072564021602276` (browser test).
+- Patch 317 is not accepted until the complete Node + Chromium workflow passes on the exact latest branch HEAD.
