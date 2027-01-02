@@ -374,3 +374,10 @@
 - Added real-Chromium overflow and visibility checks at 320, 360, 390, 430, 768, 1024 and 1440px, plus an in-match 320px geometry/touch-control check.
 - GitHub Actions run #581 passed on the exact final Patch 325 HEAD `3c6349fb8f2a089b0e9fc53a859365e0def3db90`.
 - No combat rules, character definitions, assets, stage rendering, camera, floor or parallax code changed.
+
+
+## 2027-01-02 Patch 326 — high-DPI canvas and lifecycle QA
+- Added Chromium coverage using a device scale factor of 3 to verify the production canvas backing store remains capped at the existing 2× DPR limit.
+- Verified pointer-to-logical coordinate mapping remains centered after portrait, landscape, narrow-phone and desktop viewport resizes during an active match.
+- Added pagehide lifecycle coverage proving the fixed-step simulation loop stops and does not continue updating after teardown.
+- Test-only patch; no gameplay, renderer, camera, viewport implementation, assets or combat values changed. GitHub Actions verification is pending on the latest branch HEAD.
