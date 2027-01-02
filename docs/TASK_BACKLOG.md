@@ -275,3 +275,11 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Patch 314: redesign the character selection screen and cards without changing character identities, approved art, or gameplay definitions.
 - Remaining approved sequence: Patch 315 Versus Screen; 316 In-Game HUD; 317 Mobile Controls UI; 318 Results Screen; 319 Settings; 320 transitions; 321 fighter preview/cards; 322 arena presentation; 323 HUD/combo effects; 324 visual-system consistency; 325 responsive refinement; 326–331 desktop/mobile/gameplay regression, fixes, final visual QA and documentation.
 - Preserve current arena backgrounds and temporary line dummies. Do not invent character art, moves, choreography, arena themes, or unresolved character stats.
+
+
+## 2027-01-02 scheduled audit — Patch 313 exact-head gate
+- [x] Recheck PR #5 branch head and Actions evidence after the previous handoff.
+- [x] Correct the stale recorded PR head: current exact head before this handoff was `2674e4b6202edf96ef77058c79fe5ffa00811675`; `8aee2b94...` is not the current PR head.
+- [x] Confirm main Tests run #500 passed on main HEAD `bc0eacdf6516e1a0aef19d40fffe4cd237715b9a`.
+- [ ] Obtain Node + real Chromium CI on the exact current PR head; lookup returned no PR workflow runs.
+- [ ] Keep Patch 314 blocked until Patch 313 passes exact-head CI. Do not merge PR #5 without explicit user approval.
