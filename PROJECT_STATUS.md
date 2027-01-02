@@ -393,4 +393,4 @@
 - Added an isolated Chromium fixture that serves a test manifest referencing a deliberately missing Ghoniemy idle sheet.
 - The browser test checks the loader reports the missing character asset, does not register a nonexistent sprite, and still starts a live match using the existing procedural line-dummy renderer.
 - This is test-only coverage; no approved assets, manifest registrations, character definitions, animation choreography or combat values were changed.
-- GitHub Actions verification is pending on the exact latest branch HEAD.
+- Verified: GitHub Actions run #598 passed on exact final docs HEAD `227baa4fbe556dfa8da989146ae72c1e89179e92`; code/test HEAD passed in run #596.
