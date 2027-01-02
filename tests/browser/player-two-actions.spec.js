@@ -262,6 +262,8 @@ test("Player 1 and Player 2 touch movement independently changes both live fight
   await p2Left.dispatchEvent("pointerup", {
     pointerId: 202, pointerType: "touch", isPrimary: true, bubbles: true, cancelable: true
   });
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("arrowleft"))).toBe(false);
+  await page.waitForTimeout(120);
   const afterP2Release = await page.evaluate(() => ({
     p1: window.GhoniemyFoundation.match.fighters[0].x,
     p2: window.GhoniemyFoundation.match.fighters[1].x
