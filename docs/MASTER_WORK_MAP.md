@@ -196,3 +196,12 @@ Never advance the patch number merely because a conversation turn elapsed. A pat
 - Open draft PRs #1–#5 remain unmerged.
 - Next smallest action: inspect PR #5's failed workflow job/logs, correct the failure on `ui/hybrid-redesign`, rerun PR CI, then update status/backlog/map. Do not start Patch 314 until Patch 313 acceptance passes.
 - No new character art, move choreography, arena themes, or unresolved combat values are authorized by this map.
+
+
+## 2027-01-02 — Patch 313 CI correction handoff
+- Failed run #483 diagnosis: 5/7 Chromium tests passed; two tests used the now-hidden setup Start Fight button without entering the new main-menu flow.
+- Fixed Local Two-Player navigation via Character Select and mobile touch navigation via Quick Fight, including repeated page reloads.
+- PR #5 branch commits: `c46e4a97fe578117be971e1095b138f9588f3130`, `5c4c044ad35ed21083df8b09ff390c577edfd2e1`.
+- Latest PR head: `5c4c044ad35ed21083df8b09ff390c577edfd2e1`. No CI run for that exact head was observed yet; Patch 313 is not complete.
+- Main documentation workflow runs #487–#490 passed; latest main HEAD `b31867e298899c57baeb97246c77becfce4b68ab`.
+- Immediate next action: obtain an Actions run on the exact PR head and inspect all seven browser tests. Keep PR draft and unmerged.
