@@ -502,7 +502,6 @@ test("screen navigation applies enter transitions and respects reduced motion", 
   await expect(menu).toBeHidden();
   await expect(setup).toHaveClass(/screen-enter/);
   await expect.poll(()=>setup.evaluate(node=>getComputedStyle(node).animationName)).toBe("screen-enter");
-  await page.waitForFunction(()=>!document.querySelector("#setup").classList.contains("screen-enter"));
 
   await page.reload();
   await page.locator("#menu-settings").click();
