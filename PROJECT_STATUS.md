@@ -298,3 +298,18 @@
 - Added Chromium coverage for normal transition entry and Reduced Motion behavior.
 - No match timing, combat, fighter data, input mappings, arena rendering or stage layers changed.
 - Await full Node + Chromium GitHub Actions verification on the latest exact branch HEAD before accepting Patch 320.
+
+
+## 2027-01-02 Patch 320 — screen transitions (verification rerun pending)
+- Added reusable screen-entry transitions to menu, fighter selection, settings and game-shell navigation.
+- Reduced Motion and the OS reduced-motion preference disable the non-essential entrance animation.
+- The first expanded browser test run (#544) exposed a timeout in the test's animation-cleanup wait, while the other 14 Chromium tests passed. Removed the unnecessary animation-end cleanup dependency and simplified the test to assert transition behavior and reduced-motion suppression directly.
+- Fix commits: `22c0283c01c61510e60a80aabe2e3d94000fbf97` and `6b9ddcb4c681ba99a9472063fbea5d6915e02bbc`.
+- Awaiting exact-head full Node + Chromium rerun #549 before marking Patch 320 verified.
+
+## 2027-01-02 Patch 321 — fighter preview and roster cards (implementation pushed; CI pending)
+- Added a clear LIVE TEST PROFILE label and explanation that numeric preview values describe only the currently selectable prototype fighters, avoiding any implication that pending canonical roster characters are playable.
+- Refined the existing fighter preview hierarchy, stat presentation, VS marker, roster-card layout and readiness-state labels.
+- Kept all ten canonical character identities and their existing status distinctions; no unapproved artwork, character stats, moves or choreography were invented.
+- Added Chromium coverage for Ghoniemy and Volt prototype preview values, attack preview text, and all ten roster readiness states.
+- Await full Node + Chromium verification on the latest exact branch HEAD.
