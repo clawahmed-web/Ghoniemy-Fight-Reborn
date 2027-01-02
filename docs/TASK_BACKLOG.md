@@ -584,3 +584,17 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [ ] Check whether an active touch press can remain held when leaving an active match for fighter selection or restarting a match.
 - [ ] Add real-browser coverage for stale Player 1/Player 2 touch state across navigation and rematch transitions.
 - [ ] If a leak is reproduced, release only transient touch state at the appropriate lifecycle boundary without changing normal in-match input.
+
+
+## 2027-01-02 Patch 339 — touch-state cleanup across match navigation (verified)
+- [x] Add a non-destructive reset operation to touch-control bindings.
+- [x] Clear Player 1 and Player 2 active pointer state, mapped keys and `aria-pressed` feedback when leaving the match.
+- [x] Reset touch state when the document becomes hidden.
+- [x] Dispose both touch-control bindings during pagehide cleanup.
+- [x] Verify a new match accepts Player 2 touch input after returning to fighter selection.
+- [x] Verify GitHub Actions Tests run #657 on exact code/test HEAD `64227689ed0729afac7d1a618983b0fd5e661873`; Node syntax, npm tests and all 35 Chromium tests passed.
+
+## Patch 340 — hidden-tab touch feedback regression
+- [ ] Verify hiding the document clears active Player 1 and Player 2 touch keys and pressed accessibility states.
+- [ ] Verify returning to the visible document does not restore stale touch presses.
+- [ ] Preserve the existing hidden-tab simulation pause/resume behavior.
