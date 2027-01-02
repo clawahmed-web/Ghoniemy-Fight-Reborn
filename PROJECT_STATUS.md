@@ -1,7 +1,7 @@
 
 
-## 2027-01-02 — Patch 313 CI retrigger attempt
-- Main HEAD `aedd5cdcd22dacbe5b0ed1559f686acc4adfc800` passed GitHub Actions run #493, including syntax, Node unit tests and real Chromium gameplay smoke tests.
-- PR #5 remains draft/open/unmerged. Its branch head was advanced with an empty-tree CI retrigger commit `f2eb375c91248a143801b2cd547d31d729c3f28a` (same tree as the previous head) after the previous fixes.
-- GitHub Actions still returned no workflow run and no check-runs for the new PR head. Existing #482/#483 are older failed runs and do not validate it.
-- Patch 313 remains unverified; Patch 314 must not start until exact-head CI is available and green.
+## 2027-01-02 — Patch 313 navigation regression added
+- Added a Chromium regression test for the Quick Fight → Back to Fighter Select navigation path on PR #5.
+- PR branch commit: `8aee2b94d1e2507416b73f9e1758dc012cc4decf`; PR #5 remains open and draft.
+- GitHub Actions still reports no `push` or `pull_request` workflow run for the current PR head, and no check-runs are present. Existing failed runs #482/#483 are stale and do not validate current branch code.
+- Main documentation CI runs #494–#496 passed, but these do not validate the PR branch. Patch 313 remains unverified; do not start Patch 314.
