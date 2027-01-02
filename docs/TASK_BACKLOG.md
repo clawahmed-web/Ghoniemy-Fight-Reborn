@@ -460,3 +460,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Keep the fixture isolated from the production sprite manifest and approved artwork.
 - [x] Verify full Node + Chromium workflow in GitHub Actions run #598 on exact final docs HEAD `227baa4fbe556dfa8da989146ae72c1e89179e92`; code/test HEAD passed in run #596.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 328 — manifest outage fallback browser coverage
+- [x] Simulate an HTTP 503 response for the sprite-manifest request in an isolated Playwright test.
+- [x] Assert the loader reports the manifest failure without producing an uncaught page error.
+- [x] Verify Quick Fight remains active and the procedural fighter fallback is rendered.
+- [x] Keep production manifest and approved sprite assets unchanged.
+- [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
