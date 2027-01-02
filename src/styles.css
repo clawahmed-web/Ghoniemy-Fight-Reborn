@@ -149,3 +149,10 @@ html.high-contrast{--muted:#d5deeb;color:#fff}
 html.high-contrast .settings-screen,html.high-contrast .setup,html.high-contrast .match-hud,html.high-contrast .controls{border-color:#d5deeb;background-color:#101a2a}
 html.high-contrast .settings-heading p,html.high-contrast .setting-row small,html.high-contrast .settings-save-status{color:#e1e9f4}
 @media(max-width:520px){.settings-actions{display:grid;grid-template-columns:1fr}.settings-actions button{width:100%}}
+
+
+/* Patch 320 — restrained screen transitions */
+.screen-enter{animation:screen-enter .24s cubic-bezier(.2,.75,.25,1) both;transform-origin:50% 45%}
+@keyframes screen-enter{from{opacity:0;transform:translateY(12px) scale(.992);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+html.reduced-motion .screen-enter{animation:none!important}
+@media(prefers-reduced-motion:reduce){.screen-enter{animation:none!important}}
