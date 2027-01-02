@@ -231,3 +231,13 @@
 - GitHub Actions Tests run #508 passed on that exact commit, including `npm install`, `node --check src/main.js`, `npm test`, Chromium installation and the complete real-browser smoke suite.
 - Patch 314 is verified on `ui/hybrid-redesign`. No PR merge, main-branch change, production asset registration, or combat-definition change was made.
 - Next approved roadmap item: Patch 315 — Versus Screen and round-intro presentation.
+
+
+## 2027-01-02 Patch 315 — Versus Screen (verified)
+- Added a pre-match Versus presentation showing both selected fighter names, role subtitles, round number and the Fight! callout before revealing the existing arena/HUD.
+- Wired the presentation to the current match-start path; no fighter definitions, move rules, combat values, arena assets or renderer behavior were changed.
+- Added a real Chromium regression that selects VOLT vs GHONIEMY, verifies both identities/roles and Fight!, waits for the intro to clear, and confirms the existing game HUD and ROUND 1 are visible.
+- Corrected escaped line breaks in the browser entrypoint after earlier CI failures.
+- GitHub Actions Tests run #516 passed on exact HEAD `0fbf578ea34a5b51bc13c57af639d1445d47d06d`: Node syntax check, full npm test suite, Chromium install and real-browser gameplay smoke tests all succeeded.
+- Patch 315 is verified on `ui/hybrid-redesign`. PR #5 remains open and unmerged; no changes were merged to main.
+- Next roadmap item: Patch 316 — In-Game HUD refinement, preserving existing combat and arena behavior.
