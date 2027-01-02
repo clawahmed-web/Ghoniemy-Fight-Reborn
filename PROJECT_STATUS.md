@@ -211,3 +211,11 @@
 - Code commit: `54a3b8ce2c30fe60b67f48f6f842571b4795222d`.
 - Full Node and Chromium verification is pending on this code commit; do not claim the new regression passed until its GitHub Actions run completes.
 - No gameplay rules, character definitions, move names, artwork, arena assets, or rendering code changed.
+
+
+## 2027-01-02 — Master work map and durable handoff
+- Added `docs/MASTER_WORK_MAP.md` as the ordered execution source for phases, patch sequence, dependencies, acceptance gates, unresolved approvals and handoff state.
+- Map baseline was audited against main HEAD `8305e2f77e1c3bca76330c3c2b88aa021a48cc16`; main Tests run #486 passed on that baseline.
+- The map's initial documentation commit is `bbcf82fffd73770c752720034e99463e450c4026`. This new documentation commit requires its own Actions result; do not reuse run #486 as validation of the new commit.
+- Immediate next action remains the failed exact-head verification for draft PR #5 / Patch 313 Main Menu. Main run #486 does not validate PR #5.
+- All draft PRs remain unmerged. No new character artwork, move choreography, arena themes, or unresolved gameplay values were authorized.
