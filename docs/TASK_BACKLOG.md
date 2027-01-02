@@ -507,3 +507,13 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Keep visual styling and gameplay behavior unchanged.
 - [x] Verify full Node + Chromium workflow in GitHub Actions run #623 on exact final docs HEAD `eff3ce1a978490d5ba5f5c4b1f58d607d8276dfe`.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 333 — hidden-tab simulation lifecycle
+- [x] Stop the fixed-step loop when the browser document becomes hidden.
+- [x] Clear held keyboard state and previous controller state on hide.
+- [x] Restart cleanly on visibility return without replaying hidden-tab elapsed time.
+- [x] Add real-Chromium coverage for pause, key clearing, stable hidden update count and bounded resume updates.
+- [x] Preserve visible-game combat timings and gameplay rules.
+- [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
