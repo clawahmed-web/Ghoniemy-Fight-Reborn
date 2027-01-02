@@ -517,3 +517,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Preserve visible-game combat timings and gameplay rules.
 - [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 334 — multi-pointer touch ownership (verified)
+- [x] Track all active pointer IDs per touch button instead of overwriting the previous pointer owner.
+- [x] Keep the mapped game key active until every owning pointer releases or is cancelled.
+- [x] Cover pointerup ordering, pointercancel and lostpointercapture in real Chromium.
+- [x] Verify full Node + Chromium workflow in GitHub Actions run #631 on exact code/test HEAD `0731f3b0ab4885d7e1b5eb8b01936f7fe8c7a49b`.
+- [x] Keep PR #5 draft and unmerged pending explicit user approval.
+- [ ] Patch 335 — audit mobile two-player touch controls and prevent simultaneous Player 1/Player 2 touch actions from sharing or leaking input state.
