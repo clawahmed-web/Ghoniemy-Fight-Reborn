@@ -1,8 +1,8 @@
 
 
-## 2027-01-02 — Additional Patch 313 navigation regression
-- [x] Add browser coverage for main-menu visibility, Quick Fight launch, and Back to Fighter Select navigation.
-- [x] Push test change to PR #5 as `8aee2b94d1e2507416b73f9e1758dc012cc4decf`.
-- [ ] Obtain and pass Node + real Chromium CI on exact PR head `8aee2b94d1e2507416b73f9e1758dc012cc4decf`.
-- Current workflow listing still contains only stale failures #482/#483 for `ui/hybrid-redesign`; no run/checks were created for the latest head.
-- Keep Patch 313 pending and PR #5 draft/unmerged. Patch 314 remains blocked on exact-head CI.
+## 2027-01-02 — Patch 313 manual CI evidence recheck (Run 11)
+- [x] Recheck current PR #5 head: `dfc17250ea927793c3ad11b50f4ad005209d7886`.
+- [x] Confirm manual Actions run #502 (`53227374199`) passed on code commit `2674e4b6202edf96ef77058c79fe5ffa00811675`, including Node syntax, all npm tests, Chromium installation, real-browser gameplay smoke tests, and diagnostics upload.
+- [x] Compare tested code commit to current PR head: exactly two commits ahead, changing only `PROJECT_STATUS.md` and this backlog file; no code/test/assets changed.
+- [ ] Obtain workflow evidence attached to exact current PR HEAD `dfc17250...`. The successful run #502 is strong evidence for the unchanged code tree but is not an exact-head run.
+- Keep PR #5 draft and unmerged. Keep Patch 314 gated until exact-head CI is available. No gameplay or asset changes in this audit.
