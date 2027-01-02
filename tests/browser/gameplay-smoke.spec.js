@@ -809,3 +809,39 @@ test("main-menu keyboard navigation follows the visible action order", async ({ 
   await expect(page.locator("#setup")).toBeVisible();
   await expect(page.locator("#select-p1")).toBeVisible();
 });
+
+
+test("hidden tabs pause simulation, clear held input and resume without catch-up", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#menu-quick-fight").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.updateCount)).toBeGreaterThan(20);
+
+  await page.locator("#game").focus();
+  await page.keyboard.down("d");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(true);
+
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { configurable: true, value: true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.loop.running)).toBe(false);
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("d"))).toBe(false);
+
+  const pausedAt = await page.evaluate(() => window.GhoniemyFoundation.updateCount);
+  await page.waitForTimeout(160);
+  expect(await page.evaluate(() => window.GhoniemyFoundation.updateCount)).toBe(pausedAt);
+
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { configurable: true, value: false });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.loop.running)).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.updateCount)).toBeGreaterThan(pausedAt);
+
+  const resumedAt = await page.evaluate(() => window.GhoniemyFoundation.updateCount);
+  await page.waitForTimeout(100);
+  const afterResume = await page.evaluate(() => window.GhoniemyFoundation.updateCount);
+  expect(afterResume - resumedAt).toBeLessThan(10);
+  await page.keyboard.up("d");
+});
