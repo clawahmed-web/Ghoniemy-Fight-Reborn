@@ -359,3 +359,19 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add Chromium coverage for normal transition entry and reduced-motion behavior.
 - [ ] Verify full Node + Chromium GitHub Actions workflow on the exact latest branch HEAD.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 320 — screen transitions
+- [x] Add reusable transitions to menu, setup, settings and game-shell navigation.
+- [x] Respect Reduced Motion and OS reduced-motion preferences.
+- [x] Fix a Chromium test timeout caused by waiting for a redundant animation cleanup event.
+- [ ] Verify the corrected full Node + Chromium workflow on exact branch HEAD (run #549).
+- [ ] Keep PR #5 draft and unmerged.
+
+## 2027-01-02 Patch 321 — fighter preview and roster cards
+- [x] Clarify that current live numeric preview values belong only to the selectable prototype fighters.
+- [x] Refine the existing fighter preview and roster card visual hierarchy and readiness labels.
+- [x] Preserve the canonical ten-character roster and all pending integration states; do not invent character art, stats or moves.
+- [x] Add Chromium coverage for prototype preview stats and all ten roster readiness states.
+- [ ] Verify Node and real Chromium tests on latest exact branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
