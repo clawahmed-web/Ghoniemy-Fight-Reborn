@@ -294,3 +294,13 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Confirm full Node + Chromium GitHub Actions run #508 passed on exact branch HEAD `cceff5bb829733e4891fc6ceae5e0e57933e25df`.
 - [x] Patch 314 acceptance complete on `ui/hybrid-redesign`; no merge to main performed.
 - [ ] Patch 315 — implement the pre-match Versus Screen and round-intro presentation, preserving existing combat and arena rendering.
+
+
+## 2027-01-02 Patch 315 — Versus Screen
+- [x] Add a pre-match Versus screen with selected fighter names, role subtitles, round number and Fight! callout.
+- [x] Wire the intro to the existing match-start path without changing combat definitions, moves, damage, arena or stage renderer.
+- [x] Add Chromium coverage for selected fighter identity/roles and intro dismissal into the active match.
+- [x] Fix the escaped-line-break syntax regression in `src/main.js`.
+- [x] Verify exact branch HEAD `0fbf578ea34a5b51bc13c57af639d1445d47d06d` with GitHub Actions Tests run #516; Node syntax, npm tests and real-browser smoke tests passed.
+- [x] Keep PR #5 open/unmerged; no main-branch merge.
+- [ ] Patch 316 — refine the in-game HUD while preserving the current combat data and controls.
