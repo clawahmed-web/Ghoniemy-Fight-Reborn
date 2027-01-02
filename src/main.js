@@ -39,6 +39,12 @@ const impactFeedback=createImpactFeedback();
 const touchControlsCleanup=bindTouchControls(input,$("touch-controls"));
 const touchPlayerTwo=$("touch-player-two");
 const touchPlayerTwoCleanup=bindTouchControls(input,touchPlayerTwo);
+function resetTouchInputState(){
+ touchControlsCleanup.reset?.();
+ touchPlayerTwoCleanup.reset?.();
+ input.clear();
+ controls.previous.forEach(keys=>keys.clear());
+}
 function syncTouchPlayerMode(){touchPlayerTwo.hidden=$("mode-select").value!=="local"}
 syncTouchPlayerMode();
 const comboTracker=createComboTracker();
@@ -134,7 +140,7 @@ $("menu-character-select").addEventListener("click",openSetup);
 $("menu-quick-fight").addEventListener("click",()=>{showScreen("game-shell",["main-menu","setup","settings-screen"]);makeMatch()});
 $("start-match").addEventListener("click",()=>{showScreen("game-shell",["setup","main-menu","settings-screen"]);makeMatch()});
 $("continue-match").addEventListener("click",continueMatch);
-$("back-setup").addEventListener("click",()=>{window.clearTimeout(versusTimer);$("versus-screen").hidden=true;showScreen("setup",["game-shell"]);});
+$("back-setup").addEventListener("click",()=>{resetTouchInputState();window.clearTimeout(versusTimer);$("versus-screen").hidden=true;showScreen("setup",["game-shell"]);});
 $("mode-select").addEventListener("change",()=>{$("difficulty-wrap").hidden=$("mode-select").value!=="ai";syncTouchPlayerMode()});
 const loop=new GameLoop({
  update:dt=>{
@@ -160,8 +166,7 @@ window.GhoniemyFoundation=Object.freeze({config:GAME_CONFIG,stage,input,scenes,a
 function handleVisibilityChange(){
  if(document.hidden){
   loop.stop();
-  input.clear();
-  controls.previous.forEach(keys=>keys.clear());
+  resetTouchInputState();
  }else if(!loop.running){
   loop.start();
  }
@@ -169,4 +174,4 @@ function handleVisibilityChange(){
 document.addEventListener("visibilitychange",handleVisibilityChange);
 loop.start();
 void loadSpriteManifest("./src/systems/asset-manifest.json",assets).then(report=>{window.GhoniemySpriteLoadReport=report}).catch(error=>{window.GhoniemySpriteLoadReport={loaded:[],failed:[{id:"manifest",reason:error.message}],skipped:[]}});
-window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect();touchControlsCleanup()},{once:true});
+window.addEventListener("pagehide",()=>{loop.stop();observer.disconnect();touchControlsCleanup();touchPlayerTwoCleanup()},{once:true});
