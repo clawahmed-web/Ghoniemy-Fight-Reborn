@@ -469,3 +469,13 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Keep production manifest and approved sprite assets unchanged.
 - [x] Verify full Node + Chromium workflow in GitHub Actions run #603 on exact final docs HEAD `e7259c998c8b8242e616a67a8d988568d4f33844`; code/test HEAD passed in run #601.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 329 — valid sprite-sheet browser integration
+- [x] Generate an in-memory PNG fixture within the Playwright test only; do not add it to production assets.
+- [x] Intercept a test-only manifest with `idle` and `walk` clips sharing one sprite sheet.
+- [x] Verify both clips load, share the decoded image and pass through the existing asset registry.
+- [x] Verify Chromium renders the loaded Ghoniemy sprite during an active match, replacing the procedural dummy for that character.
+- [x] Preserve production manifest, approved assets, gameplay and move definitions.
+- [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD.
+- [ ] Keep PR #5 draft and unmerged pending explicit user approval.
