@@ -21,13 +21,13 @@ test("loads, selects fighters, starts a match, moves, attacks, ends a round and 
   await expect(page.locator("#setup")).toBeHidden();
   await expect(page.locator("#game-shell")).toBeVisible();
   await expect(page.locator("#round-label")).toHaveText("ROUND 1");
-  await expect(page.locator("#p1-name")).toHaveText("VOLT");
+  await expect(page.locator("#p1-name")).toHaveText("NADEEN");
   await expect(page.locator("#p2-name")).toHaveText("EMBER");
 
   await page.waitForFunction(() => Array.isArray(window.GhoniemySpriteLoadReport?.loaded));
   const spriteReport = await page.evaluate(() => window.GhoniemySpriteLoadReport);
   expect(spriteReport.failed).toEqual([]);
-  expect(spriteReport.loaded).toHaveLength(17);
+  expect(spriteReport.loaded).toHaveLength(22);
   expect(spriteReport.loaded.every(item => item.frames === 6)).toBe(true);
   expect(spriteReport.loaded.filter(item => item.id === "ghoniemy")).toHaveLength(10);
   expect(spriteReport.loaded.filter(item => item.id === "nadeen")).toHaveLength(7);

@@ -1,0 +1,10 @@
+{
+  "character": "Yasmin",
+  "special": "Menkool",
+  "status": "APPROVED",
+  "format": "six individual transparent PNG character frames; no GIF",
+  "crop_method": "alpha connected-component silhouette extraction; each figure cropped to its own component bounds, excluding adjacent figures",
+  "lightning": "separate Lightning_Opponent_Target_FX.png asset",
+  "no_text": true,
+  "approval": "User approved in conversation on 2027-01-02"
+}

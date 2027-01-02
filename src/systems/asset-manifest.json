@@ -299,6 +299,91 @@
           "columns": 1
         }
       }
+    },
+    "yasmin": {
+      "name": "Yasmin",
+      "animations": {
+        "idle": {
+          "frames": [
+            "assets/characters/yasmin/approved/Idle_Card_002/Yasmin_Idle_F01.png",
+            "assets/characters/yasmin/approved/Idle_Card_002/Yasmin_Idle_F02.png",
+            "assets/characters/yasmin/approved/Idle_Card_002/Yasmin_Idle_F03.png",
+            "assets/characters/yasmin/approved/Idle_Card_002/Yasmin_Idle_F04.png",
+            "assets/characters/yasmin/approved/Idle_Card_002/Yasmin_Idle_F05.png",
+            "assets/characters/yasmin/approved/Idle_Card_002/Yasmin_Idle_F06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 6,
+          "loop": true,
+          "columns": 1
+        },
+        "walk": {
+          "frames": [
+            "assets/characters/yasmin/approved/Walk_Card_003/Yasmin_Walk_F01.png",
+            "assets/characters/yasmin/approved/Walk_Card_003/Yasmin_Walk_F02.png",
+            "assets/characters/yasmin/approved/Walk_Card_003/Yasmin_Walk_F03.png",
+            "assets/characters/yasmin/approved/Walk_Card_003/Yasmin_Walk_F04.png",
+            "assets/characters/yasmin/approved/Walk_Card_003/Yasmin_Walk_F05.png",
+            "assets/characters/yasmin/approved/Walk_Card_003/Yasmin_Walk_F06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 10,
+          "loop": true,
+          "columns": 1
+        },
+        "punch": {
+          "frames": [
+            "assets/characters/yasmin/approved/Punch_Card_004/Yasmin_Punch_F01.png",
+            "assets/characters/yasmin/approved/Punch_Card_004/Yasmin_Punch_F02.png",
+            "assets/characters/yasmin/approved/Punch_Card_004/Yasmin_Punch_F03.png",
+            "assets/characters/yasmin/approved/Punch_Card_004/Yasmin_Punch_F04.png",
+            "assets/characters/yasmin/approved/Punch_Card_004/Yasmin_Punch_F05.png",
+            "assets/characters/yasmin/approved/Punch_Card_004/Yasmin_Punch_F06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "columns": 1
+        },
+        "kick": {
+          "frames": [
+            "assets/characters/yasmin/approved/Kick_Card_005/Yasmin_Kick_F01.png",
+            "assets/characters/yasmin/approved/Kick_Card_005/Yasmin_Kick_F02.png",
+            "assets/characters/yasmin/approved/Kick_Card_005/Yasmin_Kick_F03.png",
+            "assets/characters/yasmin/approved/Kick_Card_005/Yasmin_Kick_F04.png",
+            "assets/characters/yasmin/approved/Kick_Card_005/Yasmin_Kick_F05.png",
+            "assets/characters/yasmin/approved/Kick_Card_005/Yasmin_Kick_F06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "columns": 1
+        },
+        "block": {
+          "frames": [
+            "assets/characters/yasmin/approved/Block_Card_006/Yasmin_Block_F01.png",
+            "assets/characters/yasmin/approved/Block_Card_006/Yasmin_Block_F02.png",
+            "assets/characters/yasmin/approved/Block_Card_006/Yasmin_Block_F03.png",
+            "assets/characters/yasmin/approved/Block_Card_006/Yasmin_Block_F04.png",
+            "assets/characters/yasmin/approved/Block_Card_006/Yasmin_Block_F05.png",
+            "assets/characters/yasmin/approved/Block_Card_006/Yasmin_Block_F06.png"
+          ],
+          "frameWidth": 512,
+          "frameHeight": 768,
+          "frameCount": 6,
+          "fps": 8,
+          "loop": true,
+          "columns": 1
+        }
+      }
     }
   },
   "effects": {},

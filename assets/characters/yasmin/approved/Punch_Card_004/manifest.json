@@ -1,0 +1,16 @@
+{
+  "character": "Yasmin",
+  "card": "004 — Punch",
+  "status": "RECUT_DRAFT_PENDING_APPROVAL",
+  "frames": 6,
+  "format": "six individual transparent PNGs; no GIF",
+  "crop_method": "tight crop from original per-pixel alpha channel; source transparency preserved; no RGB background masking",
+  "sequence": [
+    "Guard stance",
+    "Wind-up",
+    "Punch extension",
+    "Full extension",
+    "Retract",
+    "Return to guard"
+  ]
+}

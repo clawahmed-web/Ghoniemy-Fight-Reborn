@@ -1,0 +1,8 @@
+{
+  "character": "Yasmin",
+  "card": "006 — Block",
+  "status": "RECUT_DRAFT_PENDING_APPROVAL",
+  "frames": 6,
+  "format": "individual transparent PNGs; no GIF",
+  "crop_method": "six independent source-alpha cells, tight silhouette bounds; frame 4 impact effect retained"
+}
