@@ -203,3 +203,12 @@ html.reduced-motion .screen-enter{animation:none!important}
 .stage-overlay-bottom i{width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px #e8bd62}
 .arena-footnote{z-index:3;border:1px solid #ffffff14;background:#08111ddd;backdrop-filter:blur(8px)}
 @media(max-width:600px){.stage-overlay-top,.stage-overlay-bottom{left:8px;right:8px}.stage-overlay-top{top:8px;gap:5px}.stage-tag,.stage-status{padding:6px;font-size:7px;letter-spacing:.08em}.stage-overlay-bottom{bottom:47px;gap:6px;font-size:6px;letter-spacing:.07em}}
+
+
+/* Patch 323 — live combo callouts */
+.round-panel{position:relative;z-index:2}
+.combo-callout{max-width:min(230px,28vw);padding:6px 9px;border:1px solid #e8bd6299;border-radius:5px;background:linear-gradient(110deg,#332512ee,#171b24f2);color:#ffdc91;font:900 9px/1.25 system-ui,sans-serif;letter-spacing:.09em;text-align:center;text-shadow:0 1px 8px #000;box-shadow:0 4px 14px #0005,inset 0 1px #ffffff16;animation:combo-pop .18s ease-out}
+.combo-callout[hidden]{display:none!important}
+@media(max-width:600px){.combo-callout{max-width:27vw;padding:5px 6px;font-size:7px;letter-spacing:.03em}}
+@media(prefers-reduced-motion:reduce){.combo-callout{animation:none}}
+html.reduced-motion .combo-callout{animation:none}
