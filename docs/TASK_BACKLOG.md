@@ -320,3 +320,12 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Add Chromium layout assertions for viewport containment and minimum 44px touch targets.
 - [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD; do not close Patch 317 before success.
 - [ ] Keep PR #5 open and unmerged pending explicit user approval.
+
+
+## 2027-01-02 Patch 318 — round and match results screen
+- [x] Add a dedicated results panel for round completion and full-match victory, driven only by the existing match status and winner flags.
+- [x] Show the round/match result, winner name, current round-win score, and the next valid continuation action.
+- [x] Reuse the existing CONTINUE and PLAY AGAIN controls; do not change round targets, scoring, winner selection, combat rules, or replay behavior.
+- [x] Add real-Chromium coverage for round-one results, match-complete results, score display, and replay reset.
+- [ ] Verify Node tests and the full Chromium browser workflow on the latest exact branch HEAD.
+- [ ] Keep PR #5 open and unmerged pending explicit user approval.
