@@ -286,3 +286,40 @@ test("Player 1 and Player 2 touch movement independently changes both live fight
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });
+
+
+test("Player 2 touch controls retain multi-pointer ownership through release and cancellation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator("#menu-quick-fight").click();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+
+  const moveLeft = page.locator('#touch-player-two [data-game-key="arrowleft"]');
+  await expect(moveLeft).toBeVisible();
+  const pointer = (type, pointerId) => moveLeft.dispatchEvent(type, {
+    pointerId,
+    pointerType: "touch",
+    isPrimary: pointerId === 301,
+    bubbles: true,
+    cancelable: true
+  });
+
+  await pointer("pointerdown", 301);
+  await pointer("pointerdown", 302);
+  await expect(moveLeft).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("arrowleft"))).toBe(true);
+
+  await pointer("pointerup", 301);
+  await expect(moveLeft).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("arrowleft"))).toBe(true);
+
+  await pointer("pointercancel", 302);
+  await expect(moveLeft).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("arrowleft"))).toBe(false);
+
+  await pointer("pointerdown", 303);
+  await expect(moveLeft).toHaveAttribute("aria-pressed", "true");
+  await pointer("lostpointercapture", 303);
+  await expect(moveLeft).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(() => page.evaluate(() => window.GhoniemyFoundation.input.isDown("arrowleft"))).toBe(false);
+});
