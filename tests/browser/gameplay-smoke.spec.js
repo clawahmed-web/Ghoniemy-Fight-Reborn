@@ -297,3 +297,23 @@ test("mobile touch controls operate jump, crouch, block and all attack actions",
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });
+
+
+test("main menu navigation returns from Quick Fight to fighter selection", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#main-menu")).toBeVisible();
+  await expect(page.locator("#setup")).toBeHidden();
+  await expect(page.locator("#game-shell")).toBeHidden();
+
+  await page.locator("#menu-quick-fight").click();
+  await expect(page.locator("#main-menu")).toBeHidden();
+  await expect(page.locator("#setup")).toBeHidden();
+  await expect(page.locator("#game-shell")).toBeVisible();
+  await page.waitForFunction(() => Boolean(window.GhoniemyFoundation?.match));
+
+  await page.locator("#back-setup").click();
+  await expect(page.locator("#game-shell")).toBeHidden();
+  await expect(page.locator("#setup")).toBeVisible();
+  await expect(page.locator("#main-menu")).toBeHidden();
+  await expect(page.locator("#start-match")).toBeVisible();
+});
