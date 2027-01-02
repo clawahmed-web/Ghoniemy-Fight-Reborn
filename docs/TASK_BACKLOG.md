@@ -477,5 +477,5 @@ When the user presses Continue, resume from this backlog and current GitHub HEAD
 - [x] Verify both clips load, share the decoded image and pass through the existing asset registry.
 - [x] Verify Chromium renders the loaded Ghoniemy sprite during an active match, replacing the procedural dummy for that character.
 - [x] Preserve production manifest, approved assets, gameplay and move definitions.
-- [ ] Verify full Node + Chromium workflow on the exact latest branch HEAD.
+- [x] Verify the full Node + Chromium workflow in GitHub Actions run #609 on code/test HEAD `f4dee691d69de244585addb72d5858deb4a92f9a`; PNG decoding, clip registration and live sprite rendering passed.
 - [ ] Keep PR #5 draft and unmerged pending explicit user approval.
